@@ -42,9 +42,12 @@ UBTech Alpha 1S 嘅 URDF(16 個 revolute joint),由 PC 軟件 2.3.1 入面嘅 `A
 - 亦可以直接開 `web/index.html`(`file://`),頁面會叫你揀一次成個 `alpha1s_description` 資料夾。
 - `.hts` 時序係推斷:每個 33-byte frame 嘅 byte 28 = 移動時間、byte 29-30 = frame 長度,單位 20 ms。
 - 冇 root motion:非物理模式只會將最低嘅腳貼地,唔會行前。
-- `web/actions.json`、`mujoco/alpha1s.xml` 由 `scripts/make_web_data.py` 生成。
+- `web/actions.json`、`mujoco/alpha1s.xml` 由 `scripts/import_actions.py` 生成。
 - `web/vendor/`:three.js、OrbitControls(MIT)、MuJoCo WASM(Apache-2.0),抄自 ubtech-alpha2-urdf。
 - 介面:中 / 英、光 / 暗、全螢幕。
 
 ## GitHub Pages
 將成個資料夾 push 上 GitHub,Settings → Pages → Deploy from a branch → `main` / `(root)`。
+
+## 動作同舵機範圍
+player 直接讀官方 `.hts` / `.tpl`,同名只出一個(`.hts` 優先)。線上 Action Library 未包括:喺 PC 軟件 Batch Download,之後喺 player 撳「匯入動作資料夾」,或者行 `python scripts/import_actions.py "<下載資料夾>"` 永久加入兼重新計舵機範圍。範圍係已載入動作用過嘅值,唔係機械限位。

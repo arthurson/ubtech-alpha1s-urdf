@@ -23,6 +23,41 @@ for p in sorted(glob.glob('ex/app/defaultTemplate/**/*.hts',recursive=True),key=
     if n.lower() in mp3:
         a['music']=h[:8]+'.mp3';shutil.copy(mp3[n.lower()],f'{D}/web/music/{a["music"]}')
     acts.append(a);print(a['name'],len(fr),round(sum(f[17] for f in fr)/1000,1),'s',a.get('music',''))
+import re,struct
+tag='Action'.encode('utf-16le');mark=struct.pack('<II',132,132)
+for p in sorted(glob.glob('ex/app/defaultTemplate/*.tpl')+glob.glob('ex/app/Layer/motion/*.tpl')):
+    d=open(p,'rb').read();fr=[]
+    for m in re.finditer(re.escape(tag),d):
+        run,total=struct.unpack_from('<ff',d,m.start()-8);k=d.find(mark,m.end())
+        if k<0: continue
+        pr=struct.unpack_from('<32I',d,k+8);ang=dict(zip(pr[::2],pr[1::2]))
+        if sorted(ang)!=list(range(1,17)) or max(ang.values())>180: continue
+        fr.append([ang[i] for i in range(1,17)]+[int(run*20),int(max(run,total)*20)])
+    n=os.path.basename(p)[:-4]
+    if not fr: print('NO FRAMES',n);continue
+    if any(a['frames']==fr for a in acts): continue
+    if any(a['name'].lower()==n.lower() for a in acts): n+=' (tpl)'
+    acts.append({'name':n,'frames':fr});print(n,len(fr),'tpl')
+print('total actions',len(acts))
+# servo range = what the official actions and InitAngle actually use
+cfg=yaml.safe_load(open(f'{D}/config/servo_map.yaml'))['joints']
+lim=[]
+for i,c in enumerate(cfg):
+    v=[f[i] for a in acts for f in a['frames']]+[c['servo_init']]
+    lim.append({'off':c['offset_deg'],'min':min(v),'max':max(v)})
+json.dump(lim,open(f'{D}/web/servo.json','w'))
+y=open(f'{D}/config/servo_map.yaml').read().split('\n');k=0
+for n,line in enumerate(y):
+    if 'servo_min' in line:
+        y[n]=re.sub(r'servo_min: \d+, servo_max: \d+',f'servo_min: {lim[k]["min"]}, servo_max: {lim[k]["max"]}',line);k+=1
+open(f'{D}/config/servo_map.yaml','w').write('\n'.join(y))
+from math import radians
+for f in ('alpha1s','alpha1s_relative','alpha1s_mujoco'):
+    p=f'{D}/urdf/{f}.urdf';it=iter(lim)
+    def sub(m):
+        l=next(it);return f'lower="{radians(l["min"]+l["off"]):.5f}" upper="{radians(l["max"]+l["off"]):.5f}"'
+    s=re.sub(r'lower="[^"]*" upper="[^"]*"',sub,open(p).read());open(p,'w').write(s)
+print([(l['min'],l['max']) for l in lim])
 json.dump(sorted(acts,key=lambda a:a['name'].lower()),open(f'{D}/web/actions.json','w'),ensure_ascii=False,separators=(',',':'))
 # MJCF with inline hull vertices
 u=E.parse(f'{D}/urdf/alpha1s.urdf').getroot()

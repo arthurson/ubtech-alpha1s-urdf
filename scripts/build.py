@@ -48,35 +48,40 @@ M=np.array([[0,0,1],[1,0,0],[0,1,0]],float)   # FBX(X left,Y up,Z front) -> REP-
 S=r.one('GlobalSettings');U=p70(S)['UnitScaleFactor'][0]/100
 base=M@pivot[0]*U
 P={i:M@pivot[i]*U-base for i in pivot}
-meshes={}
+meshes={};norms={}
 for l,lst in parts.items():
-    bycol={}
+    bycol={};byn={}
     for n,g,W,mats in lst:
         V=g.one('Vertices').props[0].reshape(-1,3)
         V=(V@W[:3,:3].T+W[:3,3])@M.T*U-base-P[l]
         idx=g.one('PolygonVertexIndex').props[0]
         le=g.one('LayerElementMaterial');mi=le.one('Materials').props[0];same=le.one('MappingInformationType').props[0]=='AllSame'
         flip=np.linalg.det(W[:3,:3])<0
+        ne=g.one('LayerElementNormal');assert ne.one('MappingInformationType').props[0]=='ByPolygonVertex' and ne.one('ReferenceInformationType').props[0]=='Direct'
+        N=ne.one('Normals').props[0].reshape(-1,3)@np.linalg.inv(W[:3,:3])@M.T;N/=np.linalg.norm(N,axis=1)[:,None]+1e-12;ci=0
         poly=[];pi=0
         for x in idx:
-            poly.append(x if x>=0 else -x-1)
+            poly.append((x if x>=0 else -x-1,ci));ci+=1
             if x<0:
                 m=mi[0] if same else mi[pi]
                 col=tuple(np.round(mats[m].get('DiffuseColor',[.8,.8,.8]),3)) if mats else (.8,.8,.8)
                 for k in range(1,len(poly)-1):
                     f=[poly[0],poly[k],poly[k+1]]
-                    bycol.setdefault(col,[]).append(V[f[::-1] if flip else f])
+                    if flip: f=f[::-1]
+                    bycol.setdefault(col,[]).append(V[[a for a,_ in f]]);byn.setdefault(col,[]).append(N[[b for _,b in f]])
                 poly=[];pi+=1
-    meshes[l]=bycol
+    meshes[l]=bycol;norms[l]=byn
 for l,bc in meshes.items():
-    ln=LINK[l];n=1
+    ln=LINK[l];n=1;nn=1
     with open(f'{OUT}/meshes/visual/{ln}.obj','w') as o, open(f'{OUT}/meshes/visual/{ln}.mtl','w') as m:
         o.write(f'mtllib {ln}.mtl\n')
         for k,(col,tris) in enumerate(bc.items()):
             tris=np.array(tris);u,inv=np.unique(tris.reshape(-1,3).round(6),axis=0,return_inverse=True)
             m.write(f'newmtl c{k}\nKd {col[0]} {col[1]} {col[2]}\n')
             o.write(f'usemtl c{k}\n'+''.join('v %.6f %.6f %.6f\n'%tuple(v) for v in u))
-            o.write(''.join('f %d %d %d\n'%tuple(f+n) for f in inv.reshape(-1,3)));n+=len(u)
+            nu,ni=np.unique(np.array(norms[l][col]).reshape(-1,3).round(3),axis=0,return_inverse=True)
+            o.write(''.join('vn %.3f %.3f %.3f\n'%tuple(v) for v in nu))
+            o.write(''.join('f %d//%d %d//%d %d//%d\n'%(f[0]+n,g[0]+nn,f[1]+n,g[1]+nn,f[2]+n,g[2]+nn) for f,g in zip(inv.reshape(-1,3),ni.reshape(-1,3))));n+=len(u);nn+=len(nu)
 full={l:trimesh.Trimesh(*(lambda t:(t.reshape(-1,3),np.arange(len(t)*3).reshape(-1,3)))(np.concatenate([np.array(x) for x in bc.values()]))) for l,bc in meshes.items()}
 import os
 from concurrent.futures import ProcessPoolExecutor

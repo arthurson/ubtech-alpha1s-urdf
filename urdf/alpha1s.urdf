@@ -144,7 +144,7 @@
   <parent link="base_link"/><child link="r_hip_roll_link"/>
   <origin xyz="0.000719142 -0.0291204 0.00281727" rpy="0 0 0"/>
   <axis xyz="1 0 0"/>
-  <limit lower="-1.57080" upper="1.57080" effort="0.98" velocity="5.25"/>
+  <limit lower="-1.57080" upper="0.59341" effort="0.98" velocity="5.25"/>
   <dynamics damping="0.05" friction="0.01"/>
 </joint>
 <link name="r_hip_roll_link">
@@ -165,7 +165,7 @@
   <parent link="r_hip_roll_link"/><child link="r_hip_pitch_link"/>
   <origin xyz="-0.00084375 -0.0153596 -0.0455418" rpy="0 0 0"/>
   <axis xyz="0 1 0"/>
-  <limit lower="-1.57080" upper="1.57080" effort="0.98" velocity="5.25"/>
+  <limit lower="-1.44862" upper="1.57080" effort="0.98" velocity="5.25"/>
   <dynamics damping="0.05" friction="0.01"/>
 </joint>
 <link name="r_hip_pitch_link">
@@ -186,7 +186,7 @@
   <parent link="r_hip_pitch_link"/><child link="r_knee_link"/>
   <origin xyz="0.000408973 0 -0.0472548" rpy="0 0 0"/>
   <axis xyz="0 -1 0"/>
-  <limit lower="-2.09440" upper="1.04720" effort="0.98" velocity="5.25"/>
+  <limit lower="-2.09440" upper="0.99484" effort="0.98" velocity="5.25"/>
   <dynamics damping="0.05" friction="0.01"/>
 </joint>
 <link name="r_knee_link">
@@ -207,7 +207,7 @@
   <parent link="r_knee_link"/><child link="r_ankle_pitch_link"/>
   <origin xyz="-8.07251e-05 0 -0.059211" rpy="0 0 0"/>
   <axis xyz="0 -1 0"/>
-  <limit lower="-1.65806" upper="1.48353" effort="0.98" velocity="5.25"/>
+  <limit lower="-1.65806" upper="1.43117" effort="0.98" velocity="5.25"/>
   <dynamics damping="0.05" friction="0.01"/>
 </joint>
 <link name="r_ankle_pitch_link">
@@ -227,7 +227,7 @@
   <parent link="r_ankle_pitch_link"/><child link="r_ankle_roll_link"/>
   <origin xyz="0.00051571 0.0219525 -0.0353552" rpy="0 0 0"/>
   <axis xyz="1 0 0"/>
-  <limit lower="-1.57080" upper="1.57080" effort="0.98" velocity="5.25"/>
+  <limit lower="-0.29671" upper="0.95993" effort="0.98" velocity="5.25"/>
   <dynamics damping="0.05" friction="0.01"/>
 </joint>
 <link name="r_ankle_roll_link">
@@ -248,7 +248,7 @@
   <parent link="base_link"/><child link="l_hip_roll_link"/>
   <origin xyz="0.000719336 0.0294984 0.00283243" rpy="0 0 0"/>
   <axis xyz="1 0 0"/>
-  <limit lower="-1.57080" upper="1.57080" effort="0.98" velocity="5.25"/>
+  <limit lower="-0.71558" upper="1.51844" effort="0.98" velocity="5.25"/>
   <dynamics damping="0.05" friction="0.01"/>
 </joint>
 <link name="l_hip_roll_link">
@@ -269,7 +269,7 @@
   <parent link="l_hip_roll_link"/><child link="l_hip_pitch_link"/>
   <origin xyz="-0.000719339 0.0152665 -0.0458214" rpy="0 0 0"/>
   <axis xyz="0 -1 0"/>
-  <limit lower="-1.57080" upper="1.57080" effort="0.98" velocity="5.25"/>
+  <limit lower="-1.57080" upper="1.39626" effort="0.98" velocity="5.25"/>
   <dynamics damping="0.05" friction="0.01"/>
 </joint>
 <link name="l_hip_pitch_link">
@@ -290,7 +290,7 @@
   <parent link="l_hip_pitch_link"/><child link="l_knee_link"/>
   <origin xyz="0.00034357 0 -0.0469338" rpy="0 0 0"/>
   <axis xyz="0 1 0"/>
-  <limit lower="-1.04720" upper="2.09440" effort="0.98" velocity="5.25"/>
+  <limit lower="-0.97738" upper="2.09440" effort="0.98" velocity="5.25"/>
   <dynamics damping="0.05" friction="0.01"/>
 </joint>
 <link name="l_knee_link">
@@ -311,7 +311,7 @@
   <parent link="l_knee_link"/><child link="l_ankle_pitch_link"/>
   <origin xyz="6.51432e-05 -2.42233e-08 -0.0592885" rpy="0 0 0"/>
   <axis xyz="0 1 0"/>
-  <limit lower="-1.48353" upper="1.65806" effort="0.98" velocity="5.25"/>
+  <limit lower="-1.41372" upper="1.13446" effort="0.98" velocity="5.25"/>
   <dynamics damping="0.05" friction="0.01"/>
 </joint>
 <link name="l_ankle_pitch_link">
@@ -330,7 +330,7 @@
   <parent link="l_ankle_pitch_link"/><child link="l_ankle_roll_link"/>
   <origin xyz="0.000310396 -0.0219033 -0.0353182" rpy="0 0 0"/>
   <axis xyz="1 0 0"/>
-  <limit lower="-1.57080" upper="1.57080" effort="0.98" velocity="5.25"/>
+  <limit lower="-1.22173" upper="0.34907" effort="0.98" velocity="5.25"/>
   <dynamics damping="0.05" friction="0.01"/>
 </joint>
 <link name="l_ankle_roll_link">

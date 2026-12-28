@@ -40,3 +40,6 @@ URDF of the UBTech Alpha 1S (16 revolute joints), generated from `Alpha1s.FBX` +
 - Not run in ROS, RViz, Gazebo or Isaac.
 
 Meshes and actions come from UBTech software; GPL-3.0 covers only the generated description files and grants no rights to that material.
+
+## Actions and servo ranges
+The player reads the official `.hts` / `.tpl` files directly, one per name (`.hts` preferred). The online Action Library is not included: batch-download it in the PC software, then either press "Import action folder" in the player, or bake it in with `python scripts/import_actions.py "<download folder>"`, which also recomputes the servo ranges. Ranges are what the loaded actions use, not mechanical limits.

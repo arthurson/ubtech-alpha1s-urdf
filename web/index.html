@@ -13,6 +13,7 @@ button,select,input[type=number]{font:inherit;color:inherit;background:var(--pan
 :focus-visible{outline:2px solid var(--eye)}
 body.page-fs-fallback{position:fixed;inset:0;z-index:9999}
 @media(max-width:900px){body{height:auto;grid-template:"stage" 55vh "bar" auto "list" 30vh "servo" auto/1fr}}
+.lim{display:flex;gap:4px;align-items:center;font-size:11px;margin-bottom:6px}.lim input[type=number]{width:4.2em;padding:0 2px;font-size:12px}
 </style></head><body>
 <nav id="list"></nav>
 <main id="stage"><div id="info"></div></main>
@@ -48,32 +49,32 @@ new ResizeObserver(()=>{const{clientWidth:w,clientHeight:h}=$('stage');gl.setPix
 
 async function mesh(name){
   const [obj,mtl]=await Promise.all(['obj','mtl'].map(e=>get(`../meshes/visual/${name}.${e}`)));
-  const col={},v=[],parts={};let cur;
+  const col={},v=[],vn=[],parts={},norm={};let cur;
   for(const l of mtl.split('\n')){const a=l.split(' ');if(a[0]==='newmtl')cur=a[1];else if(a[0]==='Kd')col[cur]=a.slice(1).map(Number)}
   for(const l of obj.split('\n')){const a=l.split(' ');
-    if(a[0]==='v')v.push(a.slice(1).map(Number));else if(a[0]==='usemtl')cur=a[1];else if(a[0]==='f')for(let i=1;i<4;i++)(parts[cur]??=[]).push(...v[a[i]-1])}
+    if(a[0]==='v')v.push(a.slice(1).map(Number));else if(a[0]==='usemtl')cur=a[1];else if(a[0]==='vn')vn.push(a.slice(1).map(Number));else if(a[0]==='f')for(let i=1;i<4;i++){const[p,,n]=a[i].split('/');(parts[cur]??=[]).push(...v[p-1]);(norm[cur]??=[]).push(...vn[n-1])}}
   const g=new THREE.Group();
-  for(const k in parts){const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.Float32BufferAttribute(parts[k],3));b.computeVertexNormals();
+  for(const k in parts){const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.Float32BufferAttribute(parts[k],3));b.setAttribute('normal',new THREE.Float32BufferAttribute(norm[k],3));
     g.add(new THREE.Mesh(b,new THREE.MeshStandardMaterial({color:new THREE.Color(...col[k]),roughness:.6,side:THREE.DoubleSide})))}
   scene.add(g);return g;
 }
 const links={},joints=[];let q=[...INIT],acts=[],act=null,t=0,playing=false;
 const audio=new Audio();
 const STR={ // [中文, English]
- actions:['動作','Actions'],servos:['舵機','Servos'],init:['企立','Stand'],zero:['零位','Zero'],phys:['MuJoCo 物理','MuJoCo physics'],push:['推一下','Push'],reset:['重置模擬','Reset sim'],mu:['摩擦','Friction'],
+ actions:['動作','Actions'],imp:['匯入動作資料夾','Import action folder'],noact:['搵唔到 .hts / .tpl 動作','No .hts / .tpl actions found'],servos:['舵機','Servos'],init:['企立','Stand'],zero:['零位','Zero'],phys:['MuJoCo 物理','MuJoCo physics'],push:['推一下','Push'],reset:['重置模擬','Reset sim'],mu:['摩擦','Friction'],
  play:['播放','Play'],pause:['暫停','Pause'],stop:['停止','Stop'],loop:['循環','Loop'],loading:['載入緊模型…','Loading model…'],loadmj:['載入緊 MuJoCo…','Loading MuJoCo…'],error:['出錯（請重新整理再試）：','Error (reload and retry): '],missing:['資料夾入面搵唔到 ','Not found in the folder: '],
  pick:['揀成個 alpha1s_description 資料夾（只讀本機檔案，唔會上載）','Pick the whole alpha1s_description folder (read locally, nothing is uploaded)'],
  g0:['右手','Right arm'],g1:['左手','Left arm'],g2:['右腳','Right leg'],g3:['左腳','Left leg']};
 ['右肩前後|R shoulder pitch','右肩開合|R shoulder roll','右手肘|R elbow','左肩前後|L shoulder pitch','左肩開合|L shoulder roll','左手肘|L elbow','右髖側擺|R hip roll','右髖前後|R hip pitch','右膝|R knee','右踝前後|R ankle pitch','右踝側擺|R ankle roll','左髖側擺|L hip roll','左髖前後|L hip pitch','左膝|L knee','左踝前後|L ankle pitch','左踝側擺|L ankle roll'].forEach((x,i)=>STR['s'+i]=x.split('|'));
-const NAMES=[['Default','初始化'],['Left punch','左出拳'],['Right punch','右出拳'],['Move Leftward','左移'],['Move Rightward','右移'],['Move back','後退'],['Move forward','前進'],['Turn Left','左轉'],['Turn Right','右轉'],['Push-up','俯臥撐'],['get up','起身'],['Presentation extended edition','自我介绍-加长版'],['Presentation','自我介绍'],['Trojan horse','木马屠城记']];
+const NAMES=[['Default','初始化'],['Left punch','左出拳'],['Right punch','右出拳'],['Move Leftward','左移'],['Move Rightward','右移'],['Move back','後退'],['Move forward','前進'],['Turn Left','左轉'],['Turn Right','右轉'],['Push-up','俯臥撐'],['get up','起身'],['Presentation extended edition','自我介绍-加长版'],['Presentation','自我介绍'],['Trojan horse','木马屠城记'],['stand up from the back','背面起身'],['stand up from the front','正面起身'],['default','預設']];
 const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let lang=load('ubx_lang')==='en'?1:0,theme=load('ubx_theme')==='dark'?'dark':'light';
 const T=k=>STR[k][lang];
-const actName=n=>{const base=n.replace(' (1P)',''),p=NAMES.find(x=>x.includes(base));return p?n.replace(base,p[lang?0:1]):n};
+const actName=n=>{const base=n.replace(/ \((1P|tpl)\)/,''),p=NAMES.find(x=>x.some(y=>y.toLowerCase()===base.toLowerCase()));return p?n.replace(base,p[lang?0:1]):n};
 function apply(){
   document.documentElement.lang=lang?'en':'zh-Hant';document.documentElement.dataset.theme=theme;
   document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=T(e.dataset.i18n));
-  document.querySelectorAll('#list button').forEach((b,i)=>b.textContent=actName(acts[i].name));
+  document.querySelectorAll('#list button.act').forEach((b,i)=>b.textContent=actName(acts[i].name));
   $('langBtn').textContent=lang?'中':'EN';$('themeBtn').textContent=theme==='dark'?'☀️':'🌙';$('play').textContent=T(playing?'pause':'play');
 }
 $('langBtn').onclick=()=>{lang=1-lang;save('ubx_lang',lang?'en':'zh');apply();if($('dir'))$('pick').textContent=T('pick')};
@@ -82,11 +83,12 @@ $('fsBtn').onclick=()=>{const d=document,r=d.documentElement,req=r.requestFullsc
   if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else if(req)Promise.resolve(req.call(r)).catch(fb);else fb()};
 apply();
 async function model(){
+  const servo=await get('servo.json','json');
   const x=new DOMParser().parseFromString(await get('../urdf/alpha1s.urdf'),'text/xml');
   const nums=(e,a)=>e.getAttribute(a).split(' ').map(Number);
-  for(const j of x.querySelectorAll('robot>joint[type=revolute]')){const lim=j.querySelector('limit');
+  for(const j of x.querySelectorAll('robot>joint[type=revolute]')){
     joints.push({name:j.getAttribute('name'),parent:j.querySelector('parent').getAttribute('link'),child:j.querySelector('child').getAttribute('link'),
-      pos:new V(...nums(j.querySelector('origin'),'xyz')),axis:new V(...nums(j.querySelector('axis'),'xyz')),off:Math.round(lim.getAttribute('lower')/rad)})}
+      pos:new V(...nums(j.querySelector('origin'),'xyz')),axis:new V(...nums(j.querySelector('axis'),'xyz')),...servo[joints.length]})}
   await Promise.all(['base_link',...joints.map(j=>j.child)].map(async n=>links[n]=await mesh(n)));
 }
 function kinematic(){
@@ -129,6 +131,19 @@ function step(dt){
   for(const[g,b]of sim.bodies){g.position.set(p[3*b],p[3*b+1],p[3*b+2]);g.quaternion.set(r[4*b+1],r[4*b+2],r[4*b+3],r[4*b])}
 }
 
+function parse(buf,name){ // .hts: 33-byte servo packets; .tpl: motion editor template
+  const d=new Uint8Array(buf),v=new DataView(buf),out=[];
+  if(/\.hts$/i.test(name)){let last=Array(16).fill(90);
+    for(let i=0;i+33<=d.length;i+=33){if(d[i]!==0xfb||d[i+1]!==0xbf||d[i+2]!==1)continue;
+      last=last.map((b,k)=>d[i+8+k]<=180?d[i+8+k]:b);const run=d[i+28]*20;out.push([...last,run,Math.max(run,(d[i+29]<<8|d[i+30])*20)])}}
+  else{const find=(sig,from)=>{for(let i=from;i+sig.length<=d.length;i++)if(sig.every((c,k)=>d[i+k]===c))return i;return -1};
+    const tag=[...'Action'].flatMap(c=>[c.charCodeAt(0),0]);
+    for(let m=find(tag,8);m>=0;m=find(tag,m+12)){const j=find([132,0,0,0,132,0,0,0],m+12);if(j<0||j+136>d.length)continue;
+      const a=Array(16).fill(null);for(let k=0;k<16;k++){const id=v.getUint32(j+8+k*8,true),x=v.getUint32(j+12+k*8,true);if(id>=1&&id<=16&&x<=180)a[id-1]=x}
+      if(a.includes(null))continue;const run=v.getFloat32(m-8,true)*20;out.push([...a,run,Math.max(run,v.getFloat32(m-4,true)*20)])}}
+  return out;
+}
+async function fetchFrames(a){if(!a.frames){a.frames=parse(await get('actions/'+a.file,'arrayBuffer'),a.file);if(!a.frames.length)throw Error(a.file)}}
 const dur=()=>act?act.frames.reduce((s,f)=>s+f[17],0)/1000:0;
 function pose(time){ // each frame: move for f[16] ms, then hold until f[17] ms
   let prev=act.frames[0],ms=time*1000;
@@ -147,16 +162,40 @@ function manual(pose){play(false);act=null;t=0;document.querySelector('#list .on
 function ui(){
   // front view order: right arm, left arm, right leg, left leg
   [[0,1,2],[3,4,5],[6,7,8,9,10],[11,12,13,14,15]].forEach((ids,g)=>{
-    const s=document.createElement('fieldset');s.innerHTML=`<legend data-i18n="g${g}"></legend>`+ids.map(i=>`<label>${i+1} <span data-i18n="s${i}"></span><output id="o${i}"></output><input type="range" id="s${i}" min="0" max="180" step="1"></label>`).join('');$('servo').append(s)});
+    const s=document.createElement('fieldset');s.innerHTML=`<legend data-i18n="g${g}"></legend>`+ids.map(i=>`<label>${i+1} <span data-i18n="s${i}"></span><output id="o${i}"></output><input type="range" id="s${i}" step="1"></label>`).join('');$('servo').append(s)});
+  const ranges=()=>joints.forEach((j,i)=>{$('s'+i).min=j.min;$('s'+i).max=j.max});ranges();
   joints.forEach((j,i)=>$('s'+i).oninput=e=>{const p=[...q];p[i]=+e.target.value;manual(p)});
-  for(const a of acts){const b=document.createElement('button');b.onclick=()=>{
-    play(false);document.querySelector('#list .on')?.classList.remove('on');b.classList.add('on');act=a;
-    if(a.music)audio.src=url('music/'+a.music);else audio.removeAttribute('src');seek(0);play(true)};$('list').append(b)}
+  const pick=document.createElement('input');pick.type='file';pick.webkitdirectory=true;pick.multiple=true;pick.hidden=true;
+  const imp=document.createElement('button');imp.dataset.i18n='imp';imp.onclick=()=>pick.click();
+  const box=document.createElement('div');$('list').append(imp,pick,box);
+  function renderList(){
+    box.textContent='';acts.sort((a,b)=>a.name.localeCompare(b.name));
+    for(const a of acts){const b=document.createElement('button');b.className='act'+(a===act?' on':'');b.textContent=actName(a.name);b.onclick=async()=>{
+      try{await fetchFrames(a)}catch(e){return fail(e)}
+      play(false);document.querySelector('#list .on')?.classList.remove('on');b.classList.add('on');act=a;
+      if(a.music)audio.src=a.blob?a.music:url('music/'+a.music);else audio.removeAttribute('src');seek(0);play(true)};box.append(b)}
+  }
+  pick.onchange=async()=>{
+    const stem=f=>f.name.replace(/\.[^.]+$/,'').replace(/\s*\((1P|tpl)\)$/,'').toLowerCase(),all=[...pick.files],mp3={};
+    all.filter(f=>/\.mp3$/i.test(f.name)).forEach(f=>mp3[stem(f)]=f);
+    let n=0;
+    // .hts wins over .tpl of the same name
+    for(const f of all.filter(f=>/\.(hts|tpl)$/i.test(f.name)).sort((a,b)=>/tpl$/i.test(b.name)-/tpl$/i.test(a.name))){
+      const frames=parse(await f.arrayBuffer(),f.name);if(!frames.length)continue;
+      const key=stem(f),old=acts.findIndex(a=>a.name.toLowerCase()===key),a={name:f.name.replace(/\.[^.]+$/,''),file:f.name,frames,blob:true};
+      if(mp3[key])a.music=URL.createObjectURL(mp3[key]);
+      if(old>=0){if(/tpl$/i.test(f.name)&&!/tpl$/i.test(acts[old].file))continue;acts[old]=a}else acts.push(a);
+      frames.forEach(fr=>joints.forEach((j,i)=>{j.min=Math.min(j.min,fr[i]);j.max=Math.max(j.max,fr[i])}));n++;
+    }
+    manual(q);ranges();renderList();apply();pick.value='';
+    if(!n)alert(T('noact'));
+  };
+  renderList();
   $('play').onclick=()=>{if(act&&t>=dur())seek(0);play(!playing)};
   $('stop').onclick=()=>{play(false);if(act)seek(0)};
   $('seek').oninput=e=>{if(act)seek(e.target.value*dur())};
   $('speed').onchange=()=>audio.playbackRate=+$('speed').value;
-  $('init').onclick=()=>manual(INIT);$('zero').onclick=()=>manual(joints.map(j=>Math.max(0,Math.min(180,-j.off))));
+  $('init').onclick=()=>manual(INIT);$('zero').onclick=()=>manual(joints.map(j=>Math.max(j.min,Math.min(j.max,-j.off))));
   $('phys').onchange=async e=>{if(!e.target.checked)return;try{$('info').textContent=T('loadmj');await loadMj();reset();$('info').textContent=''}catch(x){e.target.checked=false;fail(x)}};
   $('reset').onclick=()=>reset();
   $('push').onclick=()=>{if(sim&&$('phys').checked){const a=Math.random()*2*Math.PI;md.qvel[0]+=.3*Math.cos(a);md.qvel[1]+=.3*Math.sin(a)}};
