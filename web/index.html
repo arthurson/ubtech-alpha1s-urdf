@@ -1,0 +1,176 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>Alpha 1S player</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#e6eaec;--panel:#f7f9fa;--ink:#17242a;--line:#c6ced2;--eye:#0f8f93;color-scheme:light}
+:root[data-theme=dark]{--bg:#161d21;--panel:#20292e;--ink:#e3ebee;--line:#38444a;--eye:#21c7c9;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--ink);font:14px/1.4 Barlow,"Noto Sans TC",system-ui,sans-serif;display:grid;grid-template:"list stage servo" minmax(0,1fr) "bar bar bar" auto/220px 1fr 380px}
+#list{grid-area:list;overflow:auto;border-right:1px solid var(--line);padding:8px}#list button{display:block;width:100%;text-align:left;border:0;background:none}#list button.on{background:var(--eye);color:#fff}
+#stage{grid-area:stage;position:relative;min-height:0;overflow:hidden}#stage canvas{position:absolute}#info{position:absolute;left:10px;top:8px;z-index:2}
+#servo{grid-area:servo;overflow:auto;background:var(--panel);padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;align-content:start}
+fieldset{border:0;border-top:3px solid var(--eye);margin:0;padding:4px 0;min-width:0}#servo label{display:block}input[type=range]{width:100%;accent-color:var(--eye)}output{float:right;font-variant-numeric:tabular-nums}
+#bar{grid-area:bar;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px;background:var(--panel);border-top:1px solid var(--line)}#seek{flex:1;min-width:160px}
+button,select,input[type=number]{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:5px 10px;cursor:pointer}
+:focus-visible{outline:2px solid var(--eye)}
+body.page-fs-fallback{position:fixed;inset:0;z-index:9999}
+@media(max-width:900px){body{height:auto;grid-template:"stage" 55vh "bar" auto "list" 30vh "servo" auto/1fr}}
+</style></head><body>
+<nav id="list"></nav>
+<main id="stage"><div id="info"></div></main>
+<section id="servo"></section>
+<footer id="bar">
+<button id="play"></button><button id="stop" data-i18n="stop"></button>
+<input id="seek" type="range" min="0" max="1" step="0.001" value="0" aria-label="timeline"><span id="time"></span>
+<select id="speed" aria-label="speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option></select>
+<label><input type="checkbox" id="loop"> <span data-i18n="loop"></span></label><button id="init" data-i18n="init"></button><button id="zero" data-i18n="zero"></button>
+<label><input type="checkbox" id="phys"> <span data-i18n="phys"></span></label><button id="push" data-i18n="push"></button><button id="reset" data-i18n="reset"></button>
+<label><span data-i18n="mu"></span> <input type="number" id="mu" value="0.5" min="0.1" max="2" step="0.1" style="width:4.5em"></label>
+<button id="langBtn" title="中文 / English"></button><button id="themeBtn" aria-label="light / dark"></button><button id="fsBtn" aria-label="full screen">⛶</button>
+</footer>
+<script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script>
+<script type="module">
+const $=id=>document.getElementById(id),V=THREE.Vector3,Q=THREE.Quaternion,rad=Math.PI/180;
+const INIT=[90,90,90,90,90,90,90,60,76,110,90,90,120,104,70,90];
+const offline=location.protocol==='file:',files=new Map();
+const local=u=>{const k=u.startsWith('../')?u.slice(3):'web/'+u,f=files.get(k);if(!f)throw Error(T('missing')+k);return f};
+const url=u=>offline?URL.createObjectURL(local(u)):u;
+function pickFolder(){return new Promise(res=>{
+  $('info').innerHTML='<p id="pick"></p><input type="file" id="dir" webkitdirectory>';$('pick').textContent=T('pick');
+  $('dir').onchange=e=>{for(const f of e.target.files){const m=f.webkitRelativePath.match(/(?:^|\/)((?:urdf|meshes|mujoco|web)\/.*)$/);if(m)files.set(m[1],f)}
+    $('info').textContent=T('loading');res()}})}
+const get=async(u,t='text')=>{if(offline){const f=local(u);return t==='json'?JSON.parse(await f.text()):f[t]()}const r=await fetch(u);if(!r.ok)throw Error(u+' HTTP '+r.status);return r[t]()};
+const fail=e=>{$('info').textContent=T('error')+e.message;console.error(e)};
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.01,20),gl=new THREE.WebGLRenderer({antialias:true,alpha:true});
+cam.up.set(0,0,1);cam.position.set(1,.45,.38);$('stage').prepend(gl.domElement);
+const orbit=new THREE.OrbitControls(cam,gl.domElement);orbit.target.set(0,0,.2);orbit.update();
+scene.add(new THREE.HemisphereLight(0xffffff,0x556066,.85));const sun=new THREE.DirectionalLight(0xffffff,.45);sun.position.set(2,1,3);scene.add(sun);
+const grid=new THREE.GridHelper(2,20,0x7a8a90,0x7a8a90);grid.rotation.x=Math.PI/2;scene.add(grid);
+new ResizeObserver(()=>{const{clientWidth:w,clientHeight:h}=$('stage');gl.setPixelRatio(devicePixelRatio);gl.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe($('stage'));
+
+async function mesh(name){
+  const [obj,mtl]=await Promise.all(['obj','mtl'].map(e=>get(`../meshes/visual/${name}.${e}`)));
+  const col={},v=[],parts={};let cur;
+  for(const l of mtl.split('\n')){const a=l.split(' ');if(a[0]==='newmtl')cur=a[1];else if(a[0]==='Kd')col[cur]=a.slice(1).map(Number)}
+  for(const l of obj.split('\n')){const a=l.split(' ');
+    if(a[0]==='v')v.push(a.slice(1).map(Number));else if(a[0]==='usemtl')cur=a[1];else if(a[0]==='f')for(let i=1;i<4;i++)(parts[cur]??=[]).push(...v[a[i]-1])}
+  const g=new THREE.Group();
+  for(const k in parts){const b=new THREE.BufferGeometry();b.setAttribute('position',new THREE.Float32BufferAttribute(parts[k],3));b.computeVertexNormals();
+    g.add(new THREE.Mesh(b,new THREE.MeshStandardMaterial({color:new THREE.Color(...col[k]),roughness:.6,side:THREE.DoubleSide})))}
+  scene.add(g);return g;
+}
+const links={},joints=[];let q=[...INIT],acts=[],act=null,t=0,playing=false;
+const audio=new Audio();
+const STR={ // [中文, English]
+ actions:['動作','Actions'],servos:['舵機','Servos'],init:['企立','Stand'],zero:['零位','Zero'],phys:['MuJoCo 物理','MuJoCo physics'],push:['推一下','Push'],reset:['重置模擬','Reset sim'],mu:['摩擦','Friction'],
+ play:['播放','Play'],pause:['暫停','Pause'],stop:['停止','Stop'],loop:['循環','Loop'],loading:['載入緊模型…','Loading model…'],loadmj:['載入緊 MuJoCo…','Loading MuJoCo…'],error:['出錯（請重新整理再試）：','Error (reload and retry): '],missing:['資料夾入面搵唔到 ','Not found in the folder: '],
+ pick:['揀成個 alpha1s_description 資料夾（只讀本機檔案，唔會上載）','Pick the whole alpha1s_description folder (read locally, nothing is uploaded)'],
+ g0:['右手','Right arm'],g1:['左手','Left arm'],g2:['右腳','Right leg'],g3:['左腳','Left leg']};
+['右肩前後|R shoulder pitch','右肩開合|R shoulder roll','右手肘|R elbow','左肩前後|L shoulder pitch','左肩開合|L shoulder roll','左手肘|L elbow','右髖側擺|R hip roll','右髖前後|R hip pitch','右膝|R knee','右踝前後|R ankle pitch','右踝側擺|R ankle roll','左髖側擺|L hip roll','左髖前後|L hip pitch','左膝|L knee','左踝前後|L ankle pitch','左踝側擺|L ankle roll'].forEach((x,i)=>STR['s'+i]=x.split('|'));
+const NAMES=[['Default','初始化'],['Left punch','左出拳'],['Right punch','右出拳'],['Move Leftward','左移'],['Move Rightward','右移'],['Move back','後退'],['Move forward','前進'],['Turn Left','左轉'],['Turn Right','右轉'],['Push-up','俯臥撐'],['get up','起身'],['Presentation extended edition','自我介绍-加长版'],['Presentation','自我介绍'],['Trojan horse','木马屠城记']];
+const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let lang=load('ubx_lang')==='en'?1:0,theme=load('ubx_theme')==='dark'?'dark':'light';
+const T=k=>STR[k][lang];
+const actName=n=>{const base=n.replace(' (1P)',''),p=NAMES.find(x=>x.includes(base));return p?n.replace(base,p[lang?0:1]):n};
+function apply(){
+  document.documentElement.lang=lang?'en':'zh-Hant';document.documentElement.dataset.theme=theme;
+  document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=T(e.dataset.i18n));
+  document.querySelectorAll('#list button').forEach((b,i)=>b.textContent=actName(acts[i].name));
+  $('langBtn').textContent=lang?'中':'EN';$('themeBtn').textContent=theme==='dark'?'☀️':'🌙';$('play').textContent=T(playing?'pause':'play');
+}
+$('langBtn').onclick=()=>{lang=1-lang;save('ubx_lang',lang?'en':'zh');apply();if($('dir'))$('pick').textContent=T('pick')};
+$('themeBtn').onclick=()=>{theme=theme==='dark'?'light':'dark';save('ubx_theme',theme);apply()};
+$('fsBtn').onclick=()=>{const d=document,r=d.documentElement,req=r.requestFullscreen||r.webkitRequestFullscreen,fb=()=>d.body.classList.toggle('page-fs-fallback');
+  if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else if(req)Promise.resolve(req.call(r)).catch(fb);else fb()};
+apply();
+async function model(){
+  const x=new DOMParser().parseFromString(await get('../urdf/alpha1s.urdf'),'text/xml');
+  const nums=(e,a)=>e.getAttribute(a).split(' ').map(Number);
+  for(const j of x.querySelectorAll('robot>joint[type=revolute]')){const lim=j.querySelector('limit');
+    joints.push({name:j.getAttribute('name'),parent:j.querySelector('parent').getAttribute('link'),child:j.querySelector('child').getAttribute('link'),
+      pos:new V(...nums(j.querySelector('origin'),'xyz')),axis:new V(...nums(j.querySelector('axis'),'xyz')),off:Math.round(lim.getAttribute('lower')/rad)})}
+  await Promise.all(['base_link',...joints.map(j=>j.child)].map(async n=>links[n]=await mesh(n)));
+}
+function kinematic(){
+  const b=links.base_link;b.position.set(0,0,0);b.quaternion.identity();
+  joints.forEach((j,i)=>{const p=links[j.parent],c=links[j.child];
+    c.position.copy(j.pos).applyQuaternion(p.quaternion).add(p.position);
+    c.quaternion.setFromAxisAngle(j.axis,(q[i]+j.off)*rad).premultiply(p.quaternion)});
+  // drop the robot so the lowest foot corner touches the floor
+  let low=Infinity;const v=new V();
+  for(const n of ['r_ankle_roll_link','l_ankle_roll_link'])for(const m of links[n].children){
+    if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();const{min,max}=m.geometry.boundingBox;
+    for(let k=0;k<8;k++){v.set(k&1?max.x:min.x,k&2?max.y:min.y,k&4?max.z:min.z).applyQuaternion(links[n].quaternion).add(links[n].position);low=Math.min(low,v.z)}}
+  for(const n in links)links[n].position.z-=low;
+}
+
+let mj,mm,md,sim=null,acc=0;
+async function loadMj(){
+  if(sim)return sim;
+  const opts={};let src='./vendor/mujoco/mujoco.js';
+  if(offline){ // file:// cannot import or fetch: load the module from a blob and hand it the wasm bytes
+    const js=(await get('vendor/mujoco/mujoco.js')).split('import.meta.url').join('"https://mujoco.invalid/mujoco.js"');
+    src=URL.createObjectURL(new Blob([js],{type:'text/javascript'}));opts.wasmBinary=await get('vendor/mujoco/mujoco.wasm','arrayBuffer')}
+  mj=await (await import(src)).default(opts);
+  const xml=await get('../mujoco/alpha1s.xml');
+  mm=mj.MjModel.from_xml_string(xml);md=new mj.MjData(mm);
+  const O=mj.mjtObj,id=(k,n)=>mj.mj_name2id(mm,k.value,n);
+  sim={bodies:Object.keys(links).map(n=>[links[n],id(O.mjOBJ_BODY,n)]),qadr:joints.map(j=>mm.jnt_qposadr[id(O.mjOBJ_JOINT,j.name)]),base:id(O.mjOBJ_BODY,'base_link'),height:0};
+  return sim;
+}
+function reset(){
+  if(!sim)return;kinematic();const h=links.base_link.position.z+.002;
+  mj.mj_resetData(mm,md);const p=md.qpos;p[2]=h;p[3]=1;
+  sim.qadr.forEach((a,i)=>p[a]=md.ctrl[i]=(q[i]+joints[i].off)*rad);mj.mj_forward(mm,md);acc=0;
+}
+function step(dt){
+  joints.forEach((j,i)=>md.ctrl[i]=(q[i]+j.off)*rad);
+  const mu=+$('mu').value||.5,f=mm.geom_friction;for(let i=0;i<f.length;i+=3)f[i]=mu;
+  for(acc+=dt;acc>=.002;acc-=.002)mj.mj_step(mm,md);
+  const p=md.xpos,r=md.xquat;
+  for(const[g,b]of sim.bodies){g.position.set(p[3*b],p[3*b+1],p[3*b+2]);g.quaternion.set(r[4*b+1],r[4*b+2],r[4*b+3],r[4*b])}
+}
+
+const dur=()=>act?act.frames.reduce((s,f)=>s+f[17],0)/1000:0;
+function pose(time){ // each frame: move for f[16] ms, then hold until f[17] ms
+  let prev=act.frames[0],ms=time*1000;
+  for(const f of act.frames){if(ms<f[17]){const k=f[16]?Math.min(1,ms/f[16]):1;return f.slice(0,16).map((a,i)=>prev[i]+(a-prev[i])*k)}ms-=f[17];prev=f}
+  return prev.slice(0,16);
+}
+function play(on){playing=on&&!!act;$('play').textContent=T(playing?'pause':'play');
+  if(playing&&act.music){audio.currentTime=t;audio.playbackRate=+$('speed').value;audio.play().catch(()=>{})}else audio.pause()}
+function seek(v){t=v;q=pose(t);if(act.music)audio.currentTime=t;sync()}
+function sync(){
+  joints.forEach((j,i)=>{$('s'+i).value=q[i];$('o'+i).value=Math.round(q[i])+'°'});
+  const d=dur();$('seek').value=d?t/d:0;$('time').textContent=act?`${t.toFixed(1)} / ${d.toFixed(1)} s`:'';
+}
+function manual(pose){play(false);act=null;t=0;document.querySelector('#list .on')?.classList.remove('on');q=[...pose];sync()}
+
+function ui(){
+  // front view order: right arm, left arm, right leg, left leg
+  [[0,1,2],[3,4,5],[6,7,8,9,10],[11,12,13,14,15]].forEach((ids,g)=>{
+    const s=document.createElement('fieldset');s.innerHTML=`<legend data-i18n="g${g}"></legend>`+ids.map(i=>`<label>${i+1} <span data-i18n="s${i}"></span><output id="o${i}"></output><input type="range" id="s${i}" min="0" max="180" step="1"></label>`).join('');$('servo').append(s)});
+  joints.forEach((j,i)=>$('s'+i).oninput=e=>{const p=[...q];p[i]=+e.target.value;manual(p)});
+  for(const a of acts){const b=document.createElement('button');b.onclick=()=>{
+    play(false);document.querySelector('#list .on')?.classList.remove('on');b.classList.add('on');act=a;
+    if(a.music)audio.src=url('music/'+a.music);else audio.removeAttribute('src');seek(0);play(true)};$('list').append(b)}
+  $('play').onclick=()=>{if(act&&t>=dur())seek(0);play(!playing)};
+  $('stop').onclick=()=>{play(false);if(act)seek(0)};
+  $('seek').oninput=e=>{if(act)seek(e.target.value*dur())};
+  $('speed').onchange=()=>audio.playbackRate=+$('speed').value;
+  $('init').onclick=()=>manual(INIT);$('zero').onclick=()=>manual(joints.map(j=>Math.max(0,Math.min(180,-j.off))));
+  $('phys').onchange=async e=>{if(!e.target.checked)return;try{$('info').textContent=T('loadmj');await loadMj();reset();$('info').textContent=''}catch(x){e.target.checked=false;fail(x)}};
+  $('reset').onclick=()=>reset();
+  $('push').onclick=()=>{if(sim&&$('phys').checked){const a=Math.random()*2*Math.PI;md.qvel[0]+=.3*Math.cos(a);md.qvel[1]+=.3*Math.sin(a)}};
+  sync();apply();
+}
+try{
+  if(offline)await pickFolder();else $('info').textContent=T('loading');
+  [acts]=await Promise.all([get('actions.json','json'),model()]);ui();$('info').textContent='';
+  let last=performance.now();
+  gl.setAnimationLoop(now=>{const dt=Math.min(.05,(now-last)/1000);last=now;
+    if(playing){t+=dt*+$('speed').value;const d=dur();
+      if(t>=d){if($('loop').checked){seek(0);play(true)}else{t=d;play(false)}}
+      q=pose(t);sync()}
+    if($('phys').checked&&sim)step(dt*+$('speed').value);else kinematic();
+    gl.render(scene,cam)});
+}catch(e){fail(e)}
+</script></body></html>

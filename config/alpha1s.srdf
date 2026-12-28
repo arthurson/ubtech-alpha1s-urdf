@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<robot name="alpha1s">
+ <group name="right_arm"><joint name="r_shoulder_pitch_joint"/><joint name="r_shoulder_roll_joint"/><joint name="r_elbow_joint"/></group>
+ <group name="left_arm"><joint name="l_shoulder_pitch_joint"/><joint name="l_shoulder_roll_joint"/><joint name="l_elbow_joint"/></group>
+ <group name="right_leg"><joint name="r_hip_roll_joint"/><joint name="r_hip_pitch_joint"/><joint name="r_knee_joint"/><joint name="r_ankle_pitch_joint"/><joint name="r_ankle_roll_joint"/></group>
+ <group name="left_leg"><joint name="l_hip_roll_joint"/><joint name="l_hip_pitch_joint"/><joint name="l_knee_joint"/><joint name="l_ankle_pitch_joint"/><joint name="l_ankle_roll_joint"/></group>
+ <group name="whole_body"><group name="right_arm"/><group name="left_arm"/><group name="right_leg"/><group name="left_leg"/></group>
+ <group_state name="zero" group="whole_body"><joint name="r_shoulder_pitch_joint" value="0.00000"/><joint name="r_shoulder_roll_joint" value="0.00000"/><joint name="r_elbow_joint" value="0.00000"/><joint name="l_shoulder_pitch_joint" value="0.00000"/><joint name="l_shoulder_roll_joint" value="0.00000"/><joint name="l_elbow_joint" value="0.00000"/><joint name="r_hip_roll_joint" value="0.00000"/><joint name="r_hip_pitch_joint" value="0.00000"/><joint name="r_knee_joint" value="0.00000"/><joint name="r_ankle_pitch_joint" value="0.00000"/><joint name="r_ankle_roll_joint" value="0.00000"/><joint name="l_hip_roll_joint" value="0.00000"/><joint name="l_hip_pitch_joint" value="0.00000"/><joint name="l_knee_joint" value="0.00000"/><joint name="l_ankle_pitch_joint" value="0.00000"/><joint name="l_ankle_roll_joint" value="0.00000"/></group_state>
+ <group_state name="default_stance" group="whole_body"><joint name="r_shoulder_pitch_joint" value="0.00000"/><joint name="r_shoulder_roll_joint" value="1.57080"/><joint name="r_elbow_joint" value="0.00000"/><joint name="l_shoulder_pitch_joint" value="0.00000"/><joint name="l_shoulder_roll_joint" value="-1.57080"/><joint name="l_elbow_joint" value="0.00000"/><joint name="r_hip_roll_joint" value="0.00000"/><joint name="r_hip_pitch_joint" value="-0.52360"/><joint name="r_knee_joint" value="-0.76794"/><joint name="r_ankle_pitch_joint" value="0.26180"/><joint name="r_ankle_roll_joint" value="0.00000"/><joint name="l_hip_roll_joint" value="0.00000"/><joint name="l_hip_pitch_joint" value="0.52360"/><joint name="l_knee_joint" value="0.76794"/><joint name="l_ankle_pitch_joint" value="-0.26180"/><joint name="l_ankle_roll_joint" value="0.00000"/></group_state>
+ <disable_collisions link1="base_link" link2="r_shoulder_pitch_link" reason="Adjacent"/>
+ <disable_collisions link1="r_shoulder_pitch_link" link2="r_shoulder_roll_link" reason="Adjacent"/>
+ <disable_collisions link1="r_shoulder_roll_link" link2="r_elbow_link" reason="Adjacent"/>
+ <disable_collisions link1="base_link" link2="l_shoulder_pitch_link" reason="Adjacent"/>
+ <disable_collisions link1="l_shoulder_pitch_link" link2="l_shoulder_roll_link" reason="Adjacent"/>
+ <disable_collisions link1="l_shoulder_roll_link" link2="l_elbow_link" reason="Adjacent"/>
+ <disable_collisions link1="base_link" link2="r_hip_roll_link" reason="Adjacent"/>
+ <disable_collisions link1="r_hip_roll_link" link2="r_hip_pitch_link" reason="Adjacent"/>
+ <disable_collisions link1="r_hip_pitch_link" link2="r_knee_link" reason="Adjacent"/>
+ <disable_collisions link1="r_knee_link" link2="r_ankle_pitch_link" reason="Adjacent"/>
+ <disable_collisions link1="r_ankle_pitch_link" link2="r_ankle_roll_link" reason="Adjacent"/>
+ <disable_collisions link1="base_link" link2="l_hip_roll_link" reason="Adjacent"/>
+ <disable_collisions link1="l_hip_roll_link" link2="l_hip_pitch_link" reason="Adjacent"/>
+ <disable_collisions link1="l_hip_pitch_link" link2="l_knee_link" reason="Adjacent"/>
+ <disable_collisions link1="l_knee_link" link2="l_ankle_pitch_link" reason="Adjacent"/>
+ <disable_collisions link1="l_ankle_pitch_link" link2="l_ankle_roll_link" reason="Adjacent"/>
+</robot>
