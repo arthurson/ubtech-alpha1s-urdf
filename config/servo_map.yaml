@@ -6,7 +6,7 @@ joints:
   - {servo_id: 4, joint: l_shoulder_pitch_joint, pc_node: "lefthand3", urdf_axis: [0, -1, 0], offset_deg: -90, servo_init: 90, q_init_deg: 0, servo_min: 0, servo_max: 180}
   - {servo_id: 5, joint: l_shoulder_roll_joint, pc_node: "lefthand2", urdf_axis: [-1, 0, 0], offset_deg: -180, servo_init: 90, q_init_deg: -90, servo_min: 0, servo_max: 180}
   - {servo_id: 6, joint: l_elbow_joint, pc_node: "lefthand1", urdf_axis: [-1, 0, 0], offset_deg: -90, servo_init: 90, q_init_deg: 0, servo_min: 0, servo_max: 180}
-  - {servo_id: 7, joint: r_hip_roll_joint, pc_node: "rightleg5", urdf_axis: [1, 0, 0], offset_deg: -90, servo_init: 90, q_init_deg: 0, servo_min: 0, servo_max: 124}
+  - {servo_id: 7, joint: r_hip_roll_joint, pc_node: "rightleg5", urdf_axis: [1, 0, 0], offset_deg: -90, servo_init: 90, q_init_deg: 0, servo_min: 0, servo_max: 127}
   - {servo_id: 8, joint: r_hip_pitch_joint, pc_node: "rightleg4", urdf_axis: [0, 1, 0], offset_deg: -90, servo_init: 60, q_init_deg: -30, servo_min: 7, servo_max: 180}
   - {servo_id: 9, joint: r_knee_joint, pc_node: "rightleg3", urdf_axis: [0, -1, 0], offset_deg: -120, servo_init: 76, q_init_deg: -44, servo_min: 0, servo_max: 177}
   - {servo_id: 10, joint: r_ankle_pitch_joint, pc_node: "rightleg2", urdf_axis: [0, -1, 0], offset_deg: -95, servo_init: 110, q_init_deg: 15, servo_min: 0, servo_max: 177}
@@ -14,5 +14,5 @@ joints:
   - {servo_id: 12, joint: l_hip_roll_joint, pc_node: "leftleg5", urdf_axis: [1, 0, 0], offset_deg: -90, servo_init: 90, q_init_deg: 0, servo_min: 49, servo_max: 177}
   - {servo_id: 13, joint: l_hip_pitch_joint, pc_node: "leftleg4", urdf_axis: [0, -1, 0], offset_deg: -90, servo_init: 120, q_init_deg: 30, servo_min: 0, servo_max: 170}
   - {servo_id: 14, joint: l_knee_joint, pc_node: "leftleg3", urdf_axis: [0, 1, 0], offset_deg: -60, servo_init: 104, q_init_deg: 44, servo_min: 4, servo_max: 180}
-  - {servo_id: 15, joint: l_ankle_pitch_joint, pc_node: "leftleg2", urdf_axis: [0, 1, 0], offset_deg: -85, servo_init: 70, q_init_deg: -15, servo_min: 4, servo_max: 150}
-  - {servo_id: 16, joint: l_ankle_roll_joint, pc_node: "liftleg1", urdf_axis: [1, 0, 0], offset_deg: -90, servo_init: 90, q_init_deg: 0, servo_min: 20, servo_max: 110}
+  - {servo_id: 15, joint: l_ankle_pitch_joint, pc_node: "leftleg2", urdf_axis: [0, 1, 0], offset_deg: -85, servo_init: 70, q_init_deg: -15, servo_min: 0, servo_max: 150}
+  - {servo_id: 16, joint: l_ankle_roll_joint, pc_node: "liftleg1", urdf_axis: [1, 0, 0], offset_deg: -90, servo_init: 90, q_init_deg: 0, servo_min: 20, servo_max: 115}

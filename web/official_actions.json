@@ -1,0 +1,361 @@
+{
+ "source": "http://services.ubtrobot.com/ubx/action/getListByPageForPc",
+ "filter": {
+  "actionResource": "0",
+  "author": "UBT"
+ },
+ "notes": "Official Actions set only. User-uploaded/community entries (actionResource=1) and the non-action baseaction.zip (actionId 59) are excluded.",
+ "actions": [
+  {
+   "actionId": 37002,
+   "name": "好爸爸坏爸爸",
+   "actionType": 0,
+   "actionSonType": 1,
+   "description": "2017年父亲节--《好爸爸坏爸爸》",
+   "sourceUrl": "https://video.ubtrobot.com/actions/alpha1/1507808028.zip",
+   "localFile": "好爸爸坏爸爸.hts",
+   "localMusic": "好爸爸坏爸爸.mp3"
+  },
+  {
+   "actionId": 36992,
+   "name": "爸爸去哪儿",
+   "actionType": 0,
+   "actionSonType": 1,
+   "description": "2017年父亲节--《爸爸去哪儿》",
+   "sourceUrl": "https://video.ubtrobot.com/actions/alpha1/1507808019.zip",
+   "localFile": "爸爸去哪儿.hts",
+   "localMusic": "爸爸去哪儿.mp3"
+  },
+  {
+   "actionId": 36982,
+   "name": "爸爸回来了",
+   "actionType": 0,
+   "actionSonType": 1,
+   "description": "2017年父亲节--《爸爸回来了》",
+   "sourceUrl": "https://video.ubtrobot.com/actions/alpha1/1507808018.zip",
+   "localFile": "爸爸回来了.hts",
+   "localMusic": "爸爸回来了.mp3"
+  },
+  {
+   "actionId": 35132,
+   "name": "大头儿子小头爸爸",
+   "actionType": 3,
+   "actionSonType": 1,
+   "description": "六一儿童动作舞蹈-大头儿子小头爸爸",
+   "sourceUrl": "https://video.ubtrobot.com/actions/alpha1/1507808023.zip",
+   "localFile": "大头儿子小头爸爸.hts",
+   "localMusic": "大头儿子小头爸爸.mp3"
+  },
+  {
+   "actionId": 35122,
+   "name": "葫芦娃",
+   "actionType": 1,
+   "actionSonType": 1,
+   "description": "六一儿童动作舞蹈-葫芦娃",
+   "sourceUrl": "https://video.ubtrobot.com/actions/alpha1/1507808026.zip",
+   "localFile": "葫芦娃.hts",
+   "localMusic": "葫芦娃.mp3"
+  },
+  {
+   "actionId": 35102,
+   "name": "喜羊羊与灰太狼",
+   "actionType": 1,
+   "actionSonType": 1,
+   "description": "六一儿童动作歌曲-喜羊羊与灰太狼",
+   "sourceUrl": "https://video.ubtrobot.com/actions/alpha1/1507808027.zip",
+   "localFile": "喜羊羊与灰太狼.hts",
+   "localMusic": "喜羊羊与灰太狼.mp3"
+  },
+  {
+   "actionId": 35072,
+   "name": "猴哥",
+   "actionType": 1,
+   "actionSonType": 1,
+   "description": "六一儿童动作歌曲-猴哥",
+   "sourceUrl": "https://video.ubtrobot.com/actions/alpha1/1507808025.zip",
+   "localFile": "猴哥.hts",
+   "localMusic": "猴哥.mp3"
+  },
+  {
+   "actionId": 35062,
+   "name": "黑猫警长",
+   "actionType": 1,
+   "actionSonType": 1,
+   "description": "六一儿童动作歌曲-黑猫警长",
+   "sourceUrl": "https://video.ubtrobot.com/actions/alpha1/1507808024.zip",
+   "localFile": "黑猫警长.hts",
+   "localMusic": "黑猫警长.mp3"
+  },
+  {
+   "actionId": 35042,
+   "name": "聪明的一休",
+   "actionType": 1,
+   "actionSonType": 1,
+   "description": "六一儿童动作歌曲-聪明的一休",
+   "sourceUrl": "https://video.ubtrobot.com/actions/alpha1/1507808022.zip",
+   "localFile": "聪明的一休.hts",
+   "localMusic": "聪明的一休.mp3"
+  },
+  {
+   "actionId": 12731,
+   "name": "Seasons",
+   "actionType": 0,
+   "actionSonType": 5,
+   "description": "The four seasons",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/5/四季.zip",
+   "localFile": "Seasons.hts",
+   "localMusic": "Seasons.mp3"
+  },
+  {
+   "actionId": 7052,
+   "name": "The city mouse and the country mouse 4",
+   "actionType": 0,
+   "actionSonType": 5,
+   "description": "The story of two mouses.",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/5/1470215558726.zip",
+   "localFile": "The city mouse and the country mouse 4.hts",
+   "localMusic": "The city mouse and the country mouse 4.mp3"
+  },
+  {
+   "actionId": 7042,
+   "name": "The city mouse and the country mouse 3",
+   "actionType": 0,
+   "actionSonType": 5,
+   "description": "The story of two mouses.",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/5/1470214546882.zip",
+   "localFile": "The city mouse and the country mouse 3.hts",
+   "localMusic": "The city mouse and the country mouse 3.mp3"
+  },
+  {
+   "actionId": 7032,
+   "name": "The city mouse and the country mouse 2",
+   "actionType": 0,
+   "actionSonType": 5,
+   "description": "The story of two mouses.",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/5/1470214298523.zip",
+   "localFile": "The city mouse and the country mouse 2.hts",
+   "localMusic": "The city mouse and the country mouse 2.mp3"
+  },
+  {
+   "actionId": 7022,
+   "name": "The city mouse and the country mouse 1",
+   "actionType": 0,
+   "actionSonType": 5,
+   "description": "The story of two mouses.",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/5/1470214037310.zip",
+   "localFile": "The city mouse and the country mouse 1.hts",
+   "localMusic": "The city mouse and the country mouse 1.mp3"
+  },
+  {
+   "actionId": 6962,
+   "name": "Yankee doodle dandy",
+   "actionType": 1,
+   "actionSonType": 1,
+   "description": "Dance of Yankee doodle dandy.",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/1470043507450.zip",
+   "localFile": "Yankee doodle dandy.hts",
+   "localMusic": "Yankee doodle dandy.mp3"
+  },
+  {
+   "actionId": 6912,
+   "name": "When harlem met brooklyn",
+   "actionType": 1,
+   "actionSonType": 1,
+   "description": "When harlem met brooklyn,when Alpha starts to dance..",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/1469762902781.zip",
+   "localFile": "When harlem met brooklyn.hts",
+   "localMusic": "When harlem met brooklyn.mp3"
+  },
+  {
+   "actionId": 6892,
+   "name": "Electrical zone",
+   "actionType": 1,
+   "actionSonType": 1,
+   "description": "Enjoy the robot smooth dance~",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/1469760558352.zip",
+   "localFile": "Electrical zone.hts",
+   "localMusic": "Electrical zone.mp3"
+  },
+  {
+   "actionId": 6882,
+   "name": "Do it better",
+   "actionType": 0,
+   "actionSonType": 1,
+   "description": "Let's do it better.",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/1469696584353.zip",
+   "localFile": "Do it better.hts",
+   "localMusic": "Do it better.mp3"
+  },
+  {
+   "actionId": 6872,
+   "name": "Discovery",
+   "actionType": 0,
+   "actionSonType": 1,
+   "description": "Dance:Discovery",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/1469695929526.zip",
+   "localFile": "Discovery.hts",
+   "localMusic": "Discovery.mp3"
+  },
+  {
+   "actionId": 6862,
+   "name": "Come and play",
+   "actionType": 1,
+   "actionSonType": 1,
+   "description": "Come and dance~",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/1469694198822.zip",
+   "localFile": "Come and play.hts",
+   "localMusic": "Come and play.mp3"
+  },
+  {
+   "actionId": 4852,
+   "name": "Alice in wonderland 1",
+   "actionType": 3,
+   "actionSonType": 3,
+   "description": "Story:Alice in wonderland 1",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/Alice in wonderland 1.zip",
+   "localFile": "Alice in wonderland 1.hts",
+   "localMusic": "Alice in wonderland 1.mp3"
+  },
+  {
+   "actionId": 2952,
+   "name": "Sirius",
+   "actionType": 2,
+   "actionSonType": 1,
+   "description": "Dance with Sirius!",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/9/Sirius.zip",
+   "localFile": "Sirius.hts",
+   "localMusic": "Sirius.mp3"
+  },
+  {
+   "actionId": 2942,
+   "name": "Rotan-Give Them",
+   "actionType": 2,
+   "actionSonType": 1,
+   "description": "The dance of Rotan-Give them.",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/2/Rotan-Give Them.zip",
+   "localFile": "Rotan-Give Them.hts",
+   "localMusic": "Rotan-Give Them.mp3"
+  },
+  {
+   "actionId": 2932,
+   "name": "A secret life",
+   "actionType": 2,
+   "actionSonType": 1,
+   "description": "Dance of A secret life ",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/9/A secret life.zip",
+   "localFile": "A secret life.hts",
+   "localMusic": "A secret life.mp3"
+  },
+  {
+   "actionId": 2462,
+   "name": "dance 10",
+   "actionType": 2,
+   "actionSonType": 1,
+   "description": "Dance movement",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/2/dance 10.zip",
+   "localFile": "dance 10.hts"
+  },
+  {
+   "actionId": 2442,
+   "name": "dance 9",
+   "actionType": 2,
+   "actionSonType": 1,
+   "description": "Dance movement",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/2/dance 9.zip",
+   "localFile": "dance 9.hts"
+  },
+  {
+   "actionId": 2432,
+   "name": "dance 8",
+   "actionType": 2,
+   "actionSonType": 1,
+   "description": "Dance movement",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/2/dance 8.zip",
+   "localFile": "dance 8.hts"
+  },
+  {
+   "actionId": 2402,
+   "name": "dance 7",
+   "actionType": 2,
+   "actionSonType": 1,
+   "description": "Dance movement",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/1/dance 7.zip",
+   "localFile": "dance 7.hts"
+  },
+  {
+   "actionId": 2352,
+   "name": "dance 5",
+   "actionType": 2,
+   "actionSonType": 1,
+   "description": "Dance movement",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/1/dance 5.zip",
+   "localFile": "dance 5.hts"
+  },
+  {
+   "actionId": 2342,
+   "name": "dance 4",
+   "actionType": 2,
+   "actionSonType": 1,
+   "description": "Dance movement.",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/1/dance 4.zip",
+   "localFile": "dance 4.hts"
+  },
+  {
+   "actionId": 2322,
+   "name": "dance 3",
+   "actionType": 2,
+   "actionSonType": 1,
+   "description": "Dance movement",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/1/dance 3.zip",
+   "localFile": "dance 3.hts"
+  },
+  {
+   "actionId": 2312,
+   "name": "dance 2",
+   "actionType": 2,
+   "actionSonType": 1,
+   "description": "Dance movement",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/2/dance 2.zip",
+   "localFile": "dance 2.hts"
+  },
+  {
+   "actionId": 2302,
+   "name": "dance 1",
+   "actionType": 2,
+   "actionSonType": 1,
+   "description": "Dance movement",
+   "sourceUrl": "https://services.ubtrobot.com/action/4870/2/dance 1.zip",
+   "localFile": "dance 1.hts"
+  },
+  {
+   "actionId": 411,
+   "name": "The fox without a tail",
+   "actionType": 3,
+   "actionSonType": 2,
+   "description": "Story《The fox without a tail》",
+   "sourceUrl": "https://services.ubtrobot.com/action/16/3/The fox without a tail.zip",
+   "localFile": "The fox without a tail.hts",
+   "localMusic": "The fox without a tail.mp3"
+  },
+  {
+   "actionId": 401,
+   "name": "The deer in the cowshed",
+   "actionType": 3,
+   "actionSonType": 2,
+   "description": "Story《The deer in the cowshed》",
+   "sourceUrl": "https://services.ubtrobot.com/action/16/3/The deer in the cowshed.zip",
+   "localFile": "The deer in the cowshed.hts",
+   "localMusic": "The deer in the cowshed.mp3"
+  },
+  {
+   "actionId": 311,
+   "name": "Trojan War",
+   "actionType": 3,
+   "actionSonType": 2,
+   "description": "Story:Trojan War",
+   "sourceUrl": "https://services.ubtrobot.com/action/16/3/Trojan War.zip",
+   "localFile": "Trojan War.hts",
+   "localMusic": "Trojan War.mp3"
+  }
+ ]
+}

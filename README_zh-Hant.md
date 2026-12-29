@@ -42,6 +42,7 @@ UBTech Alpha 1S 嘅 URDF(16 個 revolute joint),由 PC 軟件 2.3.1 入面嘅 `A
 - 亦可以直接開 `web/index.html`(`file://`),頁面會叫你揀一次成個 `alpha1s_description` 資料夾。
 - `.hts` 時序係推斷:每個 33-byte frame 嘅 byte 28 = 移動時間、byte 29-30 = frame 長度,單位 20 ms。
 - 冇 root motion:非物理模式只會將最低嘅腳貼地,唔會行前。
+- 開咗 MuJoCo 物理之後,每次撳新動作會先 reset 去企立位再播。
 - `web/actions.json`、`mujoco/alpha1s.xml` 由 `scripts/import_actions.py` 生成。
 - `web/vendor/`:three.js、OrbitControls(MIT)、MuJoCo WASM(Apache-2.0),抄自 ubtech-alpha2-urdf。
 - 介面:中 / 英、光 / 暗、全螢幕。
@@ -50,4 +51,4 @@ UBTech Alpha 1S 嘅 URDF(16 個 revolute joint),由 PC 軟件 2.3.1 入面嘅 `A
 將成個資料夾 push 上 GitHub,Settings → Pages → Deploy from a branch → `main` / `(root)`。
 
 ## 動作同舵機範圍
-player 直接讀官方 `.hts` / `.tpl`,同名只出一個(`.hts` 優先)。線上 Action Library 未包括:喺 PC 軟件 Batch Download,之後喺 player 撳「匯入動作資料夾」,或者行 `python scripts/import_actions.py "<下載資料夾>"` 永久加入兼重新計舵機範圍。範圍係已載入動作用過嘅值,唔係機械限位。
+player 直接讀官方 `.hts` / `.tpl`,同名只出一個(`.hts` 優先)。已收錄 PC 軟件 2.3.1 內建 30 個動作,加埋線上 Action Library「Official Actions」全部 36 個官方動作(API `actionResource=0`、作者 `UBT`);扣返 4 個完全相同嘅重複動作後共 62 個,其中 41 個有 MP3 音樂;官方來源 ID、描述同網址記錄喺 `web/official_actions.json`。Playlist 分類跟官方 Action Library 分頁(全部、舞蹈、故事、運動、兒歌、教育,中英文介面都有);已內置動作嘅分類映射喺 `web/action_categories.json`,匯入而未有名稱對應嘅動作會歸入「其他」。Action Library 用戶上載／第三方動作(`actionResource=1`)入面播到嘅另外放喺「用戶上載」來源分頁:共 11,890 個,其中 5,138 個有音樂;按 `actionSonType` 分類,有搜尋框,符合嘅動作一次過全部列出。檔案用內容 MD5 去重後放喺 `web/user_actions/`(10,486 個)、`web/user_music/`(1,922 個)同 `web/user_actions.json`,可以用 `python scripts/import_user_actions.py <metadata.json> <zip 資料夾>` 重建。全部 13,570 條用戶上載記錄入面,1,031 條冇 ZIP 路徑;其餘下載同驗證後有 11,890 條可播放動作,其他主要係 607 個 404 網址、1 個私網地址、1 個非 ZIP 回應同 38 個冇有效 frames 嘅 ZIP;非動作檔 `baseaction.zip` 唔計。想再加其他資料夾,可以喺 player 撳「匯入動作資料夾」,或者行 `python scripts/import_actions.py "<下載資料夾>"` 永久加入兼重新計舵機範圍(只計官方／內建動作)。範圍係已載入動作用過嘅值,唔係機械限位。

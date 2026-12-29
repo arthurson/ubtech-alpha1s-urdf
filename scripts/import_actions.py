@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Rebuild web/actions, web/music, actions.json and servo ranges (stdlib only).
+"""Rebuild web/actions, web/music, actions.json (categories from web/action_categories.json) and servo ranges (stdlib only).
 usage: python scripts/import_actions.py ["folder with downloaded actions" ...]
 One action per name: 1S .hts, then 1P .hts, then .tpl. .zip downloads are unpacked."""
 import json,math,os,re,shutil,struct,sys,tempfile,zipfile,hashlib
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');W=os.path.join(ROOT,'web')
+CATS={}
+if os.path.exists(os.path.join(W,'action_categories.json')):
+    CATS={k.lower():v for k,v in json.load(open(os.path.join(W,'action_categories.json'),encoding='utf-8')).items()}
 def fix(s):
     for c in ('latin1','cp1252'):
         try: return s.encode(c).decode('gbk')
@@ -48,6 +51,7 @@ stage=tempfile.mkdtemp(dir=tmp);os.mkdir(stage+'/actions');os.mkdir(stage+'/musi
 for key,stem,p,ext in sorted(picked):
     a={'name':stem,'file':stem+ext};shutil.copy(p,f'{stage}/actions/{a["file"]}')
     if key in mp3: a['music']=stem+'.mp3';shutil.copy(mp3[key],f'{stage}/music/{a["music"]}')
+    a['category']=CATS.get(key,'other')
     values+=frames(p);acts.append(a)
 for d in('actions','music'):
     shutil.rmtree(f'{W}/{d}',ignore_errors=True);shutil.copytree(f'{stage}/{d}',f'{W}/{d}')

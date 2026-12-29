@@ -1,140 +1,353 @@
 [
  {
-  "name": "a secret life",
-  "file": "a secret life.hts",
-  "music": "a secret life.mp3"
+  "name": "A secret life",
+  "file": "A secret life.hts",
+  "music": "A secret life.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "Alice in wonderland 1",
+  "file": "Alice in wonderland 1.hts",
+  "music": "Alice in wonderland 1.mp3",
+  "category": "sport"
+ },
+ {
+  "name": "Come and play",
+  "file": "Come and play.hts",
+  "music": "Come and play.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "dance 1",
+  "file": "dance 1.hts",
+  "category": "dance"
+ },
+ {
+  "name": "dance 10",
+  "file": "dance 10.hts",
+  "category": "dance"
+ },
+ {
+  "name": "dance 2",
+  "file": "dance 2.hts",
+  "category": "dance"
+ },
+ {
+  "name": "dance 3",
+  "file": "dance 3.hts",
+  "category": "dance"
+ },
+ {
+  "name": "dance 4",
+  "file": "dance 4.hts",
+  "category": "dance"
+ },
+ {
+  "name": "dance 5",
+  "file": "dance 5.hts",
+  "category": "dance"
+ },
+ {
+  "name": "dance 7",
+  "file": "dance 7.hts",
+  "category": "dance"
+ },
+ {
+  "name": "dance 8",
+  "file": "dance 8.hts",
+  "category": "dance"
+ },
+ {
+  "name": "dance 9",
+  "file": "dance 9.hts",
+  "category": "dance"
  },
  {
   "name": "Default",
-  "file": "Default.hts"
+  "file": "Default.hts",
+  "category": "sport"
+ },
+ {
+  "name": "Discovery",
+  "file": "Discovery.hts",
+  "music": "Discovery.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "Do it better",
+  "file": "Do it better.hts",
+  "music": "Do it better.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "Electrical zone",
+  "file": "Electrical zone.hts",
+  "music": "Electrical zone.mp3",
+  "category": "dance"
  },
  {
   "name": "get up",
   "file": "get up.hts",
-  "music": "get up.mp3"
+  "music": "get up.mp3",
+  "category": "dance"
  },
  {
   "name": "Happy Birthday",
   "file": "Happy Birthday.hts",
-  "music": "Happy Birthday.mp3"
+  "music": "Happy Birthday.mp3",
+  "category": "chant"
  },
  {
   "name": "Left punch",
-  "file": "Left punch.hts"
+  "file": "Left punch.hts",
+  "category": "sport"
  },
  {
   "name": "Move back",
-  "file": "Move back.hts"
+  "file": "Move back.hts",
+  "category": "sport"
  },
  {
   "name": "Move forward",
-  "file": "Move forward.hts"
+  "file": "Move forward.hts",
+  "category": "sport"
  },
  {
   "name": "Move Leftward",
-  "file": "Move Leftward.hts"
+  "file": "Move Leftward.hts",
+  "category": "sport"
  },
  {
   "name": "Move Rightward",
-  "file": "Move Rightward.hts"
+  "file": "Move Rightward.hts",
+  "category": "sport"
  },
  {
   "name": "Presentation",
   "file": "Presentation.hts",
-  "music": "Presentation.mp3"
+  "music": "Presentation.mp3",
+  "category": "education"
  },
  {
   "name": "Presentation extended edition",
   "file": "Presentation extended edition.hts",
-  "music": "Presentation extended edition.mp3"
+  "music": "Presentation extended edition.mp3",
+  "category": "education"
  },
  {
   "name": "Push-up",
-  "file": "Push-up.hts"
+  "file": "Push-up.hts",
+  "category": "sport"
  },
  {
   "name": "Right punch",
-  "file": "Right punch.hts"
+  "file": "Right punch.hts",
+  "category": "sport"
  },
  {
   "name": "Rotan-Give Them",
   "file": "Rotan-Give Them.hts",
-  "music": "Rotan-Give Them.mp3"
+  "music": "Rotan-Give Them.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "Seasons",
+  "file": "Seasons.hts",
+  "music": "Seasons.mp3",
+  "category": "education"
  },
  {
   "name": "Sirius",
   "file": "Sirius.hts",
-  "music": "Sirius.mp3"
+  "music": "Sirius.mp3",
+  "category": "dance"
  },
  {
   "name": "Sorry sorry",
   "file": "Sorry sorry.hts",
-  "music": "Sorry sorry.mp3"
+  "music": "Sorry sorry.mp3",
+  "category": "dance"
  },
  {
   "name": "stand up from the back",
-  "file": "stand up from the back.tpl"
+  "file": "stand up from the back.tpl",
+  "category": "sport"
  },
  {
   "name": "stand up from the front",
-  "file": "stand up from the front.tpl"
+  "file": "stand up from the front.tpl",
+  "category": "sport"
  },
  {
   "name": "sweet and sour",
   "file": "sweet and sour.hts",
-  "music": "sweet and sour.mp3"
+  "music": "sweet and sour.mp3",
+  "category": "dance"
  },
  {
-  "name": "Trojan horse",
-  "file": "Trojan horse.hts",
-  "music": "Trojan horse.mp3"
+  "name": "The city mouse and the country mouse 1",
+  "file": "The city mouse and the country mouse 1.hts",
+  "music": "The city mouse and the country mouse 1.mp3",
+  "category": "education"
+ },
+ {
+  "name": "The city mouse and the country mouse 2",
+  "file": "The city mouse and the country mouse 2.hts",
+  "music": "The city mouse and the country mouse 2.mp3",
+  "category": "education"
+ },
+ {
+  "name": "The city mouse and the country mouse 3",
+  "file": "The city mouse and the country mouse 3.hts",
+  "music": "The city mouse and the country mouse 3.mp3",
+  "category": "education"
+ },
+ {
+  "name": "The city mouse and the country mouse 4",
+  "file": "The city mouse and the country mouse 4.hts",
+  "music": "The city mouse and the country mouse 4.mp3",
+  "category": "education"
+ },
+ {
+  "name": "The deer in the cowshed",
+  "file": "The deer in the cowshed.hts",
+  "music": "The deer in the cowshed.mp3",
+  "category": "story"
+ },
+ {
+  "name": "The fox without a tail",
+  "file": "The fox without a tail.hts",
+  "music": "The fox without a tail.mp3",
+  "category": "story"
+ },
+ {
+  "name": "Trojan War",
+  "file": "Trojan War.hts",
+  "music": "Trojan War.mp3",
+  "category": "story"
  },
  {
   "name": "Turn Left",
-  "file": "Turn Left.hts"
+  "file": "Turn Left.hts",
+  "category": "sport"
  },
  {
   "name": "Turn Right",
-  "file": "Turn Right.hts"
+  "file": "Turn Right.hts",
+  "category": "sport"
  },
  {
   "name": "Waka waka",
   "file": "Waka waka.hts",
-  "music": "Waka waka.mp3"
+  "music": "Waka waka.mp3",
+  "category": "dance"
  },
  {
   "name": "we are taking off",
   "file": "we are taking off.hts",
-  "music": "we are taking off.mp3"
+  "music": "we are taking off.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "When harlem met brooklyn",
+  "file": "When harlem met brooklyn.hts",
+  "music": "When harlem met brooklyn.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "Yankee doodle dandy",
+  "file": "Yankee doodle dandy.hts",
+  "music": "Yankee doodle dandy.mp3",
+  "category": "dance"
  },
  {
   "name": "串烧",
   "file": "串烧.hts",
-  "music": "串烧.mp3"
+  "music": "串烧.mp3",
+  "category": "dance"
  },
  {
   "name": "刻舟求剑",
   "file": "刻舟求剑.hts",
-  "music": "刻舟求剑.mp3"
+  "music": "刻舟求剑.mp3",
+  "category": "story"
+ },
+ {
+  "name": "喜羊羊与灰太狼",
+  "file": "喜羊羊与灰太狼.hts",
+  "music": "喜羊羊与灰太狼.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "大头儿子小头爸爸",
+  "file": "大头儿子小头爸爸.hts",
+  "music": "大头儿子小头爸爸.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "好爸爸坏爸爸",
+  "file": "好爸爸坏爸爸.hts",
+  "music": "好爸爸坏爸爸.mp3",
+  "category": "dance"
  },
  {
   "name": "小苹果",
   "file": "小苹果.hts",
-  "music": "小苹果.mp3"
+  "music": "小苹果.mp3",
+  "category": "dance"
  },
  {
   "name": "木马屠城记",
   "file": "木马屠城记.hts",
-  "music": "木马屠城记.mp3"
+  "music": "木马屠城记.mp3",
+  "category": "story"
  },
  {
   "name": "江南style",
   "file": "江南style.hts",
-  "music": "江南style.mp3"
+  "music": "江南style.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "爸爸去哪儿",
+  "file": "爸爸去哪儿.hts",
+  "music": "爸爸去哪儿.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "爸爸回来了",
+  "file": "爸爸回来了.hts",
+  "music": "爸爸回来了.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "猴哥",
+  "file": "猴哥.hts",
+  "music": "猴哥.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "聪明的一休",
+  "file": "聪明的一休.hts",
+  "music": "聪明的一休.mp3",
+  "category": "dance"
  },
  {
   "name": "自我介绍-加长版",
   "file": "自我介绍-加长版.hts",
-  "music": "自我介绍-加长版.mp3"
+  "music": "自我介绍-加长版.mp3",
+  "category": "education"
+ },
+ {
+  "name": "葫芦娃",
+  "file": "葫芦娃.hts",
+  "music": "葫芦娃.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "黑猫警长",
+  "file": "黑猫警长.hts",
+  "music": "黑猫警长.mp3",
+  "category": "dance"
  }
 ]
