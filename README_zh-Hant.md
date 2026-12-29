@@ -39,9 +39,11 @@ UBTech Alpha 1S 嘅 URDF(16 個 revolute joint),由 PC 軟件 2.3.1 入面嘅 `A
 喺 package 根目錄行 `python3 -m http.server 8000`,開 http://localhost:8000/web/
 
 - 16 條舵機滑桿(0–180°)、官方 `.hts` 動作同音樂、MuJoCo WASM 物理(推一下、重置、摩擦)。
+- MuJoCo 物理預設開啟,載入頁面後會自動啟用;如果載入失敗會自動取消勾選。
 - 亦可以直接開 `web/index.html`(`file://`),頁面會叫你揀一次成個 `alpha1s_description` 資料夾。
 - `.hts` 時序係推斷:每個 33-byte frame 嘅 byte 28 = 移動時間、byte 29-30 = frame 長度,單位 20 ms。
-- 冇 root motion:非物理模式只會將最低嘅腳貼地,唔會行前。
+- 動作本身冇 root motion:播放動作時唔會自動行前;要移動位置可以用舞台右下角嘅前／後／左／右方向掣(亦支援鍵盤 W/A/S/D 或方向鍵,按住可連續移動),中間嘅 ⌂ 掣會傳回原點,鏡頭會跟住機械人。
+- 動作列表嘅中文會用 `web/zh_hant.js` 轉做繁體中文(包括名稱、描述 tooltip 同搜尋;簡體或繁體搜尋都搵到),英文介面唔受影響。
 - 開咗 MuJoCo 物理之後,每次撳新動作會先 reset 去企立位再播。
 - `web/actions.json`、`mujoco/alpha1s.xml` 由 `scripts/import_actions.py` 生成。
 - `web/vendor/`:three.js、OrbitControls(MIT)、MuJoCo WASM(Apache-2.0),抄自 ubtech-alpha2-urdf。

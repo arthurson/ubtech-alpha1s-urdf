@@ -21,11 +21,13 @@ URDF of the UBTech Alpha 1S (16 revolute joints), generated from `Alpha1s.FBX` +
 
 ## Web player
 - 16 servo sliders, official actions with music, MuJoCo WASM physics (push, reset, friction).
+- MuJoCo physics is enabled by default and loads automatically; if loading fails the checkbox is cleared.
 - Chinese / English, light / dark and full screen buttons.
 - Online: GitHub Pages (Settings → Pages → Deploy from a branch → `main` / `(root)`), or `python3 -m http.server` and open `/web/`.
 - Offline: open `web/index.html` and pick the whole `alpha1s_description` folder.
-- `.hts` timing is inferred: byte 28 = move time, bytes 29-30 = frame length, in units of 20 ms.
-- No root motion: without physics the lowest foot is only kept on the floor.
+- `.hts` timing is inferred: byte 28 = move time, bytes 29–30 = frame length, in units of 20 ms.
+- Actions have no root motion, so playback does not walk forward; use the forward/back/left/right buttons at the bottom-right of the stage (or W/A/S/D / arrow keys; hold to move continuously). The centre ⌂ button returns to the origin and the camera follows the robot.
+- Chinese text in the action list is converted to Traditional Chinese by `web/zh_hant.js` (names, description tooltips and search; both Simplified and Traditional queries work); the English UI is unaffected.
 - With MuJoCo physics on, selecting a new action first resets the simulation to the standing pose.
 - `web/vendor/`: three.js and OrbitControls (MIT), MuJoCo WASM (Apache-2.0).
 
