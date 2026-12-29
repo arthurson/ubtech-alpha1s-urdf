@@ -4,7 +4,7 @@
   "actionResource": "0",
   "author": "UBT"
  },
- "notes": "Official Actions set only. User-uploaded/community entries (actionResource=1) and the non-action baseaction.zip (actionId 59) are excluded.",
+ "notes": "actions: Official Actions set only (actionResource=0, author UBT); user-uploaded/community entries and the non-action baseaction.zip (actionId 59) are excluded from this array. recommended.actions lists additional official Action Library curated recommendation playlists.",
  "actions": [
   {
    "actionId": 37002,
@@ -357,5 +357,2161 @@
    "localFile": "Trojan War.hts",
    "localMusic": "Trojan War.mp3"
   }
- ]
+ ],
+ "recommended": {
+  "source": "http://services.ubtrobot.com/ubx/recommend/find",
+  "filter": {
+   "recommendType": "0-9",
+   "systemLanguage": "CN, EN",
+   "countryCode": ""
+  },
+  "notes": "Actions in the official Action Library curated recommendation playlists. 199 unique playable ZIP URLs gave 174 unique action contents; 38 were already in the built-in / Official Actions set and 136 were added here. Content duplicates (CN/EN names) are merged with aliases. Two additional playlists entries only provide .ubx files (stretch forward, left side bow with right leg kick) and are not playable by this player.",
+  "actions": [
+   {
+    "actionId": 59326,
+    "name": "2018世界杯官方主题曲",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "2018世界杯官方主题曲舞蹈，Alpha 1p为世界杯呐喊助威！",
+    "sourceUrl": "https://ubtech.oss-cn-shenzhen.aliyuncs.com/1528339823670.zip",
+    "localFile": "2018世界杯官方主题曲.hts",
+    "localMusic": "2018世界杯官方主题曲.mp3",
+    "recommendIds": [
+     273
+    ]
+   },
+   {
+    "actionId": 2332,
+    "name": "Beat it",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "舞蹈《Beat it》",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/2/Beat it.zip",
+    "localFile": "Beat it.hts",
+    "localMusic": "Beat it.mp3",
+    "recommendIds": [
+     152
+    ]
+   },
+   {
+    "actionId": 2382,
+    "name": "dance 6",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "Dance movement.",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/1/dance 6.zip",
+    "localFile": "dance 6.hts",
+    "recommendIds": [
+     212
+    ]
+   },
+   {
+    "actionId": 5311,
+    "name": "Father's Day",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "Happy Father's Day!",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/Father's Day.zip",
+    "localFile": "Father's Day.hts",
+    "localMusic": "Father's Day.mp3",
+    "recommendIds": [
+     162
+    ]
+   },
+   {
+    "actionId": 263,
+    "name": "Feel this moment",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "音乐舞蹈 Feel this moment.",
+    "sourceUrl": "https://services.ubtrobot.com/action/16/2/Feel this moment.zip",
+    "localFile": "Feel this moment.hts",
+    "localMusic": "Feel this moment.mp3",
+    "recommendIds": [
+     202
+    ]
+   },
+   {
+    "actionId": 22331,
+    "name": "Gee",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "少女时代主打歌曲：Gee",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/Gee.zip",
+    "localFile": "Gee.hts",
+    "localMusic": "Gee.mp3",
+    "recommendIds": [
+     202
+    ]
+   },
+   {
+    "actionId": 5331,
+    "name": "get up (Action Library)",
+    "originalName": "get up",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "Dance with Get up.",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/get up.zip",
+    "localFile": "get up (Action Library).hts",
+    "localMusic": "get up (Action Library).mp3",
+    "recommendIds": [
+     152,
+     212
+    ]
+   },
+   {
+    "actionId": 2452,
+    "name": "Just the Way You Are",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "舞蹈《Can't take my eyes off you》",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/2/Just the Way You Are.zip",
+    "localFile": "Just the Way You Are.hts",
+    "localMusic": "Just the Way You Are.mp3",
+    "recommendIds": [
+     152
+    ]
+   },
+   {
+    "actionId": 267,
+    "name": "Marine road",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "舞蹈Marine road",
+    "sourceUrl": "https://services.ubtrobot.com/action/16/2/Marine road.zip",
+    "localFile": "Marine road.hts",
+    "localMusic": "Marine road.mp3",
+    "recommendIds": [
+     202
+    ]
+   },
+   {
+    "actionId": 2362,
+    "name": "Mother's day",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "Happy Mother's Day!",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/4/Mother's day.zip",
+    "localFile": "Mother's day.hts",
+    "recommendIds": [
+     162
+    ]
+   },
+   {
+    "actionId": 9712,
+    "name": "Party - Girl's Generation",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "来自少女时代的热舞 - Party",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/Party.zip",
+    "localFile": "Party - Girl's Generation.hts",
+    "localMusic": "Party - Girl's Generation.mp3",
+    "recommendIds": [
+     202
+    ]
+   },
+   {
+    "actionId": 8752,
+    "name": "Punch and Slide",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "电音响起 Party Time",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/punch and slide.zip",
+    "localFile": "Punch and Slide.hts",
+    "localMusic": "Punch and Slide.mp3",
+    "recommendIds": [
+     202
+    ]
+   },
+   {
+    "actionId": 7492,
+    "name": "Sailing",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "Olympic Event - Sailing",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/帆船.zip",
+    "localFile": "Sailing.hts",
+    "recommendIds": [
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 2392,
+    "name": "Sorry sorry (Action Library)",
+    "originalName": "Sorry sorry",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "跟着《Sorry sorry》舞起来。",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/2/Sorry sorry.zip",
+    "localFile": "Sorry sorry (Action Library).hts",
+    "localMusic": "Sorry sorry (Action Library).mp3",
+    "recommendIds": [
+     122,
+     152
+    ]
+   },
+   {
+    "actionId": 5332,
+    "name": "sweet and sour (Action Library)",
+    "originalName": "sweet and sour",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "Dance with sweet and sour~",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/sweet and sour.zip",
+    "localFile": "sweet and sour (Action Library).hts",
+    "localMusic": "sweet and sour (Action Library).mp3",
+    "recommendIds": [
+     262
+    ]
+   },
+   {
+    "actionId": 7502,
+    "name": "Synchronized Swimming",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "Olympic Event - Synchronized Swimming",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/花样游泳.zip",
+    "localFile": "Synchronized Swimming.hts",
+    "recommendIds": [
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 5282,
+    "name": "The deer and the lion",
+    "actionType": 2,
+    "actionSonType": 2,
+    "description": "What happened between the deer and the lion?",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/The deer and the lion.zip",
+    "localFile": "The deer and the lion.hts",
+    "localMusic": "The deer and the lion.mp3",
+    "recommendIds": [
+     232
+    ]
+   },
+   {
+    "actionId": 5272,
+    "name": "The mice and the cat",
+    "actionType": 2,
+    "actionSonType": 2,
+    "description": "Story about the mice and the cat.",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/The mice and the cat.zip",
+    "localFile": "The mice and the cat.hts",
+    "localMusic": "The mice and the cat.mp3",
+    "recommendIds": [
+     232
+    ]
+   },
+   {
+    "actionId": 22402,
+    "name": "Up and Down",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "EXID 热门歌舞：Up and Down",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/Up and Down.zip",
+    "localFile": "Up and Down.hts",
+    "localMusic": "Up and Down.mp3",
+    "recommendIds": [
+     202
+    ]
+   },
+   {
+    "actionId": 22662,
+    "name": "Uptown Funk",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "全球热曲：Uptown Funk， 第58届格莱美音乐奖年度制作奖。",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/Uptown Funk.zip",
+    "localFile": "Uptown Funk.hts",
+    "localMusic": "Uptown Funk.mp3",
+    "recommendIds": [
+     202
+    ]
+   },
+   {
+    "actionId": 2592,
+    "name": "Waka Waka (Action Library)",
+    "originalName": "Waka Waka",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "Waka Waka,舞起来",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/2/Waka Waka.zip",
+    "localFile": "Waka Waka (Action Library).hts",
+    "localMusic": "Waka Waka (Action Library).mp3",
+    "aliases": [
+     {
+      "actionId": 1352,
+      "name": "Waka"
+     }
+    ],
+    "recommendIds": [
+     152
+    ]
+   },
+   {
+    "actionId": 5472,
+    "name": "we re taking off",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "Dance of We are taking off.",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/we re taking off.zip",
+    "localFile": "we re taking off.hts",
+    "localMusic": "we re taking off.mp3",
+    "recommendIds": [
+     152,
+     262
+    ]
+   },
+   {
+    "actionId": 17051,
+    "name": "Yoga - new",
+    "actionType": 3,
+    "actionSonType": 3,
+    "description": "新版瑜伽动作",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/Yoga - new.zip",
+    "localFile": "Yoga - new.hts",
+    "localMusic": "Yoga - new.mp3",
+    "recommendIds": [
+     92,
+     192
+    ]
+   },
+   {
+    "actionId": 4782,
+    "name": "yuanlongping",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "Scientific knowledge about yuanlongping.",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/yuanlongping.zip",
+    "localFile": "yuanlongping.hts",
+    "localMusic": "yuanlongping.mp3",
+    "recommendIds": [
+     91
+    ]
+   },
+   {
+    "actionId": 246,
+    "name": "一只眼睛的鹿",
+    "actionType": 2,
+    "actionSonType": 2,
+    "description": "寓言故事《一只眼睛的鹿》",
+    "sourceUrl": "https://services.ubtrobot.com/action/16/3/一只眼睛的鹿.zip",
+    "localFile": "一只眼睛的鹿.hts",
+    "localMusic": "一只眼睛的鹿.mp3",
+    "recommendIds": [
+     132
+    ]
+   },
+   {
+    "actionId": 7582,
+    "name": "七人制橄榄球",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 七人制橄榄球",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/七人制橄榄球.zip",
+    "localFile": "七人制橄榄球.hts",
+    "aliases": [
+     {
+      "actionId": 7662,
+      "name": "Rugby Sevens"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 22302,
+    "name": "三只小熊",
+    "actionType": 4,
+    "actionSonType": 4,
+    "description": "经典儿童歌曲：三只小熊1",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/三只小熊.zip",
+    "localFile": "三只小熊.hts",
+    "localMusic": "三只小熊.mp3",
+    "recommendIds": [
+     122
+    ]
+   },
+   {
+    "actionId": 5152,
+    "name": "上学第一天",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "少儿英语第二期：上学第一天怎么用英语来交流呢？",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/上学第一天.zip",
+    "localFile": "上学第一天.hts",
+    "localMusic": "上学第一天.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 7522,
+    "name": "举重",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 举重",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/举重.zip",
+    "localFile": "举重.hts",
+    "aliases": [
+     {
+      "actionId": 7552,
+      "name": "Weightlifting"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 7542,
+    "name": "乒乓球",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 乒乓球",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/乒乓球.zip",
+    "localFile": "乒乓球.hts",
+    "aliases": [
+     {
+      "actionId": 7572,
+      "name": "ping pong"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 6972,
+    "name": "五官",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "英语单词教程：五官",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/5/1470045653759.zip",
+    "localFile": "五官.hts",
+    "localMusic": "五官.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 5391,
+    "name": "交通工具 第1期",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "英语单词教程：交通工具",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/交通工具 第1期.zip",
+    "localFile": "交通工具 第1期.hts",
+    "localMusic": "交通工具 第1期.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 5401,
+    "name": "交通工具 第2期",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "英语单词教程：交通工具",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/交通工具 第2期.zip",
+    "localFile": "交通工具 第2期.hts",
+    "localMusic": "交通工具 第2期.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 7092,
+    "name": "体操",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 体操",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/体操.zip",
+    "localFile": "体操.hts",
+    "aliases": [
+     {
+      "actionId": 7122,
+      "name": "Gymnastic"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 5421,
+    "name": "体育",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "英语单词教程：体育",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/体育.zip",
+    "localFile": "体育.hts",
+    "localMusic": "体育.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 281,
+    "name": "俯卧撑",
+    "actionType": 3,
+    "actionSonType": 3,
+    "description": "基本动作:俯卧撑",
+    "sourceUrl": "https://services.ubtrobot.com/action/16/1/俯卧撑.zip",
+    "localFile": "俯卧撑.hts",
+    "aliases": [
+     {
+      "actionId": 4882,
+      "name": "Push-up"
+     }
+    ],
+    "recommendIds": [
+     152,
+     212
+    ]
+   },
+   {
+    "actionId": 23552,
+    "name": "健康拍手歌",
+    "actionType": 4,
+    "actionSonType": 4,
+    "description": "如果感到幸福你就拍拍手,如果感到幸福就快快拍拍手~",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/4/健康拍手歌.zip",
+    "localFile": "健康拍手歌.hts",
+    "localMusic": "健康拍手歌.mp3",
+    "recommendIds": [
+     122
+    ]
+   },
+   {
+    "actionId": 5172,
+    "name": "关于颜色",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "少儿英语第四期：一起来学习一下各种颜色的英语啦",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/关于颜色.zip",
+    "localFile": "关于颜色.hts",
+    "localMusic": "关于颜色.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 5192,
+    "name": "农场的动物",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "少儿英语第六期：一起来熟悉一下农场中的动物吧",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/农场的动物.zip",
+    "localFile": "农场的动物.hts",
+    "localMusic": "农场的动物.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 255,
+    "name": "冰雪奇缘",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "舞蹈《冰雪奇缘》",
+    "sourceUrl": "https://services.ubtrobot.com/action/16/2/冰雪奇缘.zip",
+    "localFile": "冰雪奇缘.hts",
+    "localMusic": "冰雪奇缘.mp3",
+    "recommendIds": [
+     152
+    ]
+   },
+   {
+    "actionId": 7482,
+    "name": "击剑",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 击剑",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/击剑.zip",
+    "localFile": "击剑.hts",
+    "aliases": [
+     {
+      "actionId": 7512,
+      "name": "Fencing"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 361,
+    "name": "前伸展式",
+    "actionType": 3,
+    "actionSonType": 3,
+    "description": "瑜伽动作：前伸展式",
+    "sourceUrl": "https://services.ubtrobot.com/action/16/1/前伸展式.zip",
+    "localFile": "前伸展式.hts",
+    "recommendIds": [
+     192
+    ]
+   },
+   {
+    "actionId": 5361,
+    "name": "动物园 第1期",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "英语单词教程：动物园",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/动物园 第1期.zip",
+    "localFile": "动物园 第1期.hts",
+    "localMusic": "动物园 第1期.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 5371,
+    "name": "动物园 第2期",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "英语单词教程：动物园",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/动物园 第2期.zip",
+    "localFile": "动物园 第2期.hts",
+    "localMusic": "动物园 第2期.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 15682,
+    "name": "印度舞",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "来一段印度舞~",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/印度舞.zip",
+    "localFile": "印度舞.hts",
+    "localMusic": "印度舞.mp3",
+    "recommendIds": [
+     202
+    ]
+   },
+   {
+    "actionId": 2532,
+    "name": "右侧腰踢腿式",
+    "actionType": 3,
+    "actionSonType": 3,
+    "description": "瑜伽动作右侧腰踢腿式",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/9/右侧腰踢腿式.zip",
+    "localFile": "右侧腰踢腿式.hts",
+    "aliases": [
+     {
+      "actionId": 2882,
+      "name": "right side bow with left leg kick"
+     }
+    ],
+    "recommendIds": [
+     92,
+     192,
+     252
+    ]
+   },
+   {
+    "actionId": 2572,
+    "name": "右腰伸展式",
+    "actionType": 3,
+    "actionSonType": 3,
+    "description": "瑜伽动作右腰伸展式",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/1/右腰伸展式.zip",
+    "localFile": "右腰伸展式.hts",
+    "aliases": [
+     {
+      "actionId": 2892,
+      "name": "right waist stretch"
+     }
+    ],
+    "recommendIds": [
+     92,
+     192,
+     252
+    ]
+   },
+   {
+    "actionId": 2562,
+    "name": "右腿伸展式",
+    "actionType": 3,
+    "actionSonType": 3,
+    "description": "瑜伽动作右腿伸展式",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/9/右腿伸展式.zip",
+    "localFile": "右腿伸展式.hts",
+    "aliases": [
+     {
+      "actionId": 2872,
+      "name": "right leg stretch"
+     }
+    ],
+    "recommendIds": [
+     92,
+     192,
+     252
+    ]
+   },
+   {
+    "actionId": 381,
+    "name": "右腿骑马式",
+    "actionType": 3,
+    "actionSonType": 3,
+    "description": "瑜伽动作：右腿骑马式",
+    "sourceUrl": "https://services.ubtrobot.com/action/16/1/右腿骑马式.zip",
+    "localFile": "右腿骑马式.hts",
+    "aliases": [
+     {
+      "actionId": 2862,
+      "name": "right leg forward horseriding"
+     }
+    ],
+    "recommendIds": [
+     92,
+     192,
+     252
+    ]
+   },
+   {
+    "actionId": 2552,
+    "name": "右踢式",
+    "actionType": 3,
+    "actionSonType": 3,
+    "description": "瑜伽动作右踢式",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/9/右踢式.zip",
+    "localFile": "右踢式.hts",
+    "aliases": [
+     {
+      "actionId": 2852,
+      "name": "right kick"
+     }
+    ],
+    "recommendIds": [
+     92,
+     192,
+     252
+    ]
+   },
+   {
+    "actionId": 32022,
+    "name": "听妈妈的话",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "母亲节歌曲：听妈妈的话。",
+    "sourceUrl": "https://video.ubtrobot.com/actions/alpha1/1507808031.zip",
+    "localFile": "听妈妈的话.hts",
+    "localMusic": "听妈妈的话.mp3",
+    "recommendIds": [
+     31
+    ]
+   },
+   {
+    "actionId": 5471,
+    "name": "周一至周日",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "英语单词教程：周一到周日",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/周一至周日.zip",
+    "localFile": "周一至周日.hts",
+    "localMusic": "周一至周日.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 26401,
+    "name": "咏柳",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "古诗词赏析：碧玉妆成一树高，万条垂下绿丝绦……",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/5/咏柳.zip",
+    "localFile": "咏柳.hts",
+    "localMusic": "咏柳.mp3",
+    "recommendIds": [
+     21
+    ]
+   },
+   {
+    "actionId": 25272,
+    "name": "咏鹅",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "古诗词赏析：鹅 鹅 鹅，曲项向天歌……",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/5/咏鹅.zip",
+    "localFile": "咏鹅.hts",
+    "localMusic": "咏鹅.mp3",
+    "recommendIds": [
+     21
+    ]
+   },
+   {
+    "actionId": 296,
+    "name": "好运来",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "新年春节祝福动作，好运常伴",
+    "sourceUrl": "https://services.ubtrobot.com/action/17/5/好运来.zip",
+    "localFile": "好运来.hts",
+    "localMusic": "好运来.mp3",
+    "aliases": [
+     {
+      "actionId": 17092,
+      "name": "新年祝福 2"
+     }
+    ],
+    "recommendIds": [
+     162
+    ]
+   },
+   {
+    "actionId": 31912,
+    "name": "妈妈是超人",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "母亲节歌曲：妈妈是超人。",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/1494646411626.zip",
+    "localFile": "妈妈是超人.hts",
+    "localMusic": "妈妈是超人.mp3",
+    "recommendIds": [
+     31
+    ]
+   },
+   {
+    "actionId": 5222,
+    "name": "家庭成员",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "少儿英语第九期：你知道怎么介绍你的爸爸妈妈吗？",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/家庭成员.zip",
+    "localFile": "家庭成员.hts",
+    "localMusic": "家庭成员.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 7622,
+    "name": "射击",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 射击",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/射击.zip",
+    "localFile": "射击.hts",
+    "aliases": [
+     {
+      "actionId": 7702,
+      "name": "Shooting"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 7632,
+    "name": "射箭",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 射箭",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/射箭.zip",
+    "localFile": "射箭.hts",
+    "aliases": [
+     {
+      "actionId": 7712,
+      "name": "Archery"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 26391,
+    "name": "小池",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "古诗词赏析：泉眼无声惜细流，树阴照水爱晴柔……",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/5/小池.zip",
+    "localFile": "小池.hts",
+    "localMusic": "小池.mp3",
+    "recommendIds": [
+     21
+    ]
+   },
+   {
+    "actionId": 249,
+    "name": "小苹果 (Action Library)",
+    "originalName": "小苹果",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "舞蹈小苹果。 你是我的小呀小苹果~怎么舞都不够",
+    "sourceUrl": "https://services.ubtrobot.com/action/16/2/小苹果.zip",
+    "localFile": "小苹果 (Action Library).hts",
+    "localMusic": "小苹果 (Action Library).mp3",
+    "recommendIds": [
+     152
+    ]
+   },
+   {
+    "actionId": 391,
+    "name": "展臂式",
+    "actionType": 3,
+    "actionSonType": 3,
+    "description": "瑜伽动作：展臂式",
+    "sourceUrl": "https://services.ubtrobot.com/action/16/1/展臂式.zip",
+    "localFile": "展臂式.hts",
+    "aliases": [
+     {
+      "actionId": 4902,
+      "name": "arm stretch"
+     }
+    ],
+    "recommendIds": [
+     92,
+     192,
+     252
+    ]
+   },
+   {
+    "actionId": 2472,
+    "name": "左侧腰踢腿式",
+    "actionType": 3,
+    "actionSonType": 3,
+    "description": "瑜伽动作：左侧腰踢腿式",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/9/左侧腰踢腿式.zip",
+    "localFile": "左侧腰踢腿式.hts",
+    "recommendIds": [
+     192
+    ]
+   },
+   {
+    "actionId": 2512,
+    "name": "左腰伸展式",
+    "actionType": 3,
+    "actionSonType": 3,
+    "description": "瑜伽动作：左腰伸展式",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/9/左腰伸展式.zip",
+    "localFile": "左腰伸展式.hts",
+    "aliases": [
+     {
+      "actionId": 2832,
+      "name": "left waist stretch"
+     }
+    ],
+    "recommendIds": [
+     92,
+     192,
+     252
+    ]
+   },
+   {
+    "actionId": 2502,
+    "name": "左腿伸展式",
+    "actionType": 3,
+    "actionSonType": 3,
+    "description": "瑜伽动作：左腿伸展式",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/9/左腿伸展式.zip",
+    "localFile": "左腿伸展式.hts",
+    "aliases": [
+     {
+      "actionId": 4912,
+      "name": "left leg stretch"
+     }
+    ],
+    "recommendIds": [
+     92,
+     192,
+     252
+    ]
+   },
+   {
+    "actionId": 2492,
+    "name": "左腿骑马式",
+    "actionType": 3,
+    "actionSonType": 3,
+    "description": "瑜伽动作：左腿骑马式",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/9/左腿骑马式.zip",
+    "localFile": "左腿骑马式.hts",
+    "aliases": [
+     {
+      "actionId": 2812,
+      "name": "left leg forward horseriding"
+     }
+    ],
+    "recommendIds": [
+     92,
+     192,
+     252
+    ]
+   },
+   {
+    "actionId": 2482,
+    "name": "左踢式",
+    "actionType": 3,
+    "actionSonType": 3,
+    "description": "瑜伽动作：左踢式",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/9/左踢式.zip",
+    "localFile": "左踢式.hts",
+    "aliases": [
+     {
+      "actionId": 2802,
+      "name": "left kick"
+     }
+    ],
+    "recommendIds": [
+     92,
+     192,
+     252
+    ]
+   },
+   {
+    "actionId": 245,
+    "name": "徒劳的寒鸦",
+    "actionType": 2,
+    "actionSonType": 2,
+    "description": "寓言故事《徒劳的寒鸦》",
+    "sourceUrl": "https://services.ubtrobot.com/action/16/3/徒劳的寒鸦.zip",
+    "localFile": "徒劳的寒鸦.hts",
+    "localMusic": "徒劳的寒鸦.mp3",
+    "recommendIds": [
+     132
+    ]
+   },
+   {
+    "actionId": 15782,
+    "name": "恭喜发财",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "新年贺岁的舞蹈动作，恭喜发财，红包拿来。",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/恭喜发财.zip",
+    "localFile": "恭喜发财.hts",
+    "localMusic": "恭喜发财.mp3",
+    "recommendIds": [
+     202
+    ]
+   },
+   {
+    "actionId": 25072,
+    "name": "悯农",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "古诗词赏析：锄禾日当午，汗滴禾下土……",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/5/悯农.zip",
+    "localFile": "悯农.hts",
+    "localMusic": "悯农.mp3",
+    "recommendIds": [
+     21
+    ]
+   },
+   {
+    "actionId": 5381,
+    "name": "房屋",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "英语单词教程：房屋",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/房屋.zip",
+    "localFile": "房屋.hts",
+    "localMusic": "房屋.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 7642,
+    "name": "手球",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 手球",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/手球.zip",
+    "localFile": "手球.hts",
+    "aliases": [
+     {
+      "actionId": 7722,
+      "name": "Handball"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 7602,
+    "name": "拳击",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 拳击",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/拳击.zip",
+    "localFile": "拳击.hts",
+    "aliases": [
+     {
+      "actionId": 7682,
+      "name": "Boxing"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 7532,
+    "name": "排球",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 排球",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/排球.zip",
+    "localFile": "排球.hts",
+    "aliases": [
+     {
+      "actionId": 7562,
+      "name": "Volleyball"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 7652,
+    "name": "摔跤",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 摔跤",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/摔跤.zip",
+    "localFile": "摔跤.hts",
+    "aliases": [
+     {
+      "actionId": 7732,
+      "name": "Wrestling"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 351,
+    "name": "敬礼式",
+    "actionType": 3,
+    "actionSonType": 3,
+    "description": "瑜伽动作：敬礼式",
+    "sourceUrl": "https://services.ubtrobot.com/action/16/1/敬礼式.zip",
+    "localFile": "敬礼式.hts",
+    "aliases": [
+     {
+      "actionId": 2902,
+      "name": "salute"
+     }
+    ],
+    "recommendIds": [
+     92,
+     192,
+     252
+    ]
+   },
+   {
+    "actionId": 6982,
+    "name": "数字",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "英语单词教程：数字",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/5/1470188620140.zip",
+    "localFile": "数字.hts",
+    "localMusic": "数字.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 5182,
+    "name": "数鸭子",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "少儿英语第五期：一起用英语来数鸭子，数呀数鸭子~",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/数鸭子.zip",
+    "localFile": "数鸭子.hts",
+    "localMusic": "数鸭子.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 291,
+    "name": "新年好",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "新年春节祝福动作，新年好！",
+    "sourceUrl": "https://services.ubtrobot.com/action/17/5/新年好.zip",
+    "localFile": "新年好.hts",
+    "localMusic": "新年好.mp3",
+    "aliases": [
+     {
+      "actionId": 17082,
+      "name": "新年祝福 1"
+     }
+    ],
+    "recommendIds": [
+     162
+    ]
+   },
+   {
+    "actionId": 290,
+    "name": "新年快乐",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "新年贺岁的舞蹈动作，表现了喜庆欢乐。",
+    "sourceUrl": "https://services.ubtrobot.com/action/17/5/新年快乐.zip",
+    "localFile": "新年快乐.hts",
+    "localMusic": "新年快乐.mp3",
+    "recommendIds": [
+     162
+    ]
+   },
+   {
+    "actionId": 17052,
+    "name": "新年快乐 (2017)",
+    "originalName": "新年快乐",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "新年快乐，恭喜发财，红包拿来",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/新年快乐.zip",
+    "localFile": "新年快乐 (2017).hts",
+    "localMusic": "新年快乐 (2017).mp3",
+    "aliases": [
+     {
+      "actionId": 17062,
+      "name": "Happy New Year"
+     },
+     {
+      "actionId": 17072,
+      "name": "新年快乐 - 粤语"
+     }
+    ],
+    "recommendIds": [
+     162
+    ]
+   },
+   {
+    "actionId": 18202,
+    "name": "新年祝福5",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "新春拜年早来到，真心祝福新年好",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/新年祝福5.zip",
+    "localFile": "新年祝福5.hts",
+    "localMusic": "新年祝福5.mp3",
+    "recommendIds": [
+     162
+    ]
+   },
+   {
+    "actionId": 18212,
+    "name": "新年祝福6",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "春节到来喜事多，阖家团圆幸福多",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/新年祝福6.zip",
+    "localFile": "新年祝福6.hts",
+    "localMusic": "新年祝福6.mp3",
+    "recommendIds": [
+     162
+    ]
+   },
+   {
+    "actionId": 18222,
+    "name": "新年祝福7",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "一言一语祝福你，一声一音问候你",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/新年祝福7.zip",
+    "localFile": "新年祝福7.hts",
+    "localMusic": "新年祝福7.mp3",
+    "recommendIds": [
+     162
+    ]
+   },
+   {
+    "actionId": 18232,
+    "name": "新年祝福8",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "新年到，祝福你在新的一年里永远多彩多姿",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/新年祝福8.zip",
+    "localFile": "新年祝福8.hts",
+    "localMusic": "新年祝福8.mp3",
+    "recommendIds": [
+     162
+    ]
+   },
+   {
+    "actionId": 18242,
+    "name": "新年祝福9",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "新年不觉晓，处处鞭炮响",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/新年祝福9.zip",
+    "localFile": "新年祝福9.hts",
+    "localMusic": "新年祝福9.mp3",
+    "recommendIds": [
+     162
+    ]
+   },
+   {
+    "actionId": 26352,
+    "name": "春晓",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "古诗词赏析：春眠不觉晓，处处闻啼鸟……",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/5/春晓.zip",
+    "localFile": "春晓.hts",
+    "localMusic": "春晓.mp3",
+    "recommendIds": [
+     21
+    ]
+   },
+   {
+    "actionId": 2542,
+    "name": "春晚",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "《冲向巅峰》",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/6/春晚.zip",
+    "localFile": "春晚.hts",
+    "localMusic": "春晚.mp3",
+    "recommendIds": [
+     152
+    ]
+   },
+   {
+    "actionId": 7592,
+    "name": "曲棍球",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 曲棍球",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/曲棍球.zip",
+    "localFile": "曲棍球.hts",
+    "aliases": [
+     {
+      "actionId": 7672,
+      "name": "Hockey"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 248,
+    "name": "最炫民族风",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "最炫民族风，最炫舞~",
+    "sourceUrl": "https://services.ubtrobot.com/action/16/2/最炫民族风.zip",
+    "localFile": "最炫民族风.hts",
+    "localMusic": "最炫民族风.mp3",
+    "recommendIds": [
+     122,
+     152
+    ]
+   },
+   {
+    "actionId": 16512,
+    "name": "机械秀",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "劲歌热舞 - 机械秀",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/1/机械秀.zip",
+    "localFile": "机械秀.hts",
+    "localMusic": "机械秀.mp3",
+    "recommendIds": [
+     202
+    ]
+   },
+   {
+    "actionId": 25262,
+    "name": "村居",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "古诗词赏析：草长莺飞二月天，拂堤杨柳醉春烟……",
+    "sourceUrl": "https://video.ubtrobot.com/actions/alpha1/new/1508123349.zip",
+    "localFile": "村居.hts",
+    "localMusic": "村居.mp3",
+    "recommendIds": [
+     21
+    ]
+   },
+   {
+    "actionId": 7612,
+    "name": "柔道",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 柔道",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/柔道.zip",
+    "localFile": "柔道.hts",
+    "aliases": [
+     {
+      "actionId": 7692,
+      "name": "Judo"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 2372,
+    "name": "母亲节快乐",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "母亲节快乐~祝天下所有的目前快乐幸福~",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/4/母亲节快乐.zip",
+    "localFile": "母亲节快乐.hts",
+    "recommendIds": [
+     162
+    ]
+   },
+   {
+    "actionId": 32042,
+    "name": "母亲节祝福-拥抱妈妈",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "每一次转身，迎接我的是拥抱；每一次倔强，软化我的是微笑；每一次远行，行囊满满是唠叨；每一次付出，从没索取过回报。母亲节，祝妈妈一切安好!",
+    "sourceUrl": "https://video.ubtrobot.com/actions/alpha1/1507808030.zip",
+    "localFile": "母亲节祝福-拥抱妈妈.hts",
+    "localMusic": "母亲节祝福-拥抱妈妈.mp3",
+    "recommendIds": [
+     31
+    ]
+   },
+   {
+    "actionId": 32052,
+    "name": "母亲节祝福-祝妈妈健康",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "走遍天涯海角，您在的地方才是永远的家;听遍千言万语，您说的话才是拨动心弦的金玉;吃遍四面八方，您做的饭菜才是最香;看遍人情冷暖，您给的关心才是最真挚的爱。母亲，愿您健康快乐，笑口常开!",
+    "sourceUrl": "https://video.ubtrobot.com/actions/alpha1/1507808029.zip",
+    "localFile": "母亲节祝福-祝妈妈健康.hts",
+    "localMusic": "母亲节祝福-祝妈妈健康.mp3",
+    "recommendIds": [
+     31
+    ]
+   },
+   {
+    "actionId": 32062,
+    "name": "母亲节祝福-超人妈妈",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "世间没有一种爱能超越您的爱，没有一种花能比您美丽，没有一种面容比您的慈祥，您是我的超人 ！您还有一个世界上最最好听的名字：妈妈!",
+    "sourceUrl": "https://video.ubtrobot.com/actions/alpha1/1507808020.zip",
+    "localFile": "母亲节祝福-超人妈妈.hts",
+    "localMusic": "母亲节祝福-超人妈妈.mp3",
+    "recommendIds": [
+     31
+    ]
+   },
+   {
+    "actionId": 5202,
+    "name": "水果市场",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "少儿英语第七期：来逛逛水果市场~",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/水果市场.zip",
+    "localFile": "水果市场.hts",
+    "localMusic": "水果市场.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 7262,
+    "name": "水球",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 水球",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/水球.zip",
+    "localFile": "水球.hts",
+    "aliases": [
+     {
+      "actionId": 7282,
+      "name": "Waterpolo"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 7312,
+    "name": "游泳",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 游泳",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/游泳.zip",
+    "localFile": "游泳.hts",
+    "aliases": [
+     {
+      "actionId": 7332,
+      "name": "Swimming"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 5321,
+    "name": "父亲节",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "父亲节要到了，如何向父亲表达我们的爱呢？",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/父亲节.zip",
+    "localFile": "父亲节.hts",
+    "localMusic": "父亲节.mp3",
+    "recommendIds": [
+     162
+    ]
+   },
+   {
+    "actionId": 6682,
+    "name": "瑜伽教程 1",
+    "originalName": "瑜伽教程",
+    "actionType": 3,
+    "actionSonType": 3,
+    "description": "瑜伽教程系列第一课",
+    "sourceUrl": "https://services.ubtrobot.com/action/17/app1/3/1469157205619.zip",
+    "localFile": "瑜伽教程 1.hts",
+    "aliases": [
+     {
+      "actionId": 5792,
+      "name": "Yoga Course 1"
+     }
+    ],
+    "recommendIds": [
+     192,
+     252
+    ]
+   },
+   {
+    "actionId": 6692,
+    "name": "瑜伽教程 2",
+    "originalName": "瑜伽教程",
+    "actionType": 3,
+    "actionSonType": 3,
+    "description": "瑜伽教程系列第二课",
+    "sourceUrl": "https://services.ubtrobot.com/action/17/app1/3/1469157576441.zip",
+    "localFile": "瑜伽教程 2.hts",
+    "aliases": [
+     {
+      "actionId": 5802,
+      "name": "Yoga Course 2"
+     }
+    ],
+    "recommendIds": [
+     192,
+     252
+    ]
+   },
+   {
+    "actionId": 6702,
+    "name": "瑜伽教程 3",
+    "originalName": "瑜伽教程",
+    "actionType": 3,
+    "actionSonType": 3,
+    "description": "瑜伽教程系列第三课",
+    "sourceUrl": "https://services.ubtrobot.com/action/17/app1/3/1469157723549.zip",
+    "localFile": "瑜伽教程 3.hts",
+    "aliases": [
+     {
+      "actionId": 5812,
+      "name": "Yoga Course 3"
+     }
+    ],
+    "recommendIds": [
+     192,
+     252
+    ]
+   },
+   {
+    "actionId": 6712,
+    "name": "瑜伽教程 4",
+    "originalName": "瑜伽教程",
+    "actionType": 3,
+    "actionSonType": 3,
+    "description": "瑜伽教程系列第四课",
+    "sourceUrl": "https://services.ubtrobot.com/action/17/app1/3/1469157832819.zip",
+    "localFile": "瑜伽教程 4.hts",
+    "aliases": [
+     {
+      "actionId": 5822,
+      "name": "Yoga Course 4"
+     }
+    ],
+    "recommendIds": [
+     192,
+     252
+    ]
+   },
+   {
+    "actionId": 5162,
+    "name": "生日",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "少儿英语第三期：生日该怎么用英语表达呢？",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/生日.zip",
+    "localFile": "生日.hts",
+    "localMusic": "生日.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 5411,
+    "name": "生病",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "英语单词教程;生病",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/生病.zip",
+    "localFile": "生病.hts",
+    "localMusic": "生病.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 7102,
+    "name": "田径",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 田径",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/田径.zip",
+    "localFile": "田径.hts",
+    "aliases": [
+     {
+      "actionId": 7132,
+      "name": "Atheletics"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 25062,
+    "name": "登鹳雀楼",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "古诗词赏析：白日依山近,黄河入海流……",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/5/登鹳雀楼.zip",
+    "localFile": "登鹳雀楼.hts",
+    "localMusic": "登鹳雀楼.mp3",
+    "recommendIds": [
+     21
+    ]
+   },
+   {
+    "actionId": 7172,
+    "name": "皮划艇",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 皮划艇",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/皮划艇.zip",
+    "localFile": "皮划艇.hts",
+    "aliases": [
+     {
+      "actionId": 7192,
+      "name": "Canoe Sprint"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 298,
+    "name": "福绵延",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "新年春节祝福动作,福气绵延",
+    "sourceUrl": "https://services.ubtrobot.com/action/17/5/福绵延.zip",
+    "localFile": "福绵延.hts",
+    "localMusic": "福绵延.mp3",
+    "aliases": [
+     {
+      "actionId": 17112,
+      "name": "新年祝福语 4"
+     }
+    ],
+    "recommendIds": [
+     162
+    ]
+   },
+   {
+    "actionId": 7162,
+    "name": "篮球",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 篮球",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/篮球.zip",
+    "localFile": "篮球.hts",
+    "aliases": [
+     {
+      "actionId": 7182,
+      "name": "Basketball"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 7932,
+    "name": "网球",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 网球",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/网球.zip",
+    "localFile": "网球.hts",
+    "aliases": [
+     {
+      "actionId": 7992,
+      "name": "Tennis"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 7942,
+    "name": "羽毛球",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 羽毛球",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/羽毛球.zip",
+    "localFile": "羽毛球.hts",
+    "aliases": [
+     {
+      "actionId": 8002,
+      "name": "Badminton"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 5461,
+    "name": "职业",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "英语单词教程：职业",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/职业.zip",
+    "localFile": "职业.hts",
+    "localMusic": "职业.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 1232,
+    "name": "自我介绍",
+    "actionType": 3,
+    "actionSonType": 3,
+    "description": "No description yet.",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/1/自我介绍.zip",
+    "localFile": "自我介绍.hts",
+    "localMusic": "自我介绍.mp3",
+    "recommendIds": [
+     152
+    ]
+   },
+   {
+    "actionId": 7952,
+    "name": "自行车",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 自行车",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/自行车.zip",
+    "localFile": "自行车.hts",
+    "aliases": [
+     {
+      "actionId": 8012,
+      "name": "Cycling"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 23432,
+    "name": "葫芦娃（儿歌）",
+    "originalName": "葫芦娃",
+    "actionType": 4,
+    "actionSonType": 4,
+    "description": "经典儿歌：葫芦娃，葫芦娃，一根藤上七朵花。风吹雨打，都不怕，啦啦啦啦。",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/4/葫芦娃.zip",
+    "localFile": "葫芦娃（儿歌）.hts",
+    "localMusic": "葫芦娃（儿歌）.mp3",
+    "recommendIds": [
+     122
+    ]
+   },
+   {
+    "actionId": 5451,
+    "name": "衣服",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "英语单词教程：衣服",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/衣服.zip",
+    "localFile": "衣服.hts",
+    "localMusic": "衣服.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 5351,
+    "name": "表情与动作",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "英语单词教程：表情与动作。",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/表情与动作.zip",
+    "localFile": "表情与动作.hts",
+    "localMusic": "表情与动作.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 297,
+    "name": "财气升",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "春节祝福动作，财气升",
+    "sourceUrl": "https://services.ubtrobot.com/action/17/5/财气升.zip",
+    "localFile": "财气升.hts",
+    "localMusic": "财气升.mp3",
+    "aliases": [
+     {
+      "actionId": 17102,
+      "name": "新年祝福 3"
+     }
+    ],
+    "recommendIds": [
+     162
+    ]
+   },
+   {
+    "actionId": 25282,
+    "name": "赋得古原草送别",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "古诗词赏析：离离原上草，一岁一枯荣……",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/5/赋得古原草送别.zip",
+    "localFile": "赋得古原草送别.hts",
+    "localMusic": "赋得古原草送别.mp3",
+    "recommendIds": [
+     21
+    ]
+   },
+   {
+    "actionId": 7252,
+    "name": "赛艇",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 赛艇",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/赛艇.zip",
+    "localFile": "赛艇.hts",
+    "aliases": [
+     {
+      "actionId": 7272,
+      "name": "Rowing"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 7912,
+    "name": "足球",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 足球",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/足球.zip",
+    "localFile": "足球.hts",
+    "aliases": [
+     {
+      "actionId": 7972,
+      "name": "Football"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 7902,
+    "name": "跆拳道",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 跆拳道",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/跆拳道.zip",
+    "localFile": "跆拳道.hts",
+    "aliases": [
+     {
+      "actionId": 7962,
+      "name": "Taekwondo"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 7922,
+    "name": "跳水",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 跳水",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/跳水.zip",
+    "localFile": "跳水.hts",
+    "aliases": [
+     {
+      "actionId": 7982,
+      "name": "Diving"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 422,
+    "name": "蹲式",
+    "actionType": 3,
+    "actionSonType": 3,
+    "description": "瑜伽动作：蹲式",
+    "sourceUrl": "https://services.ubtrobot.com/action/16/1/蹲式.zip",
+    "localFile": "蹲式.hts",
+    "aliases": [
+     {
+      "actionId": 2912,
+      "name": "squat"
+     }
+    ],
+    "recommendIds": [
+     92,
+     192,
+     252
+    ]
+   },
+   {
+    "actionId": 5212,
+    "name": "身体部位",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "少儿英语第八期：你了解你的身体部位吗~",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/身体部位.zip",
+    "localFile": "身体部位.hts",
+    "localMusic": "身体部位.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 247,
+    "name": "运盐的驴",
+    "actionType": 2,
+    "actionSonType": 2,
+    "description": "寓言故事《运盐的驴》",
+    "sourceUrl": "https://services.ubtrobot.com/action/16/3/运盐的驴.zip",
+    "localFile": "运盐的驴.hts",
+    "localMusic": "运盐的驴.mp3",
+    "recommendIds": [
+     132
+    ]
+   },
+   {
+    "actionId": 341,
+    "name": "金鸡独立",
+    "actionType": 3,
+    "actionSonType": 3,
+    "description": "瑜伽动作：金鸡独立",
+    "sourceUrl": "https://services.ubtrobot.com/action/16/1/金鸡独立.zip",
+    "localFile": "金鸡独立.hts",
+    "aliases": [
+     {
+      "actionId": 2842,
+      "name": "one foot standing"
+     }
+    ],
+    "recommendIds": [
+     92,
+     192,
+     252
+    ]
+   },
+   {
+    "actionId": 22582,
+    "name": "青春修炼手册",
+    "actionType": 4,
+    "actionSonType": 4,
+    "description": "TFBOYS 成长歌曲：青春修炼手册",
+    "sourceUrl": "https://video.ubtrobot.com/actions/alpha1/new/1508123348.zip",
+    "localFile": "青春修炼手册.hts",
+    "localMusic": "青春修炼手册.mp3",
+    "recommendIds": [
+     122
+    ]
+   },
+   {
+    "actionId": 5431,
+    "name": "颜色 第1期",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "英语单词教程：颜色",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/颜色 第1期.zip",
+    "localFile": "颜色 第1期.hts",
+    "localMusic": "颜色 第1期.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 5441,
+    "name": "颜色 第2期",
+    "actionType": 5,
+    "actionSonType": 5,
+    "description": "英语单词教程：颜色",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/颜色 第2期.zip",
+    "localFile": "颜色 第2期.hts",
+    "localMusic": "颜色 第2期.mp3",
+    "recommendIds": [
+     11,
+     142
+    ]
+   },
+   {
+    "actionId": 28182,
+    "name": "飞得更高",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "励志歌曲：飞得更高。Alpha还能飞的得更高更远！",
+    "sourceUrl": "https://video.ubtrobot.com/actions/alpha1/new/1508123350.zip",
+    "localFile": "飞得更高.hts",
+    "localMusic": "飞得更高.mp3",
+    "recommendIds": [
+     122
+    ]
+   },
+   {
+    "actionId": 7302,
+    "name": "马术",
+    "actionType": 1,
+    "actionSonType": 1,
+    "description": "奥运项目 - 马术",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/3/马术.zip",
+    "localFile": "马术.hts",
+    "aliases": [
+     {
+      "actionId": 7322,
+      "name": "Equestrain"
+     }
+    ],
+    "recommendIds": [
+     10,
+     13,
+     222
+    ]
+   },
+   {
+    "actionId": 13662,
+    "name": "龟兔赛跑",
+    "actionType": 2,
+    "actionSonType": 2,
+    "description": "儿童故事 - 龟兔赛跑",
+    "sourceUrl": "https://services.ubtrobot.com/action/4870/app1/2/龟兔赛跑.zip",
+    "localFile": "龟兔赛跑.hts",
+    "localMusic": "龟兔赛跑.mp3",
+    "recommendIds": [
+     132
+    ]
+   }
+  ]
+ }
 }

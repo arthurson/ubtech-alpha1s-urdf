@@ -1,5 +1,11 @@
 [
  {
+  "name": "2018世界杯官方主题曲",
+  "file": "2018世界杯官方主题曲.hts",
+  "music": "2018世界杯官方主题曲.mp3",
+  "category": "dance"
+ },
+ {
   "name": "A secret life",
   "file": "A secret life.hts",
   "music": "A secret life.mp3",
@@ -10,6 +16,12 @@
   "file": "Alice in wonderland 1.hts",
   "music": "Alice in wonderland 1.mp3",
   "category": "sport"
+ },
+ {
+  "name": "Beat it",
+  "file": "Beat it.hts",
+  "music": "Beat it.mp3",
+  "category": "dance"
  },
  {
   "name": "Come and play",
@@ -45,6 +57,11 @@
  {
   "name": "dance 5",
   "file": "dance 5.hts",
+  "category": "dance"
+ },
+ {
+  "name": "dance 6",
+  "file": "dance 6.hts",
   "category": "dance"
  },
  {
@@ -86,9 +103,33 @@
   "category": "dance"
  },
  {
+  "name": "Father's Day",
+  "file": "Father's Day.hts",
+  "music": "Father's Day.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "Feel this moment",
+  "file": "Feel this moment.hts",
+  "music": "Feel this moment.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "Gee",
+  "file": "Gee.hts",
+  "music": "Gee.mp3",
+  "category": "dance"
+ },
+ {
   "name": "get up",
   "file": "get up.hts",
   "music": "get up.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "get up (Action Library)",
+  "file": "get up (Action Library).hts",
+  "music": "get up (Action Library).mp3",
   "category": "dance"
  },
  {
@@ -98,9 +139,26 @@
   "category": "chant"
  },
  {
+  "name": "Just the Way You Are",
+  "file": "Just the Way You Are.hts",
+  "music": "Just the Way You Are.mp3",
+  "category": "dance"
+ },
+ {
   "name": "Left punch",
   "file": "Left punch.hts",
   "category": "sport"
+ },
+ {
+  "name": "Marine road",
+  "file": "Marine road.hts",
+  "music": "Marine road.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "Mother's day",
+  "file": "Mother's day.hts",
+  "category": "dance"
  },
  {
   "name": "Move back",
@@ -123,6 +181,12 @@
   "category": "sport"
  },
  {
+  "name": "Party - Girl's Generation",
+  "file": "Party - Girl's Generation.hts",
+  "music": "Party - Girl's Generation.mp3",
+  "category": "dance"
+ },
+ {
   "name": "Presentation",
   "file": "Presentation.hts",
   "music": "Presentation.mp3",
@@ -133,6 +197,12 @@
   "file": "Presentation extended edition.hts",
   "music": "Presentation extended edition.mp3",
   "category": "education"
+ },
+ {
+  "name": "Punch and Slide",
+  "file": "Punch and Slide.hts",
+  "music": "Punch and Slide.mp3",
+  "category": "dance"
  },
  {
   "name": "Push-up",
@@ -148,6 +218,11 @@
   "name": "Rotan-Give Them",
   "file": "Rotan-Give Them.hts",
   "music": "Rotan-Give Them.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "Sailing",
+  "file": "Sailing.hts",
   "category": "dance"
  },
  {
@@ -169,6 +244,12 @@
   "category": "dance"
  },
  {
+  "name": "Sorry sorry (Action Library)",
+  "file": "Sorry sorry (Action Library).hts",
+  "music": "Sorry sorry (Action Library).mp3",
+  "category": "dance"
+ },
+ {
   "name": "stand up from the back",
   "file": "stand up from the back.tpl",
   "category": "sport"
@@ -182,6 +263,17 @@
   "name": "sweet and sour",
   "file": "sweet and sour.hts",
   "music": "sweet and sour.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "sweet and sour (Action Library)",
+  "file": "sweet and sour (Action Library).hts",
+  "music": "sweet and sour (Action Library).mp3",
+  "category": "dance"
+ },
+ {
+  "name": "Synchronized Swimming",
+  "file": "Synchronized Swimming.hts",
   "category": "dance"
  },
  {
@@ -209,6 +301,12 @@
   "category": "education"
  },
  {
+  "name": "The deer and the lion",
+  "file": "The deer and the lion.hts",
+  "music": "The deer and the lion.mp3",
+  "category": "story"
+ },
+ {
   "name": "The deer in the cowshed",
   "file": "The deer in the cowshed.hts",
   "music": "The deer in the cowshed.mp3",
@@ -218,6 +316,12 @@
   "name": "The fox without a tail",
   "file": "The fox without a tail.hts",
   "music": "The fox without a tail.mp3",
+  "category": "story"
+ },
+ {
+  "name": "The mice and the cat",
+  "file": "The mice and the cat.hts",
+  "music": "The mice and the cat.mp3",
   "category": "story"
  },
  {
@@ -237,15 +341,39 @@
   "category": "sport"
  },
  {
+  "name": "Up and Down",
+  "file": "Up and Down.hts",
+  "music": "Up and Down.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "Uptown Funk",
+  "file": "Uptown Funk.hts",
+  "music": "Uptown Funk.mp3",
+  "category": "dance"
+ },
+ {
   "name": "Waka waka",
   "file": "Waka waka.hts",
   "music": "Waka waka.mp3",
   "category": "dance"
  },
  {
+  "name": "Waka Waka (Action Library)",
+  "file": "Waka Waka (Action Library).hts",
+  "music": "Waka Waka (Action Library).mp3",
+  "category": "dance"
+ },
+ {
   "name": "we are taking off",
   "file": "we are taking off.hts",
   "music": "we are taking off.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "we re taking off",
+  "file": "we re taking off.hts",
+  "music": "we re taking off.mp3",
   "category": "dance"
  },
  {
@@ -261,9 +389,117 @@
   "category": "dance"
  },
  {
+  "name": "Yoga - new",
+  "file": "Yoga - new.hts",
+  "music": "Yoga - new.mp3",
+  "category": "sport"
+ },
+ {
+  "name": "yuanlongping",
+  "file": "yuanlongping.hts",
+  "music": "yuanlongping.mp3",
+  "category": "education"
+ },
+ {
+  "name": "一只眼睛的鹿",
+  "file": "一只眼睛的鹿.hts",
+  "music": "一只眼睛的鹿.mp3",
+  "category": "story"
+ },
+ {
+  "name": "七人制橄榄球",
+  "file": "七人制橄榄球.hts",
+  "category": "dance"
+ },
+ {
+  "name": "三只小熊",
+  "file": "三只小熊.hts",
+  "music": "三只小熊.mp3",
+  "category": "chant"
+ },
+ {
+  "name": "上学第一天",
+  "file": "上学第一天.hts",
+  "music": "上学第一天.mp3",
+  "category": "education"
+ },
+ {
   "name": "串烧",
   "file": "串烧.hts",
   "music": "串烧.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "举重",
+  "file": "举重.hts",
+  "category": "dance"
+ },
+ {
+  "name": "乒乓球",
+  "file": "乒乓球.hts",
+  "category": "dance"
+ },
+ {
+  "name": "五官",
+  "file": "五官.hts",
+  "music": "五官.mp3",
+  "category": "education"
+ },
+ {
+  "name": "交通工具 第1期",
+  "file": "交通工具 第1期.hts",
+  "music": "交通工具 第1期.mp3",
+  "category": "education"
+ },
+ {
+  "name": "交通工具 第2期",
+  "file": "交通工具 第2期.hts",
+  "music": "交通工具 第2期.mp3",
+  "category": "education"
+ },
+ {
+  "name": "体操",
+  "file": "体操.hts",
+  "category": "dance"
+ },
+ {
+  "name": "体育",
+  "file": "体育.hts",
+  "music": "体育.mp3",
+  "category": "education"
+ },
+ {
+  "name": "俯卧撑",
+  "file": "俯卧撑.hts",
+  "category": "sport"
+ },
+ {
+  "name": "健康拍手歌",
+  "file": "健康拍手歌.hts",
+  "music": "健康拍手歌.mp3",
+  "category": "chant"
+ },
+ {
+  "name": "关于颜色",
+  "file": "关于颜色.hts",
+  "music": "关于颜色.mp3",
+  "category": "education"
+ },
+ {
+  "name": "农场的动物",
+  "file": "农场的动物.hts",
+  "music": "农场的动物.mp3",
+  "category": "education"
+ },
+ {
+  "name": "冰雪奇缘",
+  "file": "冰雪奇缘.hts",
+  "music": "冰雪奇缘.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "击剑",
+  "file": "击剑.hts",
   "category": "dance"
  },
  {
@@ -271,6 +507,78 @@
   "file": "刻舟求剑.hts",
   "music": "刻舟求剑.mp3",
   "category": "story"
+ },
+ {
+  "name": "前伸展式",
+  "file": "前伸展式.hts",
+  "category": "sport"
+ },
+ {
+  "name": "动物园 第1期",
+  "file": "动物园 第1期.hts",
+  "music": "动物园 第1期.mp3",
+  "category": "education"
+ },
+ {
+  "name": "动物园 第2期",
+  "file": "动物园 第2期.hts",
+  "music": "动物园 第2期.mp3",
+  "category": "education"
+ },
+ {
+  "name": "印度舞",
+  "file": "印度舞.hts",
+  "music": "印度舞.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "右侧腰踢腿式",
+  "file": "右侧腰踢腿式.hts",
+  "category": "sport"
+ },
+ {
+  "name": "右腰伸展式",
+  "file": "右腰伸展式.hts",
+  "category": "sport"
+ },
+ {
+  "name": "右腿伸展式",
+  "file": "右腿伸展式.hts",
+  "category": "sport"
+ },
+ {
+  "name": "右腿骑马式",
+  "file": "右腿骑马式.hts",
+  "category": "sport"
+ },
+ {
+  "name": "右踢式",
+  "file": "右踢式.hts",
+  "category": "sport"
+ },
+ {
+  "name": "听妈妈的话",
+  "file": "听妈妈的话.hts",
+  "music": "听妈妈的话.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "周一至周日",
+  "file": "周一至周日.hts",
+  "music": "周一至周日.mp3",
+  "category": "education"
+ },
+ {
+  "name": "咏柳",
+  "file": "咏柳.hts",
+  "music": "咏柳.mp3",
+  "category": "education"
+ },
+ {
+  "name": "咏鹅",
+  "file": "咏鹅.hts",
+  "music": "咏鹅.mp3",
+  "category": "education"
  },
  {
   "name": "喜羊羊与灰太狼",
@@ -291,9 +599,211 @@
   "category": "dance"
  },
  {
+  "name": "好运来",
+  "file": "好运来.hts",
+  "music": "好运来.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "妈妈是超人",
+  "file": "妈妈是超人.hts",
+  "music": "妈妈是超人.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "家庭成员",
+  "file": "家庭成员.hts",
+  "music": "家庭成员.mp3",
+  "category": "education"
+ },
+ {
+  "name": "射击",
+  "file": "射击.hts",
+  "category": "dance"
+ },
+ {
+  "name": "射箭",
+  "file": "射箭.hts",
+  "category": "dance"
+ },
+ {
+  "name": "小池",
+  "file": "小池.hts",
+  "music": "小池.mp3",
+  "category": "education"
+ },
+ {
   "name": "小苹果",
   "file": "小苹果.hts",
   "music": "小苹果.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "小苹果 (Action Library)",
+  "file": "小苹果 (Action Library).hts",
+  "music": "小苹果 (Action Library).mp3",
+  "category": "dance"
+ },
+ {
+  "name": "展臂式",
+  "file": "展臂式.hts",
+  "category": "sport"
+ },
+ {
+  "name": "左侧腰踢腿式",
+  "file": "左侧腰踢腿式.hts",
+  "category": "sport"
+ },
+ {
+  "name": "左腰伸展式",
+  "file": "左腰伸展式.hts",
+  "category": "sport"
+ },
+ {
+  "name": "左腿伸展式",
+  "file": "左腿伸展式.hts",
+  "category": "sport"
+ },
+ {
+  "name": "左腿骑马式",
+  "file": "左腿骑马式.hts",
+  "category": "sport"
+ },
+ {
+  "name": "左踢式",
+  "file": "左踢式.hts",
+  "category": "sport"
+ },
+ {
+  "name": "徒劳的寒鸦",
+  "file": "徒劳的寒鸦.hts",
+  "music": "徒劳的寒鸦.mp3",
+  "category": "story"
+ },
+ {
+  "name": "恭喜发财",
+  "file": "恭喜发财.hts",
+  "music": "恭喜发财.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "悯农",
+  "file": "悯农.hts",
+  "music": "悯农.mp3",
+  "category": "education"
+ },
+ {
+  "name": "房屋",
+  "file": "房屋.hts",
+  "music": "房屋.mp3",
+  "category": "education"
+ },
+ {
+  "name": "手球",
+  "file": "手球.hts",
+  "category": "dance"
+ },
+ {
+  "name": "拳击",
+  "file": "拳击.hts",
+  "category": "dance"
+ },
+ {
+  "name": "排球",
+  "file": "排球.hts",
+  "category": "dance"
+ },
+ {
+  "name": "摔跤",
+  "file": "摔跤.hts",
+  "category": "dance"
+ },
+ {
+  "name": "敬礼式",
+  "file": "敬礼式.hts",
+  "category": "sport"
+ },
+ {
+  "name": "数字",
+  "file": "数字.hts",
+  "music": "数字.mp3",
+  "category": "education"
+ },
+ {
+  "name": "数鸭子",
+  "file": "数鸭子.hts",
+  "music": "数鸭子.mp3",
+  "category": "education"
+ },
+ {
+  "name": "新年好",
+  "file": "新年好.hts",
+  "music": "新年好.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "新年快乐",
+  "file": "新年快乐.hts",
+  "music": "新年快乐.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "新年快乐 (2017)",
+  "file": "新年快乐 (2017).hts",
+  "music": "新年快乐 (2017).mp3",
+  "category": "dance"
+ },
+ {
+  "name": "新年祝福5",
+  "file": "新年祝福5.hts",
+  "music": "新年祝福5.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "新年祝福6",
+  "file": "新年祝福6.hts",
+  "music": "新年祝福6.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "新年祝福7",
+  "file": "新年祝福7.hts",
+  "music": "新年祝福7.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "新年祝福8",
+  "file": "新年祝福8.hts",
+  "music": "新年祝福8.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "新年祝福9",
+  "file": "新年祝福9.hts",
+  "music": "新年祝福9.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "春晓",
+  "file": "春晓.hts",
+  "music": "春晓.mp3",
+  "category": "education"
+ },
+ {
+  "name": "春晚",
+  "file": "春晚.hts",
+  "music": "春晚.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "曲棍球",
+  "file": "曲棍球.hts",
+  "category": "dance"
+ },
+ {
+  "name": "最炫民族风",
+  "file": "最炫民族风.hts",
+  "music": "最炫民族风.mp3",
   "category": "dance"
  },
  {
@@ -303,9 +813,71 @@
   "category": "story"
  },
  {
+  "name": "机械秀",
+  "file": "机械秀.hts",
+  "music": "机械秀.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "村居",
+  "file": "村居.hts",
+  "music": "村居.mp3",
+  "category": "education"
+ },
+ {
+  "name": "柔道",
+  "file": "柔道.hts",
+  "category": "dance"
+ },
+ {
+  "name": "母亲节快乐",
+  "file": "母亲节快乐.hts",
+  "category": "dance"
+ },
+ {
+  "name": "母亲节祝福-拥抱妈妈",
+  "file": "母亲节祝福-拥抱妈妈.hts",
+  "music": "母亲节祝福-拥抱妈妈.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "母亲节祝福-祝妈妈健康",
+  "file": "母亲节祝福-祝妈妈健康.hts",
+  "music": "母亲节祝福-祝妈妈健康.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "母亲节祝福-超人妈妈",
+  "file": "母亲节祝福-超人妈妈.hts",
+  "music": "母亲节祝福-超人妈妈.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "水果市场",
+  "file": "水果市场.hts",
+  "music": "水果市场.mp3",
+  "category": "education"
+ },
+ {
+  "name": "水球",
+  "file": "水球.hts",
+  "category": "dance"
+ },
+ {
   "name": "江南style",
   "file": "江南style.hts",
   "music": "江南style.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "游泳",
+  "file": "游泳.hts",
+  "category": "dance"
+ },
+ {
+  "name": "父亲节",
+  "file": "父亲节.hts",
+  "music": "父亲节.mp3",
   "category": "dance"
  },
  {
@@ -327,10 +899,91 @@
   "category": "dance"
  },
  {
+  "name": "瑜伽教程 1",
+  "file": "瑜伽教程 1.hts",
+  "category": "sport"
+ },
+ {
+  "name": "瑜伽教程 2",
+  "file": "瑜伽教程 2.hts",
+  "category": "sport"
+ },
+ {
+  "name": "瑜伽教程 3",
+  "file": "瑜伽教程 3.hts",
+  "category": "sport"
+ },
+ {
+  "name": "瑜伽教程 4",
+  "file": "瑜伽教程 4.hts",
+  "category": "sport"
+ },
+ {
+  "name": "生日",
+  "file": "生日.hts",
+  "music": "生日.mp3",
+  "category": "education"
+ },
+ {
+  "name": "生病",
+  "file": "生病.hts",
+  "music": "生病.mp3",
+  "category": "education"
+ },
+ {
+  "name": "田径",
+  "file": "田径.hts",
+  "category": "dance"
+ },
+ {
+  "name": "登鹳雀楼",
+  "file": "登鹳雀楼.hts",
+  "music": "登鹳雀楼.mp3",
+  "category": "education"
+ },
+ {
+  "name": "皮划艇",
+  "file": "皮划艇.hts",
+  "category": "dance"
+ },
+ {
+  "name": "福绵延",
+  "file": "福绵延.hts",
+  "music": "福绵延.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "篮球",
+  "file": "篮球.hts",
+  "category": "dance"
+ },
+ {
+  "name": "网球",
+  "file": "网球.hts",
+  "category": "dance"
+ },
+ {
+  "name": "羽毛球",
+  "file": "羽毛球.hts",
+  "category": "dance"
+ },
+ {
+  "name": "职业",
+  "file": "职业.hts",
+  "music": "职业.mp3",
+  "category": "education"
+ },
+ {
   "name": "聪明的一休",
   "file": "聪明的一休.hts",
   "music": "聪明的一休.mp3",
   "category": "dance"
+ },
+ {
+  "name": "自我介绍",
+  "file": "自我介绍.hts",
+  "music": "自我介绍.mp3",
+  "category": "sport"
  },
  {
   "name": "自我介绍-加长版",
@@ -339,9 +992,115 @@
   "category": "education"
  },
  {
+  "name": "自行车",
+  "file": "自行车.hts",
+  "category": "dance"
+ },
+ {
   "name": "葫芦娃",
   "file": "葫芦娃.hts",
   "music": "葫芦娃.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "葫芦娃（儿歌）",
+  "file": "葫芦娃（儿歌）.hts",
+  "music": "葫芦娃（儿歌）.mp3",
+  "category": "chant"
+ },
+ {
+  "name": "衣服",
+  "file": "衣服.hts",
+  "music": "衣服.mp3",
+  "category": "education"
+ },
+ {
+  "name": "表情与动作",
+  "file": "表情与动作.hts",
+  "music": "表情与动作.mp3",
+  "category": "education"
+ },
+ {
+  "name": "财气升",
+  "file": "财气升.hts",
+  "music": "财气升.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "赋得古原草送别",
+  "file": "赋得古原草送别.hts",
+  "music": "赋得古原草送别.mp3",
+  "category": "education"
+ },
+ {
+  "name": "赛艇",
+  "file": "赛艇.hts",
+  "category": "dance"
+ },
+ {
+  "name": "足球",
+  "file": "足球.hts",
+  "category": "dance"
+ },
+ {
+  "name": "跆拳道",
+  "file": "跆拳道.hts",
+  "category": "dance"
+ },
+ {
+  "name": "跳水",
+  "file": "跳水.hts",
+  "category": "dance"
+ },
+ {
+  "name": "蹲式",
+  "file": "蹲式.hts",
+  "category": "sport"
+ },
+ {
+  "name": "身体部位",
+  "file": "身体部位.hts",
+  "music": "身体部位.mp3",
+  "category": "education"
+ },
+ {
+  "name": "运盐的驴",
+  "file": "运盐的驴.hts",
+  "music": "运盐的驴.mp3",
+  "category": "story"
+ },
+ {
+  "name": "金鸡独立",
+  "file": "金鸡独立.hts",
+  "category": "sport"
+ },
+ {
+  "name": "青春修炼手册",
+  "file": "青春修炼手册.hts",
+  "music": "青春修炼手册.mp3",
+  "category": "chant"
+ },
+ {
+  "name": "颜色 第1期",
+  "file": "颜色 第1期.hts",
+  "music": "颜色 第1期.mp3",
+  "category": "education"
+ },
+ {
+  "name": "颜色 第2期",
+  "file": "颜色 第2期.hts",
+  "music": "颜色 第2期.mp3",
+  "category": "education"
+ },
+ {
+  "name": "飞得更高",
+  "file": "飞得更高.hts",
+  "music": "飞得更高.mp3",
+  "category": "dance"
+ },
+ {
+  "name": "马术",
+  "file": "马术.hts",
   "category": "dance"
  },
  {
@@ -349,5 +1108,11 @@
   "file": "黑猫警长.hts",
   "music": "黑猫警长.mp3",
   "category": "dance"
+ },
+ {
+  "name": "龟兔赛跑",
+  "file": "龟兔赛跑.hts",
+  "music": "龟兔赛跑.mp3",
+  "category": "story"
  }
 ]
