@@ -16,8 +16,7 @@ body.page-fs-fallback{position:fixed;inset:0;z-index:9999}
 @media(max-width:900px){body{height:auto;grid-template:"stage" 55vh "bar" auto "list" 60vh "servo" auto/1fr}}
 .lim{display:flex;gap:4px;align-items:center;font-size:11px;margin-bottom:6px}.lim input[type=number]{width:4.2em;padding:0 2px;font-size:12px}
 #cats{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}#cats button{display:inline-block;width:auto;padding:3px 8px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:12px;line-height:1.35;text-align:center}#cats button.on{border-color:var(--eye)}#search{width:100%;margin:0 0 6px;padding:4px 8px;font:inherit;font-size:12px;background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:4px}#list .empty{opacity:.65;margin:8px 4px;font-size:12px}
-#sfxDiag{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);width:min(720px,92vw);max-height:82vh;padding:0;overflow:hidden}
-#sfxDiag::backdrop{background:rgba(0,0,0,.35)}#sfxDiag .sfxHead{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--line);font-weight:600}#sfxDiag .sfxHead button{padding:2px 8px}#sfxDiag .sfxScroll{overflow:auto;max-height:70vh;padding:8px 12px}#sfxDiag h4{margin:8px 0 6px;font-size:12px;font-weight:600;opacity:.7}#sfxDiag .sfxGrid{display:flex;flex-wrap:wrap;gap:6px}#sfxDiag .sfxGrid button{padding:4px 9px;font-size:12px}#sfxDiag .sfxGrid button.on{background:var(--eye);border-color:var(--eye);color:#fff}
+#sfxBox{grid-column:1/-1;border-top:3px solid var(--eye);padding-top:4px;min-width:0}#sfxBox h4,#sfxBox h5{margin:2px 0 5px;font-size:12px;font-weight:600;opacity:.75}#sfxBox h5{margin-top:6px;font-weight:500}#sfxBox .sfxGrid{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}#sfxBox .sfxGrid button{padding:3px 8px;font-size:12px}#sfxBox .sfxGrid button.on{background:var(--eye);border-color:var(--eye);color:#fff}
 </style></head><body>
 <nav id="list"></nav>
 <main id="stage"><div id="info"></div>
@@ -25,7 +24,7 @@ body.page-fs-fallback{position:fixed;inset:0;z-index:9999}
 <button id="mvTL" data-i18n="move_tl" title="Q"></button><button id="mvF" data-i18n="move_f" title="W / ↑"></button><button id="mvTR" data-i18n="move_tr" title="E"></button>
 <button id="mvL" data-i18n="move_l" title="A / ←"></button><button id="mvB" data-i18n="move_b" title="S / ↓"></button><button id="mvR" data-i18n="move_r" title="D / →"></button>
 </div></main>
-<section id="servo"></section>
+<section id="servo"><section id="sfxBox"><h4 data-i18n="sfx"></h4><h5 data-i18n="sfx_music"></h5><div class="sfxGrid" id="sfxMusic"></div><h5 data-i18n="sfx_fx"></h5><div class="sfxGrid" id="sfxSfx"></div></section></section>
 <footer id="bar">
 <button id="play"></button><button id="stop" data-i18n="stop"></button>
 <input id="seek" type="range" min="0" max="1" step="0.001" value="0" aria-label="timeline"><span id="time"></span>
@@ -33,9 +32,8 @@ body.page-fs-fallback{position:fixed;inset:0;z-index:9999}
 <label><input type="checkbox" id="loop"> <span data-i18n="loop"></span></label><button id="init" data-i18n="init"></button><button id="zero" data-i18n="zero"></button>
 <label><input type="checkbox" id="phys" checked> <span data-i18n="phys"></span></label><button id="push" data-i18n="push"></button><button id="reset" data-i18n="reset" title="Space"></button>
 <label><span data-i18n="mu"></span> <input type="number" id="mu" value="0.5" min="0.1" max="2" step="0.1" style="width:4.5em"></label>
-<button id="sfxBtn" data-i18n="sfx"></button><button id="langBtn" title="中文 / English"></button><button id="themeBtn" aria-label="light / dark"></button><button id="fsBtn" aria-label="full screen">⛶</button>
+<button id="langBtn" title="中文 / English"></button><button id="themeBtn" aria-label="light / dark"></button><button id="fsBtn" aria-label="full screen">⛶</button>
 </footer>
-<dialog id="sfxDiag"><div class="sfxHead"><span data-i18n="sfx"></span><button id="sfxClose" aria-label="close">✕</button></div><div class="sfxScroll"><h4 data-i18n="sfx_music"></h4><div class="sfxGrid" id="sfxMusic"></div><h4 data-i18n="sfx_fx"></h4><div class="sfxGrid" id="sfxSfx"></div></div></dialog>
 <script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="zh_hant.js"></script>
 <script type="module">
 const $=id=>document.getElementById(id),V=THREE.Vector3,Q=THREE.Quaternion,rad=Math.PI/180;
@@ -98,25 +96,23 @@ function apply(){
   if($('search'))$('search').placeholder=T('search');
   $('langBtn').textContent=lang?'中':'EN';$('themeBtn').textContent=theme==='dark'?'☀️':'🌙';$('play').textContent=T(playing?'pause':'play');sfxApply();
 }
-function sfxApply(){document.querySelectorAll('#sfxDiag .sfxGrid button').forEach(b=>{const s=b._s;if(s)b.textContent=lang?(s.en||s.name):(s.zh||s.name)})}
-async function openSfx(){
+function sfxApply(){document.querySelectorAll('#sfxBox .sfxGrid button').forEach(b=>{const s=b._s;if(s)b.textContent=lang?(s.en||s.name):(s.zh||s.name)})}
+async function initSfx(){
   try{
     if(!soundBank)soundBank=await get('sounds.json','json');
     if(!soundBank._built){
-      const mk=(host,list,dir,isMusic)=>{for(const s of list){const b=document.createElement('button');b.type='button';b._s=s;b.onclick=()=>playFx(dir,s.file,b);host.append(b)}};
-      mk($('sfxMusic'),soundBank.music,'music',true);mk($('sfxSfx'),soundBank.sfx,'sfx',false);soundBank._built=true;
+      const mk=(host,list,dir)=>{for(const s of list){const b=document.createElement('button');b.type='button';b._s=s;b.onclick=()=>playFx(dir,s.file,b);host.append(b)}};
+      mk($('sfxMusic'),soundBank.music,'music');mk($('sfxSfx'),soundBank.sfx,'sfx');soundBank._built=true;
     }
     sfxApply();
-    const d=$('sfxDiag');if(d.showModal&&!d.open)d.showModal();else d.setAttribute('open','');
   }catch(e){fail(e)}
 }
 function playFx(dir,file,btn){
-  document.querySelectorAll('#sfxDiag .sfxGrid button.on').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('#sfxBox .sfxGrid button.on').forEach(b=>b.classList.remove('on'));
   fxCurrent=btn;btn.classList.add('on');fx.src=url('sounds/'+dir+'/'+file);fx.play().catch(e=>{btn.classList.remove('on');fail(e)});
 }
 fx.addEventListener('ended',()=>{if(fxCurrent){fxCurrent.classList.remove('on');fxCurrent=null}});
 $('langBtn').onclick=()=>{lang=1-lang;save('ubx_lang',lang?'en':'zh');apply();if($('dir'))$('pick').textContent=T('pick')};
-$('sfxBtn').onclick=openSfx;$('sfxClose').onclick=()=>{const d=$('sfxDiag');if(d.close)d.close();else d.removeAttribute('open')};$('sfxDiag').addEventListener('click',e=>{if(e.target===$('sfxDiag')){const d=$('sfxDiag');if(d.close)d.close();else d.removeAttribute('open')}});
 $('themeBtn').onclick=()=>{theme=theme==='dark'?'light':'dark';save('ubx_theme',theme);apply()};
 $('fsBtn').onclick=()=>{const d=document,r=d.documentElement,req=r.requestFullscreen||r.webkitRequestFullscreen,fb=()=>d.body.classList.toggle('page-fs-fallback');
   if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else if(req)Promise.resolve(req.call(r)).catch(fb);else fb()};
@@ -202,7 +198,7 @@ function manual(pose){holdMove=null;holdToken++;heldInputs.clear();document.quer
 function ui(){
   // front view order: right arm, left arm, right leg, left leg
   [[0,1,2],[3,4,5],[6,7,8,9,10],[11,12,13,14,15]].forEach((ids,g)=>{
-    const s=document.createElement('fieldset');s.innerHTML=`<legend data-i18n="g${g}"></legend>`+ids.map(i=>`<label>${i+1} <span data-i18n="s${i}"></span><output id="o${i}"></output><input type="range" id="s${i}" step="1"></label>`).join('');$('servo').append(s)});
+    const s=document.createElement('fieldset');s.innerHTML=`<legend data-i18n="g${g}"></legend>`+ids.map(i=>`<label>${i+1} <span data-i18n="s${i}"></span><output id="o${i}"></output><input type="range" id="s${i}" step="1"></label>`).join('');$('servo').insertBefore(s,$('sfxBox'))});
   const ranges=()=>joints.forEach((j,i)=>{$('s'+i).min=j.min;$('s'+i).max=j.max});ranges();
   joints.forEach((j,i)=>$('s'+i).oninput=e=>{const p=[...q];p[i]=+e.target.value;manual(p)});
   const cats=document.createElement('div');cats.id='cats';
@@ -294,7 +290,7 @@ function ui(){
 }
 try{
   if(offline)await pickFolder();else $('info').textContent=T('loading');
-  [acts]=await Promise.all([get('actions.json','json'),model()]);ui();$('info').textContent='';
+  [acts]=await Promise.all([get('actions.json','json'),model()]);ui();$('info').textContent='';initSfx();
   if($('phys').checked){try{await enablePhysics()}catch(e){$('phys').checked=false;fail(e)}}
   let last=performance.now();
   gl.setAnimationLoop(now=>{const dt=Math.min(.05,(now-last)/1000);last=now;

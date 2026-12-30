@@ -270,9 +270,12 @@ copies the 16 servos, and writes 20 bytes, which is where the four trailing
 `5A` slots come from. It also subtracts **40 ms** from `totle_time` before
 quantising it into bytes 29–30 (old lib: when > 59 ms; new lib: when >= 60 ms),
 so most existing files store `total = move_time - 40 ms` (e.g. move 600 ms ->
-stored 560 ms; 149 of 251 files match the footer exactly after adding N × 40 ms,
-the rest differ only by the writer's 20 ms carry/rounding). `ReadFrameDataFromBufPcm`
-reads bytes 28 and 29–30 back as `eng_time` and big-endian `totle_time` × 20 ms.
+stored 560 ms). The footer accumulates the original pre-subtraction totals, so
+149 of 251 files match `sum(stored total) + N * 40 ms` exactly; most others
+differ by only a few tens of ms from 20 ms quantisation carry, while files with
+many sub-60 ms frames skip the subtraction on those frames and drift further
+from that naive formula (e.g. `Come and play`). `ReadFrameDataFromBufPcm` reads
+bytes 28 and 29–30 back as `eng_time` and big-endian `totle_time` × 20 ms.
 
 A few older downloaded files do contain out-of-range angle bytes: 177 frames in
 14 of the 251 repo `.hts` files have 181–198 in slots 1–16, while all 58 `.hts`

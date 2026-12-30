@@ -2,49 +2,124 @@
 
 > Language: English (this file) | [繁體中文](README_zh-Hant.md)
 
-URDF of the UBTech Alpha 1S (16 revolute joints), generated from `Alpha1s.FBX` + `Alpha1s.xml` in the PC software 2.3.1.
+Open description package for the UBTech Alpha 1S humanoid: URDF, MuJoCo model, offline web player, and Bluetooth SPP control tools.
 
-## Frames and servo mapping
-- REP-103 (x forward, y left, z up), metres. All link frames are aligned with `base_link` at q=0.
+## Quick start
+
+### Web player
+
+From the repository root:
+
+```bash
+python -m http.server 8000
+```
+
+Open <http://localhost:8000/web/> (the root `index.html` redirects to `web/`). The server must run from the repository root because the player loads `../urdf/` and `../mujoco/`.
+
+You can also open `web/index.html` directly: the page asks you to pick the whole `alpha1s_description` folder once, then reads everything locally.
+
+GitHub Pages: Settings → Pages → Deploy from a branch → `main` / `(root)`.
+
+## Web player features
+
+- **253 actions** (251 `.hts` + 2 `.tpl`), **128 with music**.
+- **10 categories**: Dance 49, Kids songs 10, Festivals 25, Stories 16, Learning 25, Poems 8, Yoga & fitness 22, Sports 53, Basics 38, Other 7.
+- 16 servo sliders with ranges from `web/servo.json`; manual control with live angle readout.
+- Playback: play/stop, timeline seek, 0.5x / 1x / 2x speed, loop. Frames interpolate and hold according to the `.hts` timing.
+- MuJoCo WASM physics (on by default): push, reset and friction controls. With physics enabled, starting a new action resets the robot to the standing pose, except for the six movement actions.
+- On-stage direction pad and keyboard control for the six movement actions: `W/A/S/D` and arrow keys move, `Q/E` turn left/right; holding loops the movement, releasing stops it; `Space` resets the simulation.
+- Chinese / English UI, light / dark theme and full screen. Chinese names, tooltips and search work with both Traditional and Simplified Chinese input.
+- **Sounds** box below the servo sliders: 10 music tracks and 40 sound effects, click to play.
+- Actions have no root motion and play in place.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `urdf/` | `alpha1s.urdf` (ROS, `package://`), `alpha1s_relative.urdf` (relative paths), `alpha1s_mujoco.urdf` (collision only) |
+| `meshes/` | `visual/` original-density meshes with FBX material colours; `collision/` CoACD convex decomposition (up to 8 pieces per link) |
+| `mujoco/alpha1s.xml` | MuJoCo model used by the web player |
+| `config/` | `servo_map.yaml` (servo/joint mapping), `alpha1s.srdf` (planning groups, `zero`, `default_stance`) |
+| `launch/`, `rviz/` | ROS 2 display launch file and RViz config |
+| `web/` | Web player, actions, music, sound effects and JSON metadata |
+| `scripts/` | Build, import and control tools |
+| `PROTOCOL.md` | Alpha 1S / 1P / 1E Bluetooth SPP protocol and `.hts` format |
+| `poses.png` | Rendered model pose check |
+
+`web/vendor/` contains three.js, OrbitControls (MIT) and MuJoCo WASM (Apache-2.0).
+
+## Model and servo mapping
+
+- REP-103 frame: x forward, y left, z up, metres. All link frames are aligned with `base_link` at q=0.
 - q=0 is the FBX model pose (arms down, legs straight).
-- `q_rad = radians(servo_deg + offset_deg)`, see `config/servo_map.yaml`.
-- `default_stance` = XML InitAngle (arms out, slight crouch).
-- The XML `<Axis>` is expressed in the FBX parent node frame, not the world frame.
-- **XML correction:** ID15 (left ankle pitch) says `Offset` 95, which would be 180° off from the right side. The FBX node has a 180° X rotation which the PC software appears to overwrite, so the effective offset is -85. The official `.hts` value ranges agree; the DLL was not disassembled to confirm.
+- Mapping: `q_rad = radians(servo_deg + offset_deg)`, defined in `config/servo_map.yaml`.
+- `default_stance` is the XML InitAngle (arms out, slight crouch).
+- Joint limits are the min/max values actually used by the loaded actions and initial pose (clamped to 0–180°); they are **not** mechanical limits.
+- Estimates: total mass 1.63 kg (mass distribution estimated); effort 0.98 N·m and velocity 5.25 rad/s estimated from published servo specifications.
+- Servo directions and zero positions still need verification on a real robot.
 
-## Contents
-- `urdf/`: `alpha1s.urdf` (ROS), `alpha1s_relative.urdf` (relative paths), `alpha1s_mujoco.urdf` (collision only)
-- `meshes/`: full-resolution visual meshes with FBX material colours; CoACD convex collision pieces
-- `config/`: servo map and SRDF; `launch/`, `rviz/`
-- `mujoco/alpha1s.xml`: model used by the web player
-- `scripts/`: build, web data and MuJoCo stand test (installer extracted to `./ex/` with `innoextract`), plus `alpha1s_bridge.py` for controlling a real robot over Bluetooth SPP
-- `PROTOCOL.md`: Bluetooth SPP protocol notes reverse-engineered from the Alpha+1 app (framing, handshake, actions, file upload, HTS layout)
+### Checks
 
-## Web player
-- 16 servo sliders, official actions with music, MuJoCo WASM physics (push, reset, friction).
-- The Sounds button opens the Alpha+1 app sound bank (`web/sounds.json`): 10 editor music tracks and 40 Blockly sound effects.
-- MuJoCo physics is enabled by default and loads automatically; if loading fails the checkbox is cleared.
-- Chinese / English, light / dark and full screen buttons.
-- Online: GitHub Pages (Settings → Pages → Deploy from a branch → `main` / `(root)`), or `python3 -m http.server` and open `/web/`.
-- Offline: open `web/index.html` and pick the whole `alpha1s_description` folder.
-- `.hts` timing verified against `FrameActionInfo` and `libHtsHelper.so`: byte 28 = `eng_time`, bytes 29–30 big-endian = `totle_time`, in 20 ms units (the writer subtracts 40 ms from `totle_time` ≥ 60 ms); bytes 4–5 = frame count and 6–7 = frame index, both uint16 LE; bytes 24–27 are default 90° slots; angle bytes >180 are preserved by the APK/lib and clamped to 180 only for web display. See `PROTOCOL.md`.
-- Actions have no root motion, so playback does not walk forward. The direction buttons at the bottom-right of the stage play the built-in official movement actions (forward, back, left, right, turn left, turn right — `Move forward`, `Move back`, `Move Leftward`, `Move Rightward`, `Turn Left`, `Turn Right`); keyboard shortcuts are W/A/S/D, arrow keys and Q/E (turn left/right); Space resets the MuJoCo simulation. Holding a movement key or direction button loops that movement action, and releasing stops it. These six movement actions do not reset and blend from the current pose, so they can be chained continuously.
-- Chinese text in the action list is converted to Traditional Chinese by `web/zh_hant.js` (names, description tooltips and search; both Simplified and Traditional queries work); the English UI is unaffected.
-- With MuJoCo physics on, selecting a new action first resets the simulation to the standing pose, except for the six movement actions.
-- `web/vendor/`: three.js and OrbitControls (MIT), MuJoCo WASM (Apache-2.0).
-
-## Estimates, not measured on hardware
-- Total mass 1.63 kg (published figure); its distribution is estimated.
-- Effort 0.98 N·m and velocity 5.25 rad/s are estimated from published servo specs.
-- Joint limits are the full 0-180° servo range, so some poses self-collide.
-- Servo directions and zeros still need checking on the real robot.
-
-## Checks
-- Zero-pose height 416 mm (published 398-418 mm); assembly checked by rendering (`poses.png`).
-- MuJoCo: holds the default stance for 5 s with about 0.7° tilt.
+- Zero-pose height: 416 mm.
+- MuJoCo: `default_stance` stands for 5 s with about 0.7° tilt.
 - Not run in ROS, RViz, Gazebo or Isaac.
 
-Meshes and actions come from UBTech software; GPL-3.0 covers only the generated description files and grants no rights to that material.
+## Actions and data
 
-## Actions and servo ranges
-The player reads the official `.hts` / `.tpl` files directly, one per name (`.hts` preferred), deduplicating content by MD5. It includes the 30 actions bundled with PC software 2.3.1 and all 36 actions from the online Action Library's Official Actions set (API `actionResource=0`, author `UBT`) — 62 actions after removing 4 identical duplicates, 41 of them with MP3 music. In addition, 199 playable ZIPs from the Action Library's official recommendation playlists (`/ubx/recommend/find`, CN/EN `recommendType` 0–9) gave 174 unique action contents; 38 were already among those 62, so 136 official actions were added (including the yoga series, classical poems, children's English lessons, Olympic events and more). The player now has 253 official/built-in actions, 128 with MP3 music. The extra 55 actions and 2 MP3s come from the Alpha+1 3.2.1.0 APK assets: its 58 `.hts` files include 3 identical copies of existing actions (`Move back`, `Move forward`, `Turn Right`, skipped by MD5) and 3 same-name different-content actions (`Move Leftward`, `Move Rightward`, `Turn Left`) imported as ` (Alpha 1 app)` variants; the rest are the walk/course and football/battle motions. The APK's 10 editor music tracks and 40 Blockly sound effects are in `web/sounds/` and playable from the Sounds button. Two recommended entries only provide `.ubx` files (stretch forward, left side bow with right leg kick), which the player does not support, so they are excluded. `web/official_actions.json` records IDs, descriptions, source URLs, content aliases and recommendation IDs for both the API set and the recommended additions. Categories are a custom content-based reclassification (All, Dance, Kids songs, Festivals, Stories, Learning, Poems, Yoga & fitness, Sports, Basics, Other; Chinese and English UI) instead of the official library tabs; `web/action_categories.json` maps all 253 actions, and imported actions without a mapping appear under Other. New actions whose names collide with an existing action get a suffix such as ` (Action Library)`, `新年快乐 (2017)` or `葫芦娃（儿歌）`. Only official/built-in actions and music are included; user-uploaded and third-party Action Library entries (`actionResource=1`) have been removed. `python scripts/import_actions.py` rebuilds `web/actions/`, `web/music/`, `web/actions.json` and recomputes the servo ranges from the official/built-in files. Ranges are what the loaded actions use, not mechanical limits.
+- Actions and music come from UBTech official/built-in material. `web/official_actions.json` records action IDs, descriptions, source URLs, content aliases and recommendation IDs.
+- Category mapping is in `web/action_categories.json` (all 253 actions); actions without a mapping fall under Other.
+- `.hts` format: 33-byte zero header + N × 33-byte frames + 33-byte trailer. Each frame carries frame type, count/index (uint16 little-endian), 16 servo angles, `eng_time`/`totle_time` (20 ms units) and a checksum; see `PROTOCOL.md` for the full layout.
+- The player reads `.hts` and `.tpl` directly, one action per name (`.hts` preferred), deduplicating content by MD5.
+
+### Re-importing actions
+
+```bash
+python scripts/import_actions.py ["folder with downloaded actions" ...]
+```
+
+Python standard library only. The script:
+
+- unpacks ZIPs and reads `.hts` / `.tpl` / `.mp3`;
+- keeps one action per name (priority: 1S `.hts` → 1P `.hts` → `.tpl`) and deduplicates identical content by MD5;
+- rebuilds `web/actions/`, `web/music/` and `web/actions.json`;
+- applies categories from `web/action_categories.json`;
+- recomputes servo ranges and updates `config/servo_map.yaml`, `web/servo.json` and the URDF joint limits.
+
+## Bluetooth control (real robot)
+
+`scripts/alpha1s_bridge.py` is a Bluetooth SPP CLI for Alpha 1S / 1P / 1E. It uses only the Python standard library; Windows COM-port mode additionally needs `pyserial`. Protocol details are in `PROTOCOL.md`. **Not tested on real hardware** — start with `--self-test`, `info` and read-only commands.
+
+```bash
+python scripts/alpha1s_bridge.py --self-test
+
+# Windows (pair in the OS first, find the outgoing COM port)
+python scripts/alpha1s_bridge.py --port COM5 info
+python scripts/alpha1s_bridge.py --port COM5 list action
+python scripts/alpha1s_bridge.py --port COM5 play Celebrate
+python scripts/alpha1s_bridge.py --port COM5 upload web/actions/Celebrate.hts
+python scripts/alpha1s_bridge.py --port COM5 stream web/actions/Celebrate.hts --loop
+
+# Linux (BlueZ RFCOMM socket)
+python scripts/alpha1s_bridge.py --mac AA:BB:CC:DD:EE:FF info
+```
+
+- `--encoding utf-8` for Alpha 1E paths and names; default `gbk` for 1S / 1P.
+- `upload` does not overwrite an existing file by default (robot replies status 8); pass `--delete-first` when needed.
+- Keep-alive is on by default (`0x08` every 2 s); disable with `--no-keepalive`.
+- Other commands (`stop`, `pause`, `resume`, `delete`, `battery`, `status`, `volume`, `voice`, `light`, `led`, `servo`, `raw`) are listed in `--help`.
+
+## Generator scripts
+
+| Script | Purpose |
+|---|---|
+| `scripts/build.py` | Build URDF, meshes, config, launch and rviz from PC software 2.3.1 `Alpha1s.FBX` / `Alpha1s.xml`. Extract the installer with `innoextract` into `./ex/` first; needs `numpy`, `trimesh`, `coacd`, `scipy`, `pyyaml` |
+| `scripts/import_actions.py` | Rebuild web actions, music and servo ranges (standard library only) |
+| `scripts/make_web_data.py` | Generate web data from the `./ex/` PC software assets (needs `trimesh`, `pyyaml`, `mujoco`) |
+| `scripts/make_mjcf.py` | Generate `mujoco/alpha1s.xml` from `urdf/alpha1s.urdf` (needs `trimesh`, `mujoco`) |
+| `scripts/stand_test.py` | MuJoCo standing test (needs `mujoco`, `numpy`, `pyyaml`) |
+| `scripts/fbx.py` | FBX reader helper (`numpy`) |
+| `scripts/alpha1s_bridge.py` | Bluetooth SPP control CLI |
+
+## License
+
+Code and generated description files are GPL-3.0 (see `LICENSE`). Meshes, actions and music come from UBTech software; GPL-3.0 grants no rights to that material.
