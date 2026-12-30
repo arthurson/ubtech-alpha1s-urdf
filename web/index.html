@@ -6,7 +6,7 @@
 *{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--bg);color:var(--ink);font:14px/1.4 Barlow,"Noto Sans TC",system-ui,sans-serif;display:grid;grid-template:"list stage servo" minmax(0,1fr) "bar bar bar" auto/clamp(220px,23vw,320px) 1fr 380px}
 #list{grid-area:list;overflow:hidden;border-right:1px solid var(--line);padding:8px;display:flex;flex-direction:column;min-height:0}#list #actlist{flex:1;min-height:0;overflow:auto}#list button{display:block;width:100%;text-align:left;border:0;background:none}#list button.act{content-visibility:auto;contain-intrinsic-size:auto 20px}#list button.on{background:var(--eye);color:#fff}
 #stage{grid-area:stage;position:relative;min-height:0;overflow:hidden}#stage canvas{position:absolute}#info{position:absolute;left:10px;top:8px;z-index:2}
-#movepad{position:absolute;right:10px;bottom:10px;z-index:3;display:grid;grid-template-columns:repeat(3,auto);gap:4px;user-select:none;touch-action:none}#movepad button{min-width:44px;height:34px;padding:2px 7px;background:var(--panel);border:1px solid var(--line);border-radius:6px;font-size:12px;line-height:1.2;cursor:pointer;touch-action:none}#movepad button:active,#movepad button.down{background:var(--eye);color:#fff}#movepad .sp{visibility:hidden}
+#movepad{position:absolute;right:10px;bottom:10px;z-index:3;display:grid;grid-template-columns:repeat(3,auto);gap:4px;user-select:none;touch-action:none}#movepad button{min-width:44px;height:34px;padding:2px 7px;background:var(--panel);border:1px solid var(--line);border-radius:6px;font-size:12px;line-height:1.2;cursor:pointer;touch-action:none}#movepad button:active,#movepad button.down{background:var(--eye);color:#fff}
 #servo{grid-area:servo;overflow:auto;background:var(--panel);padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;align-content:start}
 fieldset{border:0;border-top:3px solid var(--eye);margin:0;padding:4px 0;min-width:0}#servo label{display:block}input[type=range]{width:100%;accent-color:var(--eye)}output{float:right;font-variant-numeric:tabular-nums}
 #bar{grid-area:bar;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px;background:var(--panel);border-top:1px solid var(--line)}#seek{flex:1;min-width:160px}
@@ -19,10 +19,9 @@ body.page-fs-fallback{position:fixed;inset:0;z-index:9999}
 </style></head><body>
 <nav id="list"></nav>
 <main id="stage"><div id="info"></div>
-<div id="movepad" aria-label="Move robot">
-<button class="sp" tabindex="-1" aria-hidden="true"></button><button id="mvF" data-i18n="move_f" title="W / ↑"></button><button class="sp" tabindex="-1" aria-hidden="true"></button>
-<button id="mvL" data-i18n="move_l" title="A / ←"></button><button id="mvHome">⌂</button><button id="mvR" data-i18n="move_r" title="D / →"></button>
-<button class="sp" tabindex="-1" aria-hidden="true"></button><button id="mvB" data-i18n="move_b" title="S / ↓"></button><button class="sp" tabindex="-1" aria-hidden="true"></button>
+<div id="movepad" aria-label="Robot movement actions">
+<button id="mvTL" data-i18n="move_tl" title="Q"></button><button id="mvF" data-i18n="move_f" title="W / ↑"></button><button id="mvTR" data-i18n="move_tr" title="E"></button>
+<button id="mvL" data-i18n="move_l" title="A / ←"></button><button id="mvB" data-i18n="move_b" title="S / ↓"></button><button id="mvR" data-i18n="move_r" title="D / →"></button>
 </div></main>
 <section id="servo"></section>
 <footer id="bar">
@@ -53,25 +52,7 @@ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.01,20),gl=ne
 cam.up.set(0,0,1);cam.position.set(1,.45,.38);$('stage').prepend(gl.domElement);
 const orbit=new THREE.OrbitControls(cam,gl.domElement);orbit.target.set(0,0,.2);orbit.update();
 scene.add(new THREE.HemisphereLight(0xffffff,0x556066,.85));const sun=new THREE.DirectionalLight(0xffffff,.45);sun.position.set(2,1,3);scene.add(sun);
-const grid=new THREE.GridHelper(10,100,0x7a8a90,0x7a8a90);grid.rotation.x=Math.PI/2;scene.add(grid);
-const root={x:0,y:0};
-function moveRoot(dx,dy){if(!dx&&!dy)return;root.x+=dx;root.y+=dy;cam.position.x+=dx;cam.position.y+=dy;orbit.target.x+=dx;orbit.target.y+=dy;orbit.update()}
-function homeRoot(){const dx=-root.x,dy=-root.y;if(!dx&&!dy)return;root.x=0;root.y=0;cam.position.x+=dx;cam.position.y+=dy;orbit.target.x+=dx;orbit.target.y+=dy;orbit.update()}
-const BTN={f:$('mvF'),b:$('mvB'),l:$('mvL'),r:$('mvR')},held={f:new Set(),b:new Set(),l:new Set(),r:new Set()};
-function holdMove(el,dir){
-  el.addEventListener('pointerdown',e=>{e.preventDefault();const id='p'+e.pointerId;if(!held[dir].size){const dx=dir==='f'?.06:dir==='b'?-.06:0,dy=dir==='l'?.06:dir==='r'?-.06:0;moveRoot(dx,dy)}held[dir].add(id);el.classList.add('down')});
-  el.addEventListener('contextmenu',e=>e.preventDefault());
-}
-for(const k in BTN)holdMove(BTN[k],k);
-$('mvHome').onclick=homeRoot;
-function releasePointer(id){for(const k in held)if(held[k].delete(id)&&!held[k].size)BTN[k].classList.remove('down')}
-window.addEventListener('pointerup',e=>releasePointer('p'+e.pointerId));
-window.addEventListener('pointercancel',e=>releasePointer('p'+e.pointerId));
-const KEYDIR={ArrowUp:'f',KeyW:'f',ArrowDown:'b',KeyS:'b',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
-window.addEventListener('keydown',e=>{const d=KEYDIR[e.code];if(!d||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;e.preventDefault();held[d].add('k'+e.code);BTN[d].classList.add('down')});
-window.addEventListener('keyup',e=>{const d=KEYDIR[e.code];if(!d)return;if(held[d].delete('k'+e.code)&&!held[d].size)BTN[d].classList.remove('down')});
-window.addEventListener('blur',()=>{for(const k in held)held[k].clear();for(const k in BTN)BTN[k].classList.remove('down')});
-function updateMove(dt){const fx=(held.f.size?1:0)-(held.b.size?1:0),ly=(held.l.size?1:0)-(held.r.size?1:0);if(!fx&&!ly)return;const k=.5*dt/Math.hypot(fx,ly);moveRoot(fx*k,ly*k)}
+const grid=new THREE.GridHelper(2,20,0x7a8a90,0x7a8a90);grid.rotation.x=Math.PI/2;scene.add(grid);
 new ResizeObserver(()=>{const{clientWidth:w,clientHeight:h}=$('stage');gl.setPixelRatio(devicePixelRatio);gl.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe($('stage'));
 
 async function mesh(name){
@@ -85,7 +66,9 @@ async function mesh(name){
     g.add(new THREE.Mesh(b,new THREE.MeshStandardMaterial({color:new THREE.Color(...col[k]),roughness:.6,side:THREE.DoubleSide})))}
   scene.add(g);return g;
 }
-const links={},joints=[];let q=[...INIT],acts=[],uacts=null,uloading=null,act=null,t=0,playing=false,src='official',cat='all',ucat='all',searchVal='';
+const links={},joints=[];let q=[...INIT],fromPose=null,acts=[],uacts=null,uloading=null,act=null,t=0,playing=false,src='official',cat='all',ucat='all',searchVal='';
+const MOVE_NAMES=new Set(['move forward','move back','move leftward','move rightward','turn left','turn right']);
+const isMoveAction=a=>!!a&&MOVE_NAMES.has((a.name||'').toLowerCase());
 const audio=new Audio();
 const STR={ // [中文, English]
  actions:['動作','Actions'],imp:['匯入動作資料夾','Import action folder'],noact:['搵唔到 .hts / .tpl 動作','No .hts / .tpl actions found'],servos:['舵機','Servos'],init:['企立','Stand'],zero:['零位','Zero'],phys:['MuJoCo 物理','MuJoCo physics'],push:['推一下','Push'],reset:['重置模擬','Reset sim'],mu:['摩擦','Friction'],
@@ -93,7 +76,7 @@ const STR={ // [中文, English]
  src_official:['官方','Official'],src_user:['用戶上載','User uploads'],search:['搵動作…','Search actions…'],loaduser:['載入緊用戶動作…','Loading user actions…'],nouser:['未有用戶動作','No user actions'],
  play:['播放','Play'],pause:['暫停','Pause'],stop:['停止','Stop'],loop:['循環','Loop'],loading:['載入緊模型…','Loading model…'],loadmj:['載入緊 MuJoCo…','Loading MuJoCo…'],error:['出錯（請重新整理再試）：','Error (reload and retry): '],missing:['資料夾入面搵唔到 ','Not found in the folder: '],
  pick:['揀成個 alpha1s_description 資料夾（只讀本機檔案，唔會上載）','Pick the whole alpha1s_description folder (read locally, nothing is uploaded)'],
- move_f:['↑ 前進','↑ Forward'],move_b:['↓ 後退','↓ Back'],move_l:['← 左移','← Left'],move_r:['→ 右移','→ Right'],move_home_tip:['傳回原點','Return to origin'],
+ move_f:['↑ 前進','↑ Forward'],move_b:['↓ 後退','↓ Back'],move_l:['← 左移','← Left'],move_r:['→ 右移','→ Right'],move_tl:['↺ 左轉','↺ Turn left'],move_tr:['↻ 右轉','↻ Turn right'],
  g0:['右手','Right arm'],g1:['左手','Left arm'],g2:['右腳','Right leg'],g3:['左腳','Left leg']};
 ['右肩前後|R shoulder pitch','右肩開合|R shoulder roll','右手肘|R elbow','左肩前後|L shoulder pitch','左肩開合|L shoulder roll','左手肘|L elbow','右髖側擺|R hip roll','右髖前後|R hip pitch','右膝|R knee','右踝前後|R ankle pitch','右踝側擺|R ankle roll','左髖側擺|L hip roll','左髖前後|L hip pitch','左膝|L knee','左踝前後|L ankle pitch','左踝側擺|L ankle roll'].forEach((x,i)=>STR['s'+i]=x.split('|'));
 const NAMES=[['Default','初始化'],['Left punch','左出拳'],['Right punch','右出拳'],['Move Leftward','左移'],['Move Rightward','右移'],['Move back','後退'],['Move forward','前進'],['Turn Left','左轉'],['Turn Right','右轉'],['Push-up','俯臥撐'],['get up','起身'],['Presentation extended edition','自我介紹-加長版'],['Presentation','自我介紹'],['Trojan horse','木馬屠城記'],['stand up from the back','背面起身'],['stand up from the front','正面起身'],['default','預設']];
@@ -105,7 +88,6 @@ const actLabel=a=>(a.music?'🎵 ':'')+actName(a.name);
 function apply(){
   document.documentElement.lang=lang?'en':'zh-Hant';document.documentElement.dataset.theme=theme;
   document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=T(e.dataset.i18n));
-  $('mvHome').title=T('move_home_tip');
   document.querySelectorAll('#list button.act').forEach(b=>{if(b._action)b.textContent=actLabel(b._action)});
   document.querySelectorAll('#srcs button').forEach(b=>{const s=b.dataset.src;b.textContent=T('src_'+s)+(b.dataset.count?' '+b.dataset.count:'')});
   document.querySelectorAll('#cats button').forEach(b=>{b.textContent=`${T('cat_'+b.dataset.cat)} ${b.dataset.count||0}`});
@@ -137,7 +119,6 @@ function kinematic(){
     if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();const{min,max}=m.geometry.boundingBox;
     for(let k=0;k<8;k++){v.set(k&1?max.x:min.x,k&2?max.y:min.y,k&4?max.z:min.z).applyQuaternion(links[n].quaternion).add(links[n].position);low=Math.min(low,v.z)}}
   for(const n in links)links[n].position.z-=low;
-  if(root.x||root.y)for(const n in links){links[n].position.x+=root.x;links[n].position.y+=root.y}
 }
 
 let mj,mm,md,sim=null,acc=0;
@@ -164,7 +145,7 @@ function step(dt){
   const mu=+$('mu').value||.5,f=mm.geom_friction;for(let i=0;i<f.length;i+=3)f[i]=mu;
   for(acc+=dt;acc>=.002;acc-=.002)mj.mj_step(mm,md);
   const p=md.xpos,r=md.xquat;
-  for(const[g,b]of sim.bodies){g.position.set(p[3*b]+root.x,p[3*b+1]+root.y,p[3*b+2]);g.quaternion.set(r[4*b+1],r[4*b+2],r[4*b+3],r[4*b])}
+  for(const[g,b]of sim.bodies){g.position.set(p[3*b],p[3*b+1],p[3*b+2]);g.quaternion.set(r[4*b+1],r[4*b+2],r[4*b+3],r[4*b])}
 }
 async function enablePhysics(){$('info').textContent=T('loadmj');await loadMj();reset();$('info').textContent=''}
 
@@ -184,7 +165,7 @@ async function fetchFrames(a){if(!a.frames){a.frames=parse(await get((a.source==
   if(a.source==='user')a.frames.forEach(fr=>joints.forEach((j,i)=>{j.min=Math.min(j.min,fr[i]);j.max=Math.max(j.max,fr[i])}))}}
 const dur=()=>act?act.frames.reduce((s,f)=>s+f[17],0)/1000:0;
 function pose(time){ // each frame: move for f[16] ms, then hold until f[17] ms
-  let prev=act.frames[0],ms=time*1000;
+  let prev=fromPose||act.frames[0],ms=time*1000;
   for(const f of act.frames){if(ms<f[17]){const k=f[16]?Math.min(1,ms/f[16]):1;return f.slice(0,16).map((a,i)=>prev[i]+(a-prev[i])*k)}ms-=f[17];prev=f}
   return prev.slice(0,16);
 }
@@ -214,6 +195,14 @@ function ui(){
     if(!uloading)uloading=get('user_actions.json','json').then(x=>{x.forEach(a=>a.source='user');uacts=x;return x}).catch(e=>{uacts=null;throw e}).finally(()=>{uloading=null});
     return uloading;
   };
+  async function playAction(a,b){
+    try{await fetchFrames(a)}catch(e){return fail(e)}
+    ranges();play(false);box.querySelector('.on')?.classList.remove('on');if(b)b.classList.add('on');act=a;
+    if(a.music)audio.src=a.blob?a.music:url((a.source==='user'?'user_music/':'music/')+a.music);else audio.removeAttribute('src');
+    if(isMoveAction(a))fromPose=[...q];
+    else{fromPose=null;if($('phys').checked&&sim){q=[...INIT];reset()}}
+    seek(0);play(true)
+  }
   function renderList(){
     box.textContent='';cats.textContent='';srcs.textContent='';
     for(const s of ['official','user']){
@@ -255,13 +244,7 @@ function ui(){
     filtered.forEach(a=>{
       const b=document.createElement('button');b.className='act'+(a===act?' on':'');b._action=a;b.textContent=actLabel(a);
       const tip=[a.user,a.desc].filter(Boolean).join(' · ');if(tip)b.title=toHant(tip);
-      b.onclick=async()=>{
-        try{await fetchFrames(a)}catch(e){return fail(e)}
-        ranges();play(false);box.querySelector('.on')?.classList.remove('on');b.classList.add('on');act=a;
-        if(a.music)audio.src=a.blob?a.music:url((a.source==='user'?'user_music/':'music/')+a.music);else audio.removeAttribute('src');
-        if($('phys').checked&&sim){q=[...INIT];reset()}
-        seek(0);play(true)
-      };
+      b.onclick=()=>playAction(a,b);
       frag.append(b)
     });
     box.append(frag);
@@ -282,6 +265,10 @@ function ui(){
     manual(q);src='official';cat='all';search.value='';searchVal='';ranges();renderList();apply();pick.value='';
     if(!n)alert(T('noact'));
   };
+  const moveMap={mvF:'move forward',mvB:'move back',mvL:'move leftward',mvR:'move rightward',mvTL:'turn left',mvTR:'turn right'};
+  for(const id in moveMap){$(id).onclick=()=>{const a=acts.find(x=>(x.name||'').toLowerCase()===moveMap[id]);if(!a)return;const b=[...document.querySelectorAll('#actlist button.act')].find(x=>x._action===a)||null;playAction(a,b)}}
+  const KEYMOVE={KeyW:'mvF',ArrowUp:'mvF',KeyS:'mvB',ArrowDown:'mvB',KeyA:'mvL',ArrowLeft:'mvL',KeyD:'mvR',ArrowRight:'mvR',KeyQ:'mvTL',KeyE:'mvTR'};
+  window.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const id=KEYMOVE[e.code];if(!id)return;const t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;e.preventDefault();$(id).click()});
   renderList();
   $('play').onclick=()=>{if(act&&t>=dur())seek(0);play(!playing)};
   $('stop').onclick=()=>{play(false);if(act)seek(0)};
@@ -298,9 +285,9 @@ try{
   [acts]=await Promise.all([get('actions.json','json'),model()]);ui();$('info').textContent='';
   if($('phys').checked){try{await enablePhysics()}catch(e){$('phys').checked=false;fail(e)}}
   let last=performance.now();
-  gl.setAnimationLoop(now=>{const dt=Math.min(.05,(now-last)/1000);last=now;updateMove(dt);
+  gl.setAnimationLoop(now=>{const dt=Math.min(.05,(now-last)/1000);last=now;
     if(playing){t+=dt*+$('speed').value;const d=dur();
-      if(t>=d){if($('loop').checked){seek(0);play(true)}else{t=d;play(false)}}
+      if(t>=d){if($('loop').checked){if(isMoveAction(act))fromPose=[...q];seek(0);play(true)}else{t=d;play(false)}}
       q=pose(t);sync()}
     if($('phys').checked&&sim)step(dt*+$('speed').value);else kinematic();
     gl.render(scene,cam)});

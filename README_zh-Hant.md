@@ -42,9 +42,9 @@ UBTech Alpha 1S 嘅 URDF(16 個 revolute joint),由 PC 軟件 2.3.1 入面嘅 `A
 - MuJoCo 物理預設開啟,載入頁面後會自動啟用;如果載入失敗會自動取消勾選。
 - 亦可以直接開 `web/index.html`(`file://`),頁面會叫你揀一次成個 `alpha1s_description` 資料夾。
 - `.hts` 時序係推斷:每個 33-byte frame 嘅 byte 28 = 移動時間、byte 29-30 = frame 長度,單位 20 ms。
-- 動作本身冇 root motion:播放動作時唔會自動行前;要移動位置可以用舞台右下角嘅前／後／左／右方向掣(亦支援鍵盤 W/A/S/D 或方向鍵,按住可連續移動),中間嘅 ⌂ 掣會傳回原點,鏡頭會跟住機械人。
+- 動作本身冇 root motion:播放動作時唔會自動行前。舞台右下角嘅方向掣會播放官方內建移動動作(前進、後退、左移、右移、左轉、右轉,對應 `Move forward`、`Move back`、`Move Leftward`、`Move Rightward`、`Turn Left`、`Turn Right`),亦支援鍵盤 W/A/S/D、方向鍵同 Q/E(左轉／右轉)。呢六個移動動作唔會 reset,會由目前姿勢平滑接住播,可以連續行同轉向。
 - 動作列表嘅中文會用 `web/zh_hant.js` 轉做繁體中文(包括名稱、描述 tooltip 同搜尋;簡體或繁體搜尋都搵到),英文介面唔受影響。
-- 開咗 MuJoCo 物理之後,每次撳新動作會先 reset 去企立位再播。
+- 開咗 MuJoCo 物理之後,除咗六個移動動作之外,每次撳新動作會先 reset 去企立位再播。
 - `web/actions.json`、`mujoco/alpha1s.xml` 由 `scripts/import_actions.py` 生成。
 - `web/vendor/`:three.js、OrbitControls(MIT)、MuJoCo WASM(Apache-2.0),抄自 ubtech-alpha2-urdf。
 - 介面:中 / 英、光 / 暗、全螢幕。

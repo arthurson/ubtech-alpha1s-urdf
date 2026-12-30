@@ -26,9 +26,9 @@ URDF of the UBTech Alpha 1S (16 revolute joints), generated from `Alpha1s.FBX` +
 - Online: GitHub Pages (Settings → Pages → Deploy from a branch → `main` / `(root)`), or `python3 -m http.server` and open `/web/`.
 - Offline: open `web/index.html` and pick the whole `alpha1s_description` folder.
 - `.hts` timing is inferred: byte 28 = move time, bytes 29–30 = frame length, in units of 20 ms.
-- Actions have no root motion, so playback does not walk forward; use the forward/back/left/right buttons at the bottom-right of the stage (or W/A/S/D / arrow keys; hold to move continuously). The centre ⌂ button returns to the origin and the camera follows the robot.
+- Actions have no root motion, so playback does not walk forward. The direction buttons at the bottom-right of the stage play the built-in official movement actions (forward, back, left, right, turn left, turn right — `Move forward`, `Move back`, `Move Leftward`, `Move Rightward`, `Turn Left`, `Turn Right`); keyboard shortcuts are W/A/S/D, arrow keys and Q/E (turn left/right). These six movement actions do not reset and blend from the current pose, so they can be chained continuously.
 - Chinese text in the action list is converted to Traditional Chinese by `web/zh_hant.js` (names, description tooltips and search; both Simplified and Traditional queries work); the English UI is unaffected.
-- With MuJoCo physics on, selecting a new action first resets the simulation to the standing pose.
+- With MuJoCo physics on, selecting a new action first resets the simulation to the standing pose, except for the six movement actions.
 - `web/vendor/`: three.js and OrbitControls (MIT), MuJoCo WASM (Apache-2.0).
 
 ## Estimates, not measured on hardware
