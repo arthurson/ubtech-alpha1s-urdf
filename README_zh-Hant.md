@@ -19,7 +19,8 @@ UBTech Alpha 1S 嘅 URDF(16 個 revolute joint),由 PC 軟件 2.3.1 入面嘅 `A
 - `meshes/visual`(原始面數 + FBX 材質顏色)、`meshes/collision`(CoACD 凸分解,每個 link 最多 8 塊)
 - `config/alpha1s.srdf`(planning groups、zero / default_stance;只停用相鄰 link 碰撞)
 - `launch/display.launch.py` + `rviz/`
-- `scripts/stand_test.py`(MuJoCo 企立測試)、`scripts/build.py`(生成腳本;要將 installer 用 `innoextract` 解到 `./ex/`)
+- `scripts/stand_test.py`(MuJoCo 企立測試)、`scripts/build.py`(生成腳本;要將 installer 用 `innoextract` 解到 `./ex/`)、`scripts/alpha1s_bridge.py`(用藍牙 SPP 控制真機嘅 CLI)
+- `PROTOCOL.md`(由 Alpha+1 app 反推嘅藍牙 SPP 協議:封包格式、握手、播動作、檔案上傳、`.hts` 結構)
 
 ## 估算值(未喺實機量度)
 - 總重 1.63 kg(公開評測數字)。16 x 42 g 舵機放喺 joint pivot,電池假設 100 g,其餘按 convex hull 體積分配。
@@ -39,10 +40,12 @@ UBTech Alpha 1S 嘅 URDF(16 個 revolute joint),由 PC 軟件 2.3.1 入面嘅 `A
 喺 package 根目錄行 `python3 -m http.server 8000`,開 http://localhost:8000/web/
 
 - 16 條舵機滑桿(0–180°)、官方 `.hts` 動作同音樂、MuJoCo WASM 物理(推一下、重置、摩擦)。
+- 「音效」掣會打開 Alpha+1 app 內置音效庫(`web/sounds.json`):10 首動作編輯器音樂同 40 個 Blockly 音效。
+- 真機控制:藍牙 SPP 協議整理咗喺 `PROTOCOL.md`,對應 CLI 係 `scripts/alpha1s_bridge.py`(未喺實機測試,先由 `--self-test` 同 `info` 開始)。
 - MuJoCo 物理預設開啟,載入頁面後會自動啟用;如果載入失敗會自動取消勾選。
 - 亦可以直接開 `web/index.html`(`file://`),頁面會叫你揀一次成個 `alpha1s_description` 資料夾。
-- `.hts` 時序係推斷:每個 33-byte frame 嘅 byte 28 = 移動時間、byte 29-30 = frame 長度,單位 20 ms。
-- 動作本身冇 root motion:播放動作時唔會自動行前。舞台右下角嘅方向掣會播放官方內建移動動作(前進、後退、左移、右移、左轉、右轉,對應 `Move forward`、`Move back`、`Move Leftward`、`Move Rightward`、`Turn Left`、`Turn Right`),亦支援鍵盤 W/A/S/D、方向鍵同 Q/E(左轉／右轉)。呢六個移動動作唔會 reset,會由目前姿勢平滑接住播,可以連續行同轉向。
+- `.hts` 時序已用 `FrameActionInfo` 同 `libHtsHelper.so` 核對:每個 33-byte frame 嘅 byte 28 = `eng_time`、byte 29-30 big-endian = `totle_time`(單位 20 ms;寫檔時 `totle_time` ≥ 60 ms 會減 40 ms);byte 4-5 = frame count、byte 6-7 = frame index(都係 uint16 little-endian);byte 24-27 係預設 90° 槽;大過 180 嘅角度 byte APK/lib 會原樣保留,只係網頁顯示時 clamp 去 180。詳見 `PROTOCOL.md`。
+- 動作本身冇 root motion:播放動作時唔會自動行前。舞台右下角嘅方向掣會播放官方內建移動動作(前進、後退、左移、右移、左轉、右轉,對應 `Move forward`、`Move back`、`Move Leftward`、`Move Rightward`、`Turn Left`、`Turn Right`),亦支援鍵盤 W/A/S/D、方向鍵同 Q/E(左轉／右轉);Space 鍵會重置 MuJoCo 模擬。按住移動鍵或方向掣會循環播放該移動動作,放手就會停。呢六個移動動作唔會 reset,會由目前姿勢平滑接住播,可以連續行同轉向。
 - 動作列表嘅中文會用 `web/zh_hant.js` 轉做繁體中文(包括名稱、描述 tooltip 同搜尋;簡體或繁體搜尋都搵到),英文介面唔受影響。
 - 開咗 MuJoCo 物理之後,除咗六個移動動作之外,每次撳新動作會先 reset 去企立位再播。
 - `web/actions.json`、`mujoco/alpha1s.xml` 由 `scripts/import_actions.py` 生成。
@@ -53,4 +56,4 @@ UBTech Alpha 1S 嘅 URDF(16 個 revolute joint),由 PC 軟件 2.3.1 入面嘅 `A
 將成個資料夾 push 上 GitHub,Settings → Pages → Deploy from a branch → `main` / `(root)`。
 
 ## 動作同舵機範圍
-player 直接讀官方 `.hts` / `.tpl`,同名只出一個(`.hts` 優先),檔案用內容 MD5 去重。已收錄 PC 軟件 2.3.1 內建 30 個動作,加埋線上 Action Library「Official Actions」全部 36 個官方動作(API `actionResource=0`、作者 `UBT`);扣返 4 個完全相同嘅重複動作後共 62 個,其中 41 個有 MP3 音樂。另外由 Action Library 官方推薦清單(`/ubx/recommend/find`,中英文 `recommendType` 0–9)下載到 199 個有效 ZIP,去重後 174 個動作內容,其中 38 個已喺上面 62 個入面,所以新增 136 個官方動作(包括瑜伽系列、古詩詞、少兒英語、奧運項目等),合共 198 個官方／內建動作,其中 126 個有 MP3 音樂;有 2 個推薦動作只提供 `.ubx` 檔(stretch forward、left side bow with right leg kick),player 唔支援,未有收錄。官方 API ID、描述、來源網址、重複內容別名同推薦清單 ID 記錄喺 `web/official_actions.json`。Playlist 分類跟官方 Action Library 分頁(全部、舞蹈、故事、運動、兒歌、教育,中英文介面都有);分類映射喺 `web/action_categories.json`(入面有 198 個動作),匯入而未有名稱對應嘅動作會歸入「其他」;同名但內容唔同嘅新動作會加後綴分辨(例如 ` (Action Library)`、`新年快乐 (2017)`、`葫芦娃（儿歌）`)。Action Library 用戶上載／第三方動作(`actionResource=1`)入面播到嘅另外放喺「用戶上載」來源分頁:共 11,890 個,其中 5,138 個有音樂;按 `actionSonType` 分類,有搜尋框,符合嘅動作一次過全部列出。檔案用內容 MD5 去重後放喺 `web/user_actions/`(10,486 個)、`web/user_music/`(1,922 個)同 `web/user_actions.json`,可以用 `python scripts/import_user_actions.py <metadata.json> <zip 資料夾>` 重建。全部 13,570 條用戶上載記錄入面,1,031 條冇 ZIP 路徑;其餘下載同驗證後有 11,890 條可播放動作,其他主要係 607 個 404 網址、1 個私網地址、1 個非 ZIP 回應同 38 個冇有效 frames 嘅 ZIP;非動作檔 `baseaction.zip` 唔計。想再加其他資料夾,可以喺 player 撳「匯入動作資料夾」,或者行 `python scripts/import_actions.py "<下載資料夾>"` 永久加入兼重新計舵機範圍(只計官方／內建動作)。範圍係已載入動作用過嘅值,唔係機械限位。
+player 直接讀官方 `.hts` / `.tpl`,同名只出一個(`.hts` 優先),檔案用內容 MD5 去重。已收錄 PC 軟件 2.3.1 內建 30 個動作,加埋線上 Action Library「Official Actions」全部 36 個官方動作(API `actionResource=0`、作者 `UBT`);扣返 4 個完全相同嘅重複動作後共 62 個,其中 41 個有 MP3 音樂。另外由 Action Library 官方推薦清單(`/ubx/recommend/find`,中英文 `recommendType` 0–9)下載到 199 個有效 ZIP,去重後 174 個動作內容,其中 38 個已喺上面 62 個入面,所以新增 136 個官方動作(包括瑜伽系列、古詩詞、少兒英語、奧運項目等),合共 253 個官方／內建動作,其中 128 個有 MP3 音樂。另外 55 個動作同 2 個 MP3 來自 Alpha+1 3.2.1.0 APK 素材:APK 58 個 `.hts` 入面有 3 個同現有動作內容完全相同(`Move back`、`Move forward`、`Turn Right`,按 MD5 跳過),3 個同名但內容唔同(`Move Leftward`、`Move Rightward`、`Turn Left`)以 ` (Alpha 1 app)` 後綴匯入,其餘係 walk／課程同足球／對戰動作;APK 另外 10 首動作編輯器音樂同 40 個 Blockly 音效放咗喺 `web/sounds/`,可以喺 player 嘅「音效」掣播放。有 2 個推薦動作只提供 `.ubx` 檔(stretch forward、left side bow with right leg kick),player 唔支援,未有收錄。官方 API ID、描述、來源網址、重複內容別名同推薦清單 ID 記錄喺 `web/official_actions.json`。動作分類唔再跟官方 Action Library 分頁,改為按實際內容重新分類(全部、舞蹈、兒歌、節日祝福、故事、學習認知、古詩詞、瑜伽健身、運動、基礎動作、其他,中英文介面都有);分類映射喺 `web/action_categories.json`(入面有 253 個動作),匯入而未有名稱對應嘅動作會歸入「其他」;同名但內容唔同嘅新動作會加後綴分辨(例如 ` (Action Library)`、`新年快乐 (2017)`、`葫芦娃（儿歌）`)。只保留官方／內建動作同音樂;Action Library 用戶上載／第三方動作(`actionResource=1`)已經移除。`python scripts/import_actions.py` 會用官方／內建檔案重建 `web/actions/`、`web/music/`、`web/actions.json` 同重新計舵機範圍。範圍係已載入動作用過嘅值,唔係機械限位。

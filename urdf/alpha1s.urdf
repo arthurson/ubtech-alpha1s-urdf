@@ -248,7 +248,7 @@
   <parent link="base_link"/><child link="l_hip_roll_link"/>
   <origin xyz="0.000719336 0.0294984 0.00283243" rpy="0 0 0"/>
   <axis xyz="1 0 0"/>
-  <limit lower="-0.71558" upper="1.51844" effort="0.98" velocity="5.25"/>
+  <limit lower="-0.71558" upper="1.57080" effort="0.98" velocity="5.25"/>
   <dynamics damping="0.05" friction="0.01"/>
 </joint>
 <link name="l_hip_roll_link">

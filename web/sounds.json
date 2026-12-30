@@ -1,0 +1,246 @@
+{
+ "music": [
+  {
+   "file": "flexin.mp3",
+   "name": "flexin"
+  },
+  {
+   "file": "jingle bells.mp3",
+   "name": "jingle bells"
+  },
+  {
+   "file": "london bridge is falling down.mp3",
+   "name": "london bridge is falling down"
+  },
+  {
+   "file": "twinkle twinkle little star.mp3",
+   "name": "twinkle twinkle little star"
+  },
+  {
+   "file": "yankee doodle dandy.mp3",
+   "name": "yankee doodle dandy"
+  },
+  {
+   "file": "kind of light.mp3",
+   "name": "kind of light"
+  },
+  {
+   "file": "so good.mp3",
+   "name": "so good"
+  },
+  {
+   "file": "Sun Indie Pop.mp3",
+   "name": "Sun Indie Pop"
+  },
+  {
+   "file": "The little robot.mp3",
+   "name": "The little robot"
+  },
+  {
+   "file": "zombie.mp3",
+   "name": "zombie"
+  }
+ ],
+ "sfx": [
+  {
+   "file": "id_elephant.wav",
+   "zh": "大象叫",
+   "en": "Elephant"
+  },
+  {
+   "file": "id_dog.wav",
+   "zh": "狗叫",
+   "en": "Dog"
+  },
+  {
+   "file": "id_chicken.wav",
+   "zh": "公雞叫",
+   "en": "Chicken"
+  },
+  {
+   "file": "id_tiger.wav",
+   "zh": "老虎叫",
+   "en": "Tiger"
+  },
+  {
+   "file": "id_donkey.wav",
+   "zh": "驢叫",
+   "en": "Donkey"
+  },
+  {
+   "file": "id_horse.wav",
+   "zh": "馬叫",
+   "en": "Horse"
+  },
+  {
+   "file": "id_cat.wav",
+   "zh": "貓叫",
+   "en": "Cat"
+  },
+  {
+   "file": "id_cow.wav",
+   "zh": "牛叫",
+   "en": "Cow"
+  },
+  {
+   "file": "id_duck.wav",
+   "zh": "鴨叫",
+   "en": "Duck"
+  },
+  {
+   "file": "id_sheep.wav",
+   "zh": "羊叫",
+   "en": "Sheep"
+  },
+  {
+   "file": "id_kungFu.wav",
+   "zh": "功夫",
+   "en": "Kung fu"
+  },
+  {
+   "file": "id_guru.wav",
+   "zh": "咕嚕",
+   "en": "Guru"
+  },
+  {
+   "file": "id_monster.wav",
+   "zh": "小怪獸",
+   "en": "Monster"
+  },
+  {
+   "file": "id_robot.wav",
+   "zh": "機械人",
+   "en": "Robot"
+  },
+  {
+   "file": "id_giantMonster.wav",
+   "zh": "大怪獸",
+   "en": "Giant monster"
+  },
+  {
+   "file": "id_aliens.wav",
+   "zh": "外星人",
+   "en": "Aliens"
+  },
+  {
+   "file": "id_yellowPeople.wav",
+   "zh": "小黃人",
+   "en": "Yellow people"
+  },
+  {
+   "file": "id_Indian.wav",
+   "zh": "印第安人",
+   "en": "Indian"
+  },
+  {
+   "file": "id_ghost.wav",
+   "zh": "幽靈",
+   "en": "Ghost"
+  },
+  {
+   "file": "id_apeMan.wav",
+   "zh": "猿人",
+   "en": "Ape man"
+  },
+  {
+   "file": "id_shutUp.wav",
+   "zh": "閉嘴",
+   "en": "Shut up"
+  },
+  {
+   "file": "id_whistling.wav",
+   "zh": "吹口哨",
+   "en": "Whistling"
+  },
+  {
+   "file": "id_yawning.wav",
+   "zh": "打呵欠",
+   "en": "Yawning"
+  },
+  {
+   "file": "id_snore.wav",
+   "zh": "鼻鼾",
+   "en": "Snore"
+  },
+  {
+   "file": "id_fart.wav",
+   "zh": "放屁",
+   "en": "Fart"
+  },
+  {
+   "file": "id_cough.wav",
+   "zh": "咳嗽",
+   "en": "Cough"
+  },
+  {
+   "file": "id_kiss.wav",
+   "zh": "親吻",
+   "en": "Kiss"
+  },
+  {
+   "file": "id_blowNose.wav",
+   "zh": "擤鼻涕",
+   "en": "Blow nose"
+  },
+  {
+   "file": "id_sneezing.wav",
+   "zh": "打噴嚏",
+   "en": "Sneezing"
+  },
+  {
+   "file": "id_alarm_song.mp3",
+   "zh": "鬧鐘",
+   "en": "Alarm song"
+  },
+  {
+   "file": "id_laugh.wav",
+   "zh": "笑聲",
+   "en": "Laugh"
+  },
+  {
+   "file": "id_sorry.mp3",
+   "zh": "對不起",
+   "en": "Sorry"
+  },
+  {
+   "file": "id_relax.mp3",
+   "zh": "放鬆",
+   "en": "Relax"
+  },
+  {
+   "file": "id_nervous.wav",
+   "zh": "緊張",
+   "en": "Nervous"
+  },
+  {
+   "file": "id_happy.wav",
+   "zh": "開心",
+   "en": "Happy"
+  },
+  {
+   "file": "id_angry.mp3",
+   "zh": "生氣",
+   "en": "Angry"
+  },
+  {
+   "file": "id_like.mp3",
+   "zh": "喜歡",
+   "en": "Like"
+  },
+  {
+   "file": "id_abandon.wav",
+   "zh": "放棄",
+   "en": "Abandon"
+  },
+  {
+   "file": "id_boos.wav",
+   "zh": "噓聲",
+   "en": "Boos"
+  },
+  {
+   "file": "id_doubt.mp3",
+   "zh": "疑問",
+   "en": "Doubt"
+  }
+ ]
+}

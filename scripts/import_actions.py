@@ -15,11 +15,10 @@ def fix(s):
 def frames(path):
     d=open(path,'rb').read();out=[]
     if path.lower().endswith('.hts'):
-        last=[90]*16
         for i in range(0,len(d)-32,33):
             k=d[i:i+33]
             if k[:3]!=b'\xfb\xbf\x01': continue
-            last=[a if a<=180 else b for a,b in zip(k[8:24],last)];out.append(last)
+            out.append([min(a,180) for a in k[8:24]])
     else:
         for m in re.finditer(re.escape('Action'.encode('utf-16le')),d):
             j=d.find(struct.pack('<II',132,132),m.end())
