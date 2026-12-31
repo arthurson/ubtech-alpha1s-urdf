@@ -71,7 +71,7 @@ const links={},joints=[];let q=[...INIT],fromPose=null,acts=[],act=null,t=0,play
 let holdMove=null,holdToken=0;const heldInputs=new Map();
 const MOVE_NAMES=new Set(['move forward','move back','move leftward','move rightward','turn left','turn right']);
 const isMoveAction=a=>!!a&&MOVE_NAMES.has((a.name||'').toLowerCase());
-const audio=new Audio(),fx=new Audio();let soundBank=null,fxCurrent=null;
+const audio=new Audio(),fx=new Audio();let soundBank=null,fxCurrent=null,fxToken=0;
 const STR={ // [中文, English]
  actions:['動作','Actions'],servos:['舵機','Servos'],init:['企立','Stand'],zero:['零位','Zero'],phys:['MuJoCo 物理','MuJoCo physics'],push:['推一下','Push'],reset:['重置模擬','Reset sim'],mu:['摩擦','Friction'],
  sfx:['音效','Sounds'],sfx_music:['音樂','Music'],sfx_fx:['音效','Sound effects'],
@@ -109,7 +109,8 @@ async function initSfx(){
 }
 function playFx(dir,file,btn){
   document.querySelectorAll('#sfxBox .sfxGrid button.on').forEach(b=>b.classList.remove('on'));
-  fxCurrent=btn;btn.classList.add('on');fx.src=url('sounds/'+dir+'/'+file);fx.play().catch(e=>{btn.classList.remove('on');fail(e)});
+  fxCurrent=btn;btn.classList.add('on');const token=++fxToken;fx.src=url('sounds/'+dir+'/'+file);
+  const p=fx.play();if(p)p.catch(e=>{if(token!==fxToken||e.name==='AbortError')return;btn.classList.remove('on');if(fxCurrent===btn)fxCurrent=null;fail(e)});
 }
 fx.addEventListener('ended',()=>{if(fxCurrent){fxCurrent.classList.remove('on');fxCurrent=null}});
 $('langBtn').onclick=()=>{lang=1-lang;save('ubx_lang',lang?'en':'zh');apply();if($('dir'))$('pick').textContent=T('pick')};
