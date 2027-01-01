@@ -59,6 +59,18 @@ URDF/meshes in the repository root.
   fall-down, voice command and automatic event-branch triggering.
 * **Servo panel** showing all 16 servo values (sliders work while idle; locked
   servos are marked).
+* **Bluetooth robot connection** (`bt.js`, **藍牙 / Bluetooth** button in the
+  header): speaks the official Alpha 1 SPP protocol from `PROTOCOL.md` —
+  handshake `0x01` (handles `0xB7` retry), time sync `0x0E`, keep-alive `0x08`
+  and battery poll `0x18 {04}` every 2 s, status `0x0A`, live motion/servo
+  streaming `0x23`, stop `0x05`, eye LED `0x61` and servo-off `0x24`.
+  Bluetooth Classic SPP cannot be opened by Web Bluetooth, so the page uses
+  the Web Serial API (**Chrome / Edge**): pair the robot in the OS Bluetooth
+  settings first (Windows creates an outgoing COM port), then press
+  **Connect robot** and choose that serial port. When connected, running
+  programs, the servo sliders, Reset pose and the eye-light block are mirrored
+  to the real robot; battery percentage is read back. Real infrared/touch/gyro/
+  voice sensors and body LED strips are still simulated.
 * **Projects**: save/open/delete in `localStorage`, automatic scratch
   autosave, Blockly XML import/export, and four built-in demos in the Help tab
   on the left.
@@ -71,10 +83,14 @@ URDF/meshes in the repository root.
 * The Alpha 1E APK (`com.ubt.en.alpha1e`) is obfuscated/packed and did not
   expose a separate Blockly web bundle, so the port follows the Alpha 1
   package. Alpha 1E, 1S and 1P share the same block language and `.hts` action
-  format, so programs exchange cleanly; hardware-only differences (real
-  Bluetooth link, real sensors, robot-side TTS voices) are simulated.
-* There is no Bluetooth/hardware bridge: sensors are set from the Sensors tab
-  and actuators are shown on the 3D stage.
+  format, so programs exchange cleanly; sensors, robot-side TTS voices and
+  body LED strips are still simulated.
+* The Bluetooth link follows the protocol extracted in `PROTOCOL.md` (and the
+  companion `scripts/alpha1s_bridge.py`) but, like the CLI, has **not been
+  verified on a physical robot**. Start with the robot held safely / off the
+  ground. Web Bluetooth cannot access Bluetooth Classic SPP, so Chrome / Edge
+  with Web Serial and an OS-paired COM port is required; Firefox and Safari
+  cannot connect.
 * TTS uses the browser's `speechSynthesis`; available voices depend on the OS.
 * The official app's interactive lesson/course player is not reproduced as a
   lesson engine; the Help tab on the left provides guidance and runnable demo

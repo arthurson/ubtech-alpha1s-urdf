@@ -89,6 +89,8 @@ Python standard library only. The script:
 
 `scripts/alpha1s_bridge.py` is a Bluetooth SPP CLI for Alpha 1S / 1P / 1E. It uses only the Python standard library; Windows COM-port mode additionally needs `pyserial`. Protocol details are in `PROTOCOL.md`. **Not tested on real hardware** — start with `--self-test`, `info` and read-only commands.
 
+The Blockly page (`web/blockly.html`) also has an in-browser **藍牙 / Bluetooth** button (`web/blockly/bt.js`) implementing the same SPP protocol over the Web Serial API. Pair the robot in the OS first (Windows exposes an outgoing COM port), then connect with Chrome / Edge and select that port. Web Bluetooth itself cannot open Bluetooth Classic SPP. When connected, programs, servo sliders, eye light and stop commands are sent to the robot; battery is read back.
+
 ```bash
 python scripts/alpha1s_bridge.py --self-test
 

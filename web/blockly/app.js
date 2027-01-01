@@ -183,6 +183,30 @@
     err_no_action: ['找不到動作檔案：%1', 'Action file not found: %1'],
     err_invalid_xml: ['XML 格式不正確', 'Invalid XML'],
     err_loop_limit: ['程式執行時間過長，已自動停止。', 'The program ran too long and was stopped.'],
+    bt: ['藍牙', 'Bluetooth'],
+    bt_title: ['藍牙連接機械人', 'Bluetooth robot connection'],
+    bt_connect: ['連接機械人', 'Connect robot'],
+    bt_disconnect: ['中斷連線', 'Disconnect'],
+    bt_stop: ['停止機械人', 'Stop robot'],
+    bt_control: ['執行程式時同步控制實體機械人', 'Control the real robot while running programs'],
+    bt_pose: ['初始姿態', 'Home pose'],
+    bt_help: ['先在系統藍牙設定配對 Alpha 1S（Windows 配對後會出現「傳出」COM 埠），再按「連接機械人」選取該序列埠。瀏覽器需使用 Chrome / Edge（Web Serial）。', 'Pair the Alpha 1S in your OS Bluetooth settings first (Windows exposes an outgoing COM port), then press “Connect robot” and pick that serial port. Use Chrome / Edge (Web Serial).'],
+    bt_help_note: ['連線後使用官方 SPP 協定：握手 0x01、時間同步 0x0E、心跳 0x08、電量 0x18、狀態 0x0A；動作與舵機會以 0x23 即時格串流傳送，眼睛燈光使用 0x61，停止使用 0x05。', 'After connecting it uses the official SPP protocol: handshake 0x01, time sync 0x0E, keep-alive 0x08, battery 0x18, status 0x0A; motions and servos stream as live 0x23 frames, eye light uses 0x61 and stop uses 0x05.'],
+    bt_unsupported: ['此瀏覽器不支援 Web Serial。請用 Chrome 或 Edge 開啟本頁；Bluetooth Classic SPP 無法用 Web Bluetooth 直接連線。', 'This browser does not support Web Serial. Open this page in Chrome or Edge; Bluetooth Classic SPP cannot be reached with Web Bluetooth.'],
+    bt_status_disconnected: ['未連接', 'Not connected'],
+    bt_status_connecting: ['連接中…', 'Connecting…'],
+    bt_status_connected: ['已連接', 'Connected'],
+    bt_name: ['機械人名稱', 'Robot name'],
+    bt_hardware: ['硬體版本', 'Hardware'],
+    bt_software: ['軟件版本', 'Software'],
+    bt_battery: ['電量', 'Battery'],
+    bt_encoding: ['文字編碼', 'Text encoding'],
+    bt_cancelled: ['已取消選擇序列埠。', 'Port selection cancelled.'],
+    bt_no_reply: ['機械人沒有回應握手（0x01）。請確認機械人已開機、已在系統配對，且未被其他裝置連接。', 'The robot did not answer the handshake (0x01). Check it is powered on, paired in the OS and not connected elsewhere.'],
+    bt_connected_to: ['已連接機械人：%1', 'Connected robot: %1'],
+    bt_disconnected: ['已中斷藍牙連線', 'Bluetooth disconnected'],
+    bt_stop_sent: ['已傳送停止指令 (0x05)', 'Stop command sent (0x05)'],
+    bt_lost: ['藍牙連線中斷', 'Bluetooth connection lost'],
     help_title: ['如何使用 Alpha 1 Blockly', 'How to use Alpha 1 Blockly'],
     help_load_demo: ['載入示範程式', 'Load demo program'],
     demo_loaded: ['已載入示範程式，按「運行」試試！', 'Demo loaded — press Run to try it!'],
@@ -346,6 +370,7 @@
   //  Modal & toast
   // ---------------------------------------------------------------------
   var modalOnOk = null;
+  var btModal = {open: false, els: null};
   function openModal(opts) {
     var root = $('#modalRoot');
     var box = document.createElement('div');
@@ -380,7 +405,7 @@
       try { f.focus({preventScroll: true}); } catch (e) { try { f.focus(); } catch (e2) {} }
     }, 30);
   }
-  function closeModal() { $('#modalRoot').classList.add('hidden'); $('#modalRoot').innerHTML = ''; modalOnOk = null; }
+  function closeModal() { $('#modalRoot').classList.add('hidden'); $('#modalRoot').innerHTML = ''; modalOnOk = null; btModal.open = false; btModal.els = null; }
 
   // ---------------------------------------------------------------------
   //  Help tab (left toolbox category)
@@ -425,6 +450,151 @@
   }
   function hideHelpPanel() {
     var panel = $('#helpPanel'); if (panel) panel.classList.add('hidden');
+  }
+
+  // ---------------------------------------------------------------------
+  //  Bluetooth (official SPP protocol over Web Serial)
+  // ---------------------------------------------------------------------
+  var btControl = loadStr('a1_blockly_bt_control', '1') !== '0';
+  function btReady() {
+    return !!(btControl && window.A1BT && window.A1BT.isConnected && window.A1BT.isConnected());
+  }
+  function btErrorText(e) {
+    var msg = e && e.message ? String(e.message) : String(e || '');
+    var name = e && e.name ? String(e.name) : '';
+    if (e && e.code === 'unsupported') return T('bt_unsupported');
+    if (name === 'NotFoundError' || /no port selected|port selection/i.test(msg)) return T('bt_cancelled');
+    if (/handshake/i.test(msg)) return T('bt_no_reply');
+    if (/disconnect|closed|lost/i.test(msg)) return T('bt_lost');
+    return msg || T('bt_lost');
+  }
+  function btInfoRows(info) {
+    var rows = [];
+    function row(label, value) {
+      if (value === undefined || value === null || value === '') return;
+      rows.push('<b>' + esc(label) + '</b><span>' + esc(String(value)) + '</span>');
+    }
+    row(T('bt_name'), info.name);
+    row(T('bt_hardware'), info.hardware);
+    row(T('bt_software'), info.software);
+    if (info.battery !== null && info.battery !== undefined) row(T('bt_battery'), info.battery + '%' + (info.charging ? ' ⚡' : ''));
+    row(T('bt_encoding'), info.encoding ? String(info.encoding).toUpperCase() : '');
+    return rows.join('');
+  }
+  function updateBtUI() {
+    var info = window.A1BT && window.A1BT.getInfo ? window.A1BT.getInfo() : {state: 'disconnected', supported: false};
+    var btn = $('#btBtn');
+    if (btn) {
+      btn.classList.toggle('on', info.state === 'connected');
+      btn.classList.toggle('busy', info.state === 'connecting');
+      btn.title = info.state === 'connected' ? (T('bt') + ': ' + (info.name || '')) : T('bt');
+    }
+    if (!btModal.open || !btModal.els) return;
+    var els = btModal.els;
+    els.dot.className = 'bt-dot' + (info.state === 'connecting' ? ' connecting' : info.state === 'connected' ? ' connected' : '');
+    els.status.textContent = info.state === 'connected'
+      ? (T('bt_status_connected') + (info.name ? ' · ' + info.name : ''))
+      : info.state === 'connecting' ? T('bt_status_connecting') : T('bt_status_disconnected');
+    els.info.innerHTML = info.state === 'connected' ? btInfoRows(info) : '';
+    els.info.classList.toggle('hidden', info.state !== 'connected');
+    els.connect.disabled = info.state === 'connecting' || info.state === 'connected' || !info.supported;
+    els.disconnect.disabled = info.state !== 'connected';
+    if (els.home) els.home.disabled = info.state !== 'connected';
+    els.stop.disabled = info.state !== 'connected';
+    if (!info.supported) {
+      els.msg.className = 'bt-msg error'; els.msg.textContent = T('bt_unsupported');
+    } else if (info.state === 'connected') {
+      els.msg.className = 'bt-msg'; els.msg.textContent = '';
+    } else if (info.state === 'disconnected' && info.error) {
+      els.msg.className = 'bt-msg error'; els.msg.textContent = btErrorText(info.error);
+    }
+  }
+  function openBtModal() {
+    var hasBT = !!(window.A1BT && window.A1BT.getInfo);
+    var supported = !!(hasBT && window.A1BT.supported && window.A1BT.supported());
+    var wrap = document.createElement('div'); wrap.className = 'bt-panel';
+    var status = document.createElement('div'); status.className = 'bt-status';
+    var dot = document.createElement('span'); dot.className = 'bt-dot';
+    var statusText = document.createElement('span');
+    status.appendChild(dot); status.appendChild(statusText);
+    var infoEl = document.createElement('div'); infoEl.className = 'bt-info hidden';
+    var note = document.createElement('p'); note.className = 'bt-note'; note.textContent = T('bt_help');
+    var note2 = document.createElement('p'); note2.className = 'bt-note'; note2.textContent = T('bt_help_note');
+    var actions = document.createElement('div'); actions.className = 'bt-actions';
+    var connectBtn = document.createElement('button'); connectBtn.type = 'button'; connectBtn.className = 'btn primary'; connectBtn.textContent = T('bt_connect');
+    var discBtn = document.createElement('button'); discBtn.type = 'button'; discBtn.className = 'btn'; discBtn.textContent = T('bt_disconnect');
+    var homeBtn = document.createElement('button'); homeBtn.type = 'button'; homeBtn.className = 'btn'; homeBtn.textContent = T('bt_pose');
+    var stopBtn = document.createElement('button'); stopBtn.type = 'button'; stopBtn.className = 'btn danger-outline'; stopBtn.textContent = T('bt_stop');
+    actions.appendChild(connectBtn); actions.appendChild(discBtn); actions.appendChild(homeBtn); actions.appendChild(stopBtn);
+    var chkLabel = document.createElement('label'); chkLabel.className = 'sim-check';
+    var chk = document.createElement('input'); chk.type = 'checkbox'; chk.checked = btControl;
+    chkLabel.appendChild(chk);
+    chkLabel.appendChild(document.createTextNode(' ' + T('bt_control')));
+    chk.onchange = function () { btControl = !!chk.checked; saveStr('a1_blockly_bt_control', btControl ? '1' : '0'); };
+    var msg = document.createElement('div'); msg.className = 'bt-msg';
+    wrap.appendChild(status); wrap.appendChild(infoEl); wrap.appendChild(note); wrap.appendChild(note2);
+    wrap.appendChild(actions); wrap.appendChild(chkLabel); wrap.appendChild(msg);
+    if (!hasBT) { msg.className = 'bt-msg error'; msg.textContent = T('bt_unsupported'); }
+
+    btModal.open = true;
+    btModal.els = {dot: dot, status: statusText, info: infoEl, connect: connectBtn, disconnect: discBtn, home: homeBtn, stop: stopBtn, msg: msg};
+
+    connectBtn.onclick = async function () {
+      if (!window.A1BT) return;
+      msg.className = 'bt-msg'; msg.textContent = '';
+      try {
+        var inf = await window.A1BT.connect();
+        toast(T('bt_connected_to').replace('%1', (inf && inf.name) || 'Alpha 1S'));
+      } catch (e) {
+        msg.className = 'bt-msg error'; msg.textContent = btErrorText(e);
+      }
+      updateBtUI();
+    };
+    discBtn.onclick = async function () {
+      try { if (window.A1BT) await window.A1BT.disconnect(); } catch (e) {}
+      msg.className = 'bt-msg'; msg.textContent = T('bt_disconnected');
+      updateBtUI();
+    };
+    homeBtn.onclick = function () {
+      if (!window.A1BT || !window.A1BT.isConnected || !window.A1BT.isConnected()) return;
+      try { window.A1BT.sendFrame(INIT_POSE, 600, 600); } catch (e) {}
+      if (!state.running) { robot.q = INIT_POSE.slice(); syncServoUI(); }
+    };
+    stopBtn.onclick = function () {
+      if (window.A1BT && window.A1BT.isConnected && window.A1BT.isConnected()) {
+        window.A1BT.stop();
+        toast(T('bt_stop_sent'));
+      }
+    };
+
+    openModal({title: T('bt_title'), body: wrap, okText: T('close'), cancelText: null});
+    updateBtUI();
+  }
+  var lastBtState = 'disconnected';
+  function initBluetoothHooks() {
+    if (!window.A1BT) { updateBtUI(); return; }
+    window.A1BT.on('info', updateBtUI);
+    window.A1BT.on('battery', function (b) {
+      if (b && typeof b.percent === 'number' && isFinite(b.percent)) {
+        sim.battery = b.percent;
+        syncSensorUI();
+      }
+    });
+    window.A1BT.on('state', function (info) {
+      updateBtUI();
+      if (info.state === 'connected' && lastBtState !== 'connected') {
+        log(T('bt_connected_to').replace('%1', info.name || 'Alpha 1S'), 'ok');
+      } else if (info.state === 'disconnected' && lastBtState === 'connected' && info.error) {
+        log(T('bt_lost'), 'warn');
+        toast(T('bt_lost'), true);
+      }
+      lastBtState = info.state;
+    });
+    window.A1BT.on('action', function (ev) {
+      if (ev && ev.name) log(ev.name, 'ok');
+    });
+    lastBtState = window.A1BT.getInfo().state;
+    updateBtUI();
   }
   window.A1UI = {
     openModal: openModal,
@@ -489,6 +659,16 @@
     renderer: null, scene: null, camera: null, controls: null, root: null, meshesLoaded: false, grid: null
   };
   var stageUi = {bubbleTimer: 0};
+  var btStreamLast = 0;
+  function btStreamPose(force, moveMs, totalMs) {
+    if (!btReady()) return;
+    var now = Date.now();
+    if (!force && now - btStreamLast < 50) return;
+    btStreamLast = now;
+    var mv = moveMs === undefined ? 60 : moveMs;
+    var tt = totalMs === undefined ? mv : totalMs;
+    try { window.A1BT.sendFrame(robot.q, mv, tt); } catch (e) {}
+  }
 
   function initScene() {
     if (!THREE) { stageMessage(T('stage_error')); return; }
@@ -631,6 +811,7 @@
     if (robot.joints.length) robot.joints.forEach(function (j, idx) { robot.q[idx] = clamp(INIT_POSE[idx], j.min, j.max); });
     robot.root.rotation.z = 0;
     syncServoUI();
+    btStreamPose(true, 300, 300);
   }
   function resetView() {
     if (!robot.camera) return;
@@ -856,7 +1037,7 @@
   async function animatePoseTo(target, ms, token) {
     var from = robot.q.slice();
     var dur = scaled(Math.max(0, ms));
-    if (dur <= 0) { for (var i = 0; i < 16; i++) if (target[i] !== undefined) robot.q[i] = target[i]; syncServoUI(); return; }
+    if (dur <= 0) { for (var i = 0; i < 16; i++) if (target[i] !== undefined) robot.q[i] = target[i]; syncServoUI(); btStreamPose(true, 100, 100); return; }
     var t0 = performance.now();
     while (true) {
       checkToken(token);
@@ -864,9 +1045,11 @@
       var ease = k < 0.5 ? 2 * k * k : -1 + (4 - 2 * k) * k;
       for (var j = 0; j < 16; j++) if (target[j] !== undefined) robot.q[j] = from[j] + (target[j] - from[j]) * ease;
       syncServoUI();
+      btStreamPose(false, 60, 60);
       if (k >= 1) break;
       await wait(16, token);
     }
+    btStreamPose(true, 60, 60);
   }
 
   async function playFrames(frames, token, opts) {
@@ -890,6 +1073,7 @@
       if (elapsed >= durationMs) {
         if (loop) robot.q = (frames[frames.length - 1] || frames[0]).slice(0, 16); else robot.q = poseAtTime(frames, total, startPose);
         syncServoUI();
+        btStreamPose(true, 60, 60);
         break;
       }
       var ms = loop ? (elapsed % total) : elapsed;
@@ -901,6 +1085,7 @@
       }
       robot.q = poseAtTime(frames, ms, fromPose);
       syncServoUI();
+      btStreamPose(false, 60, 60);
       await wait(16, token);
     }
     if (music && !loop) { /* let music finish naturally if it is shorter; otherwise stop it */ }
@@ -1067,6 +1252,13 @@
     log(T('log_eye').replace('%1', M(({normal: 'id_normally_on', fast: 'id_fast_on', slow: 'id_slow_on', off: 'id_off_on'})[stateKey] || 'id_normally_on')).replace('%2', T('color_' + colorKey)));
     setEyeVisual(stateKey, colorKey);
     showBubble('👁️', T('color_' + colorKey), 1000);
+    if (btReady()) {
+      var modeMap = {normal: 1, fast: 2, slow: 3, off: 4};
+      var hx = A1BL.EYE_HEX[colorKey] || '#FFFFFF';
+      var rr = parseInt(hx.slice(1, 3), 16) || 0, gg = parseInt(hx.slice(3, 5), 16) || 0, bb = parseInt(hx.slice(5, 7), 16) || 0;
+      var tbyte = Math.max(0, Math.min(255, Math.round(toNum(timeSec))));
+      try { window.A1BT.setLed(modeMap[stateKey] || 1, rr, gg, bb, tbyte); } catch (e) {}
+    }
     if (alongWith !== 'on' && toNum(timeSec) > 0) await wait(scaled(toNum(timeSec) * 1000), token);
   }
 
@@ -1409,6 +1601,9 @@
         pa.forEach(function (o) { state.servoPower[String(o.servoId)] = (o.power === 'off') ? 'off' : 'on'; if (o.power === 'off') offs.push(o.servoId); });
         updateServoPowerUI();
         log(T('log_power').replace('%1', offs.length ? offs.map(function (x) { return '#' + x; }).join(', ') + ' ' + M('id_unlock') : M('id_all') + ':' + M('id_lock')));
+        if (btReady() && offs.length) {
+          offs.forEach(function (id) { try { window.A1BT.servoOff(id); } catch (e) {} });
+        }
         await wait(80, token);
         return undefined;
       }
@@ -1607,6 +1802,9 @@
     setRunUI(false);
     highlightBlock(null);
     setStageBadge('');
+    if (window.A1BT && window.A1BT.isConnected && window.A1BT.isConnected()) {
+      try { window.A1BT.stop(); } catch (e) {}
+    }
     if (manual) { log(T('log_stop'), 'warn'); toast(T('stopping')); }
   }
 
@@ -2177,7 +2375,9 @@
           if (state.running) return;
           robot.q[idx] = toNum(e.target.value);
           document.getElementById('svo' + idx).textContent = Math.round(robot.q[idx]) + '°';
+          btStreamPose(false, 80, 80);
         });
+        inp.addEventListener('change', function () { if (!state.running) btStreamPose(true, 80, 80); });
       })(j);
     }
     updateServoPowerUI();
@@ -2203,11 +2403,12 @@
     var sub = $('#subtitle'); if (sub) sub.textContent = T('subtitle');
     var spl = $('#speedLabel'); if (spl) spl.textContent = T('speed');
     var pn = $('#projName'); if (pn) pn.placeholder = T('project_ph');
-    var labels = {saveBtn: 'save', projectsBtn: 'projects', newBtn: 'new', importBtn: 'import', exportBtn: 'export', resetPose: 'reset_pose', clearLog: 'clear_log'};
+    var labels = {saveBtn: 'save', projectsBtn: 'projects', newBtn: 'new', importBtn: 'import', exportBtn: 'export', resetPose: 'reset_pose', clearLog: 'clear_log', btBtn: 'bt'};
     Object.keys(labels).forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.textContent = T(labels[id]);
     });
+    updateBtUI();
     var ms = $('#modeSel');
     if (ms && ms.options.length >= 2) {
       ms.options[0].textContent = T('mode_full');
@@ -2297,6 +2498,8 @@
     $('#langBtn').onclick = function () {
       switchLanguage(lang === 'en' ? 'zh-hant' : 'en');
     };
+    $('#btBtn').onclick = openBtModal;
+    initBluetoothHooks();
     $('#fsBtn').onclick = function () {
       var d = document, r = d.documentElement,
         req = r.requestFullscreen || r.webkitRequestFullscreen,
