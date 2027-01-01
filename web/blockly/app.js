@@ -6,113 +6,207 @@
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
+  // Blockly's old audio preloader calls play() then pause() synchronously, which makes
+  // Chrome report an unhandled promise rejection. Mark those promises as handled.
+  if (window.HTMLMediaElement && HTMLMediaElement.prototype.play) {
+    var nativePlay = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      var p = nativePlay.apply(this, arguments);
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+      return p;
+    };
+  }
+
   // ---------------------------------------------------------------------
   //  Language
   // ---------------------------------------------------------------------
   var L = window.A1_LANG || {core: {}, msg: {}};
   var savedLang = 'zh-hant';
   try { savedLang = localStorage.getItem('a1_blockly_lang') || 'zh-hant'; } catch (e) {}
-  if (!L.msg[savedLang]) savedLang = 'zh-hant';
+  if (savedLang !== 'zh-hant' && savedLang !== 'en') savedLang = 'zh-hant';
   var lang = savedLang;
-  var langIdx = lang === 'zh-hant' ? 0 : (lang === 'zh-hans' ? 1 : 2);
-  var MSG = Object.assign({}, L.msg['zh-hans'] || {}, L.msg[lang] || {});
+  var langIdx = lang === 'en' ? 1 : 0;
+  var MSG = Object.assign({}, L.msg[lang] || {});
   function M(k, fb) {
     var v = MSG[k];
-    if (v === undefined || v === '') v = (L.msg['zh-hans'] || {})[k];
-    if (v === undefined || v === '') v = (L.msg['zh-hant'] || {})[k];
+    if (v === undefined || v === '') v = (L.msg[lang] || {})[k];
     return v === undefined || v === '' ? (fb !== undefined ? fb : k) : v;
   }
 
   var UI = {
-    title: ['Alpha 1 Blockly', 'Alpha 1 Blockly', 'Alpha 1 Blockly'],
-    subtitle: ['Alpha 1S / 1P / 1E 圖形化編程', 'Alpha 1S / 1P / 1E 图形化编程', 'Alpha 1S / 1P / 1E visual programming'],
-    project_ph: ['專案名稱', '项目名称', 'Project name'],
-    save: ['儲存', '保存', 'Save'], projects: ['我的項目', '我的项目', 'Projects'], new: ['新建', '新建', 'New'],
-    import: ['匯入', '导入', 'Import'], export: ['匯出', '导出', 'Export'], help: ['說明', '说明', 'Help'],
-    player: ['3D 播放器', '3D 播放器', '3D Player'], mode_full: ['完整積木', '完整积木', 'All blocks'], mode_standard: ['1S 官方標準', '1S 官方标准', '1S standard'],
-    saved: ['已儲存', '已保存', 'Saved'], save_empty: ['請先輸入專案名稱', '请先输入项目名称', 'Please enter a project name'],
-    imported: ['已匯入程式', '已导入程序', 'Program imported'], import_err: ['無法讀入這個 XML 檔', '无法读入这个 XML 文件', 'Could not read this XML file'],
-    exported: ['已匯出 XML', '已导出 XML', 'XML exported'], new_project: ['新專案', '新项目', 'New project'],
-    delete: ['刪除', '删除', 'Delete'], open: ['開啟', '打开', 'Open'], close: ['關閉', '关闭', 'Close'], ok: ['確定', '确定', 'OK'], cancel: ['取消', '取消', 'Cancel'],
-    delete_q: ['要刪除專案「%1」嗎？', '要删除项目「%1」吗？', 'Delete project "%1"?'], deleted: ['已刪除', '已删除', 'Deleted'],
-    no_projects: ['未有儲存的專案。按「儲存」即可建立。', '还没有保存的项目。点击“保存”即可创建。', 'No saved projects yet. Press Save to create one.'],
-    load_proj: ['載入專案', '载入项目', 'Load project'], saved_at: ['更新時間', '更新时间', 'Updated'],
-    run: ['運行', '运行', 'Run'], stop: ['停止', '停止', 'Stop'], running: ['運行中…', '运行中…', 'Running…'], ready: ['就緒', '就绪', 'Ready'],
-    stopping: ['已停止', '已停止', 'Stopped'], finished: ['程式執行完成', '程序执行完成', 'Program finished'],
-    speed: ['速度', '速度', 'Speed'], reset_pose: ['初始姿態', '初始姿态', 'Reset pose'], reset_view: ['重設視角', '重置视角', 'Reset view'],
-    tab_sensors: ['感應器', '传感器', 'Sensors'], tab_servos: ['舵機', '舵机', 'Servos'], tab_log: ['執行紀錄', '执行记录', 'Log'],
-    clear_log: ['清除', '清除', 'Clear'], log_empty: ['尚未執行程式。', '尚未执行程序。', 'Nothing executed yet.'],
-    stage_loading: ['載入機械人模型…', '正在加载机器人模型…', 'Loading robot model…'],
-    stage_error: ['未能載入 3D 模型（仍可使用積木與模擬功能）', '未能加载 3D 模型（仍可使用积木与模拟功能）', 'Could not load the 3D model (blocks and simulation still work)'],
-    stage_idle: ['就緒', '就绪', 'Ready'], turn_left: ['左轉', '左转', 'Turn left'], turn_right: ['右轉', '右转', 'Turn right'],
-    sim_ir: ['紅外線距離', '红外线距离', 'Infrared distance'], sim_battery: ['電量', '电量', 'Battery'],
-    sim_touch: ['觸碰感測器', '触碰传感器', 'Touch sensor'], sim_status: ['狀態', '状态', 'Status'],
-    sim_trigger: ['觸發', '触发', 'Trigger'], sim_phone: ['手機／平板傾斜', '手机／平板倾斜', 'Phone / tablet tilt'],
-    sim_gyro: ['陀螺儀角度', '陀螺仪角度', 'Gyroscope angles'], sim_axes: ['陀螺儀軸向', '陀螺仪轴向', 'Gyroscope axes'],
-    sim_accel: ['加速度', '加速度', 'Acceleration'], sim_g: ['G Sensor', 'G Sensor', 'G Sensor'],
-    sim_robot: ['機器人狀態', '机器人状态', 'Robot state'], sim_fall: ['機器人跌倒', '机器人跌倒', 'Robot fell down'],
-    sim_voice: ['語音指令', '语音指令', 'Voice command'], sim_auto: ['運行時自動觸發事件分支', '运行时自动触发事件分支', 'Trigger event branches automatically while running'],
-    sim_note: ['執行事件分支會中斷目前的主程式，與官方 App 行為相同。', '执行事件分支会中断当前的主程序，与官方 App 行为相同。', 'Starting an event branch interrupts the current main program, just like the official app.'],
-    voice_default: ['你好 Alpha', '你好 Alpha', 'Hello Alpha'],
-    voice_ph: ['例如：你好 Alpha', '例如：你好 Alpha', 'e.g. Hello Alpha'],
-    tts_default: ['你好，我是 Alpha', '你好，我是 Alpha', 'Hello, I am Alpha'],
-    when: ['當', '当', 'when'],
-    ok_btn: ['確定', '确定', 'OK'],
-    form_servo_angle_hint: ['勾選要旋轉的舵機並設定角度（0–180°）。', '勾选要旋转的舵机并设置角度（0–180°）。', 'Tick the servos to rotate and set their target angle (0–180°).'],
-    form_rotate_circle_hint: ['勾選要連續旋轉的舵機、方向與速度。', '勾选要连续旋转的舵机、方向与速度。', 'Tick the servos to rotate continuously, their direction and speed.'],
-    dir_cw: ['順時針', '顺时针', 'Clockwise'], dir_ccw: ['逆時針', '逆时针', 'Counter-clockwise'], dir_stop: ['停止', '停止', 'Stop'],
-    led_all_on: ['全亮', '全亮', 'All on'], led_rainbow: ['彩虹', '彩虹', 'Rainbow'], led_custom: ['自訂', '自定义', 'Custom'],
-    form_led_hint: ['為每組 LED 設定 8 顆燈的顏色，於執行時顯示。', '为每组 LED 设置 8 颗灯的颜色，于执行时显示。', 'Set the 8 LED colours for each strip; they are shown while the program runs.'],
-    form_scene_hint: ['為每組情景燈選擇燈效。', '为每组情景灯选择灯效。', 'Choose a scene light effect for each strip.'],
-    sound_cat_animalSound: ['動物', '动物', 'Animals'], sound_cat_mood: ['情緒', '情绪', 'Mood'], sound_cat_daily: ['日常', '日常', 'Daily'],
-    sound_cat_special: ['特效', '特效', 'Effects'], sound_cat_machine: ['機器', '机器', 'Machines'], sound_cat_animal: ['表情', '表情', 'Emoji'],
-    color_red: ['紅', '红', 'Red'], color_orange: ['橙', '橙', 'Orange'], color_yellow: ['黃', '黄', 'Yellow'], color_green: ['綠', '绿', 'Green'],
-    color_cyan: ['青', '青', 'Cyan'], color_blue: ['藍', '蓝', 'Blue'], color_purple: ['紫', '紫', 'Purple'], color_white: ['白', '白', 'White'],
-    act_Default: ['初始化', '初始化', 'Default'], act_Move_forward: ['前進', '前进', 'Move forward'], act_Move_back: ['後退', '后退', 'Move back'],
-    act_Move_Leftward: ['左移', '左移', 'Move leftward'], act_Move_Rightward: ['右移', '右移', 'Move rightward'],
-    act_Turn_Left: ['左轉', '左转', 'Turn left'], act_Turn_Right: ['右轉', '右转', 'Turn right'], act_Left_punch: ['左出拳', '左出拳', 'Left punch'],
-    act_Right_punch: ['右出拳', '右出拳', 'Right punch'], act_Push_up: ['俯臥撐', '俯卧撑', 'Push-up'], act_get_up: ['起身', '起身', 'Get up'],
-    act_Presentation: ['自我介紹', '自我介绍', 'Presentation'], act_Presentation_extended_edition: ['自我介紹（加長版）', '自我介绍（加长版）', 'Presentation (extended)'],
-    act_stand_up_from_the_back: ['背面起身', '背面起身', 'Stand up from back'], act_stand_up_from_the_front: ['正面起身', '正面起身', 'Stand up from front'],
-    soul: ['右肩前後', '右肩前后', 'R shoulder pitch'], s1: ['右肩開合', '右肩开合', 'R shoulder roll'], s2: ['右手肘', '右手肘', 'R elbow'],
-    s3: ['左肩前後', '左肩前后', 'L shoulder pitch'], s4: ['左肩開合', '左肩开合', 'L shoulder roll'], s5: ['左手肘', '左手肘', 'L elbow'],
-    s6: ['右髖側擺', '右髋侧摆', 'R hip roll'], s7: ['右髖前後', '右髋前后', 'R hip pitch'], s8: ['右膝', '右膝', 'R knee'],
-    s9: ['右踝前後', '右踝前后', 'R ankle pitch'], s10: ['右踝側擺', '右踝侧摆', 'R ankle roll'], s11: ['左髖側擺', '左髋侧摆', 'L hip roll'],
-    s12: ['左髖前後', '左髋前后', 'L hip pitch'], s13: ['左膝', '左膝', 'L knee'], s14: ['左踝前後', '左踝前后', 'L ankle pitch'], s15: ['左踝側擺', '左踝侧摆', 'L ankle roll'],
-    log_start: ['▶ 開始運行', '▶ 开始运行', '▶ Run started'], log_handler: ['⚡ 感應器事件：%1', '⚡ 传感器事件：%1', '⚡ Sensor event: %1'],
-    log_stop: ['■ 已停止', '■ 已停止', '■ Stopped'], log_restart: ['↺ 由「重新開始」重設程式', '↺ 由“重新开始”重置程序', '↺ Restarted from "go to start"'],
-    log_wait: ['等待 %1 毫秒', '等待 %1 毫秒', 'Wait %1 ms'], log_repeat: ['重複 %1 次', '重复 %1 次', 'Repeat %1 times'],
-    log_setvar: ['設定變數 %1 = %2', '设置变量 %1 = %2', 'Set variable %1 = %2'], log_changevar: ['變數 %1 %2 %3', '变量 %1 %2 %3', 'Variable %1 %2 %3'],
-    log_sound: ['音效：%1 × %2', '音效：%1 × %2', 'Sound: %1 × %2'], log_scene: ['情景燈：%1 × %2', '情景灯：%1 × %2', 'Scene light: %1 × %2'],
-    log_led: ['設定 LED 燈光 %1 毫秒', '设置 LED 灯光 %1 毫秒', 'Set LED lights for %1 ms'], log_eye: ['眼睛燈光：%1 / %2', '眼睛灯光：%1 / %2', 'Eye light: %1 / %2'],
-    log_tts: ['語音：%1', '语音：%1', 'Speech: %1'], log_action: ['播放動作：%1', '播放动作：%1', 'Play action: %1'], log_walk: ['行走：%1 %2，%3 秒', '行走：%1 %2，%3 秒', 'Walk: %1 %2 for %3 s'],
-    log_turn: ['%1 %2°', '%1 %2°', '%1 %2°'], log_servo: ['舵機 %1 → %2°（%3 毫秒）', '舵机 %1 → %2°（%3 毫秒）', 'Servo %1 → %2° (%3 ms)'],
-    log_servos: ['舵機組 %1（%2 毫秒）', '舵机组 %1（%2 毫秒）', 'Servo group %1 (%2 ms)'], log_power: ['舵機電源：%1', '舵机电源：%1', 'Servo power: %1'],
-    log_rotate: ['舵機連續旋轉：%1', '舵机连续旋转：%1', 'Servo continuous rotation: %1'], log_posture: ['播放／回讀姿態：%1', '播放／回读姿态：%1', 'Posture playback: %1'],
-    log_sensorzero: ['陀螺儀角度歸零', '陀螺仪角度归零', 'Gyroscope zeroed'], log_tune: ['播放音調：%1', '播放音调：%1', 'Play tune: %1'], log_voice_stop: ['停止聲音播放', '停止声音播放', 'Stop voice / audio'],
-    err_no_start: ['找不到「點擊運行開始」積木，請從「開始」分類加入。', '找不到“点击运行开始”积木，请从“开始”分类加入。', 'No "when Run clicked" block found. Add one from the Start category.'],
-    err_no_action: ['找不到動作檔案：%1', '找不到动作文件：%1', 'Action file not found: %1'], err_invalid_xml: ['XML 格式不正確', 'XML 格式不正确', 'Invalid XML'],
-    err_loop_limit: ['程式執行時間過長，已自動停止。', '程序执行时间过长，已自动停止。', 'The program ran too long and was stopped.'],
-    help_title: ['如何使用 Alpha 1 Blockly', '如何使用 Alpha 1 Blockly', 'How to use Alpha 1 Blockly'],
-    help_load_demo: ['載入示範程式', '加载示范程序', 'Load demo program'], demo_loaded: ['已載入示範程式，按「運行」試試！', '已加载示范程序，点击“运行”试试！', 'Demo loaded — press Run to try it!'],
-    help_body: [
-      '<h3>積木編程</h3><p>左邊是 Blockly 工具箱，把積木拖到中間工作區組合。所有積木依照官方 Alpha 1 App 的「開始、運動、控制、事件、展示、感知、數學」分類。點擊積木上的下拉選單或數值即可修改設定；舵機、LED、情景燈等進階設定會開啟設定視窗。</p><h3>執行程式</h3><p>按右下角綠色「運行」按鈕。程式由「開始」分類的 <b>當點擊‘運行’開始</b> 積木開始順序執行；<b>重新開始</b> 會由開頭重跑；<b>停止運動</b> 會立即停止整個程式。執行中的積木會高亮，右邊「執行紀錄」會列出每一步。</p><h3>3D 機械人與感應器模擬</h3><p>右邊 3D 舞台會即時顯示舵機動作、官方 .hts 動作、轉向、眼睛燈光、LED、情景燈與表情／音效。切換到「感應器」分頁可手動調整紅外線距離、觸碰、手機傾斜、陀螺儀、加速度、電量、語音等，運行時可自動觸發事件分支（例如「當手機/平板向左傾斜」）。</p><h3>事件分支</h3><p>放在工作區最外層的條件積木（當手機/平板…、觸碰感測器…、當機器人…、機器人聽到…、當前方向…）是事件處理器。運行期間當模擬感應器符合條件，就會中斷主程式並執行該分支，跟官方 App 相同。</p><h3>動作與音效</h3><p>「播放動作」使用現有播放器的 253 個動作（.hts）＋音樂；「行走」動作會循環播放 forward_slow 等動作至指定秒數；LED 與情景燈顯示在 3D 舞台左上角；音效直接使用 App 的音效檔，TTS 使用瀏覽器語音合成。</p><h3>儲存、匯入與匯出</h3><p>「儲存」把專案存到瀏覽器 localStorage；「我的項目」可開啟或刪除已存專案。「匯出」下載 Blockly XML（可與官方 App 的 XML 互通）；「匯入」讀入 XML。工作區亦會自動暫存，重新整理不會丟失。</p><h3>離線使用</h3><p>直接用 <code>file://</code> 開啟時，先按指示揀選整個 <code>alpha1s_description</code> 資料夾，之後所有模型、動作、音效都只會在本機讀取，不會上載。</p>',
-      '<h3>积木编程</h3><p>左边是 Blockly 工具箱，把积木拖到中间工作区组合。所有积木依照官方 Alpha 1 App 的“开始、运动、控制、事件、展示、感知、数学”分类。点击积木上的下拉菜单或数值即可修改设置；舵机、LED、情景灯等进阶设置会打开设置窗口。</p><h3>执行程序</h3><p>按右下角绿色“运行”按钮。程序由“开始”分类的 <b>当点击‘运行’开始</b> 积木开始顺序执行；<b>重新开始</b> 会由开头重跑；<b>停止运动</b> 会立即停止整个程序。执行中的积木会高亮，右边“执行记录”会列出每一步。</p><h3>3D 机器人与传感器模拟</h3><p>右边 3D 舞台会实时显示舵机动作、官方 .hts 动作、转向、眼睛灯光、LED、情景灯与表情／音效。切换到“传感器”分页可手动调整红外线距离、触碰、手机倾斜、陀螺仪、加速度、电量、语音等，运行时能自动触发事件分支（例如“当手机/平板向左倾斜”）。</p><h3>事件分支</h3><p>放在工作区最外层的条件积木（当手机/平板…、触碰传感器…、当机器人…、机器人听到…、当前方向…）是事件处理器。运行期间当模拟传感器符合条件，就会中断主程序并执行该分支，跟官方 App 相同。</p><h3>动作与音效</h3><p>“播放动作”使用现有播放器的 253 个动作（.hts）＋音乐；“行走”动作会循环播放 forward_slow 等动作至指定秒数；LED 与情景灯显示在 3D 舞台左上角；音效直接使用 App 的音效档，TTS 使用浏览器语音合成。</p><h3>保存、导入与导出</h3><p>“保存”把项目存到浏览器 localStorage；“我的项目”可打开或删除已存项目。“导出”下载 Blockly XML（可与官方 App 的 XML 互通）；“导入”读入 XML。工作区也会自动暂存，刷新不会丢失。</p><h3>离线使用</h3><p>直接用 <code>file://</code> 打开时，先按指示选择整个 <code>alpha1s_description</code> 文件夹，之后所有模型、动作、音效都只会在本机读取，不会上传。</p>',
-      '<h3>Block programming</h3><p>The toolbox on the left contains the official Alpha 1 App categories: Start, Actions, Control, Events, Show, Sensors and Math. Drag blocks into the workspace. Click dropdowns or values to edit them; servos, LED strips and scene lights open a settings dialog.</p><h3>Running a program</h3><p>Press the green <b>Run</b> button. Execution starts from the <b>when Run clicked</b> block in the Start category. <b>Go to start</b> restarts the program; <b>Stop movement</b> stops it immediately. The current block is highlighted and the Log tab lists every step.</p><h3>3D robot & sensor simulator</h3><p>The 3D stage shows servo poses, official .hts actions, turns, eye lights, LED strips, scene lights, sounds and emoji. Use the Sensors tab to change infrared distance, touch, phone tilt, gyroscope, acceleration, battery and voice input while a program is running; matching event branches are triggered automatically.</p><h3>Event branches</h3><p>Top-level condition blocks (when phone/tablet tilts, touch sensor, robot state, robot hears, obstacle ahead) are event handlers. While a program is running, a matching simulated sensor event interrupts the main program and runs that branch — matching the official app.</p><h3>Actions & sound</h3><p>Play-action blocks use the 253 actions (.hts) and music from the existing player. Walk blocks loop forward_slow & friends for the requested number of seconds. LED and scene light effects appear at the top-left of the stage. Sound effects use the app sound files and TTS uses the browser speech synthesizer.</p><h3>Save, import & export</h3><p><b>Save</b> stores the project in browser localStorage; <b>Projects</b> lets you open or delete saved projects. <b>Export</b> downloads Blockly XML (compatible with the official app XML); <b>Import</b> loads XML. The workspace is also auto-saved.</p><h3>Offline use</h3><p>When opened directly with <code>file://</code>, pick the whole <code>alpha1s_description</code> folder when asked. All models, actions and sounds are then read locally — nothing is uploaded.</p>'
-    ]
+    title: ['Alpha 1 Blockly', 'Alpha 1 Blockly'],
+    subtitle: ['Alpha 1S / 1P / 1E 圖形化編程', 'Alpha 1S / 1P / 1E visual programming'],
+    project_ph: ['專案名稱', 'Project name'],
+    save: ['儲存', 'Save'],
+    projects: ['我的項目', 'Projects'],
+    new: ['新建', 'New'],
+    import: ['匯入', 'Import'],
+    export: ['匯出', 'Export'],
+    help: ['說明', 'Help'],
+    mode_full: ['完整積木', 'All blocks'],
+    mode_standard: ['1S 官方標準', '1S standard'],
+    saved: ['已儲存', 'Saved'],
+    save_empty: ['請先輸入專案名稱', 'Please enter a project name'],
+    imported: ['已匯入程式', 'Program imported'],
+    import_err: ['無法讀入這個 XML 檔', 'Could not read this XML file'],
+    exported: ['已匯出 XML', 'XML exported'],
+    new_project: ['新專案', 'New project'],
+    delete: ['刪除', 'Delete'],
+    open: ['開啟', 'Open'],
+    close: ['關閉', 'Close'],
+    ok: ['確定', 'OK'],
+    cancel: ['取消', 'Cancel'],
+    delete_q: ['要刪除專案「%1」嗎？', 'Delete project "%1"?'],
+    deleted: ['已刪除', 'Deleted'],
+    no_projects: ['未有儲存的專案。按「儲存」即可建立。', 'No saved projects yet. Press Save to create one.'],
+    load_proj: ['載入專案', 'Load project'],
+    saved_at: ['更新時間', 'Updated'],
+    run: ['運行', 'Run'],
+    stop: ['停止', 'Stop'],
+    running: ['運行中…', 'Running…'],
+    ready: ['就緒', 'Ready'],
+    stopping: ['已停止', 'Stopped'],
+    finished: ['程式執行完成', 'Program finished'],
+    speed: ['速度', 'Speed'],
+    reset_pose: ['初始姿態', 'Reset pose'],
+    reset_view: ['重設視角', 'Reset view'],
+    tab_sensors: ['感應器', 'Sensors'],
+    tab_servos: ['舵機', 'Servos'],
+    tab_log: ['執行紀錄', 'Log'],
+    clear_log: ['清除', 'Clear'],
+    log_empty: ['尚未執行程式。', 'Nothing executed yet.'],
+    stage_loading: ['載入機械人模型…', 'Loading robot model…'],
+    stage_error: ['未能載入 3D 模型（仍可使用積木與模擬功能）', 'Could not load the 3D model (blocks and simulation still work)'],
+    stage_idle: ['就緒', 'Ready'],
+    turn_left: ['左轉', 'Turn left'],
+    turn_right: ['右轉', 'Turn right'],
+    sim_ir: ['紅外線距離', 'Infrared distance'],
+    sim_battery: ['電量', 'Battery'],
+    sim_touch: ['觸碰感測器', 'Touch sensor'],
+    sim_status: ['狀態', 'Status'],
+    sim_trigger: ['觸發', 'Trigger'],
+    sim_phone: ['手機／平板傾斜', 'Phone / tablet tilt'],
+    sim_gyro: ['陀螺儀角度', 'Gyroscope angles'],
+    sim_axes: ['陀螺儀軸向', 'Gyroscope axes'],
+    sim_accel: ['加速度', 'Acceleration'],
+    sim_g: ['G Sensor', 'G Sensor'],
+    sim_robot: ['機器人狀態', 'Robot state'],
+    sim_fall: ['機器人跌倒', 'Robot fell down'],
+    sim_voice: ['語音指令', 'Voice command'],
+    sim_auto: ['運行時自動觸發事件分支', 'Trigger event branches automatically while running'],
+    sim_note: ['執行事件分支會中斷目前的主程式，與官方 App 行為相同。', 'Starting an event branch interrupts the current main program, just like the official app.'],
+    voice_default: ['你好 Alpha', 'Hello Alpha'],
+    voice_ph: ['例如：你好 Alpha', 'e.g. Hello Alpha'],
+    tts_default: ['你好，我是 Alpha', 'Hello, I am Alpha'],
+    when: ['當', 'when'],
+    ok_btn: ['確定', 'OK'],
+    form_servo_angle_hint: ['勾選要旋轉的舵機並設定角度（0–180°）。', 'Tick the servos to rotate and set their target angle (0–180°).'],
+    form_rotate_circle_hint: ['勾選要連續旋轉的舵機、方向與速度。', 'Tick the servos to rotate continuously, their direction and speed.'],
+    dir_cw: ['順時針', 'Clockwise'],
+    dir_ccw: ['逆時針', 'Counter-clockwise'],
+    dir_stop: ['停止', 'Stop'],
+    led_all_on: ['全亮', 'All on'],
+    led_rainbow: ['彩虹', 'Rainbow'],
+    led_custom: ['自訂', 'Custom'],
+    form_led_hint: ['為每組 LED 設定 8 顆燈的顏色，於執行時顯示。', 'Set the 8 LED colours for each strip; they are shown while the program runs.'],
+    form_scene_hint: ['為每組情景燈選擇燈效。', 'Choose a scene light effect for each strip.'],
+    sound_cat_animalSound: ['動物', 'Animals'],
+    sound_cat_mood: ['情緒', 'Mood'],
+    sound_cat_daily: ['日常', 'Daily'],
+    sound_cat_special: ['特效', 'Effects'],
+    sound_cat_machine: ['機器', 'Machines'],
+    sound_cat_animal: ['表情', 'Emoji'],
+    color_red: ['紅', 'Red'],
+    color_orange: ['橙', 'Orange'],
+    color_yellow: ['黃', 'Yellow'],
+    color_green: ['綠', 'Green'],
+    color_cyan: ['青', 'Cyan'],
+    color_blue: ['藍', 'Blue'],
+    color_purple: ['紫', 'Purple'],
+    color_white: ['白', 'White'],
+    act_Default: ['初始化', 'Default'],
+    act_Move_forward: ['前進', 'Move forward'],
+    act_Move_back: ['後退', 'Move back'],
+    act_Move_Leftward: ['左移', 'Move leftward'],
+    act_Move_Rightward: ['右移', 'Move rightward'],
+    act_Turn_Left: ['左轉', 'Turn left'],
+    act_Turn_Right: ['右轉', 'Turn right'],
+    act_Left_punch: ['左出拳', 'Left punch'],
+    act_Right_punch: ['右出拳', 'Right punch'],
+    act_Push_up: ['俯臥撐', 'Push-up'],
+    act_get_up: ['起身', 'Get up'],
+    act_Presentation: ['自我介紹', 'Presentation'],
+    act_Presentation_extended_edition: ['自我介紹（加長版）', 'Presentation (extended)'],
+    act_stand_up_from_the_back: ['背面起身', 'Stand up from back'],
+    act_stand_up_from_the_front: ['正面起身', 'Stand up from front'],
+    soul: ['右肩前後', 'R shoulder pitch'],
+    s1: ['右肩開合', 'R shoulder roll'],
+    s2: ['右手肘', 'R elbow'],
+    s3: ['左肩前後', 'L shoulder pitch'],
+    s4: ['左肩開合', 'L shoulder roll'],
+    s5: ['左手肘', 'L elbow'],
+    s6: ['右髖側擺', 'R hip roll'],
+    s7: ['右髖前後', 'R hip pitch'],
+    s8: ['右膝', 'R knee'],
+    s9: ['右踝前後', 'R ankle pitch'],
+    s10: ['右踝側擺', 'R ankle roll'],
+    s11: ['左髖側擺', 'L hip roll'],
+    s12: ['左髖前後', 'L hip pitch'],
+    s13: ['左膝', 'L knee'],
+    s14: ['左踝前後', 'L ankle pitch'],
+    s15: ['左踝側擺', 'L ankle roll'],
+    log_start: ['▶ 開始運行', '▶ Run started'],
+    log_handler: ['⚡ 感應器事件：%1', '⚡ Sensor event: %1'],
+    log_stop: ['■ 已停止', '■ Stopped'],
+    log_restart: ['↺ 由「重新開始」重設程式', '↺ Restarted from "go to start"'],
+    log_wait: ['等待 %1 毫秒', 'Wait %1 ms'],
+    log_repeat: ['重複 %1 次', 'Repeat %1 times'],
+    log_setvar: ['設定變數 %1 = %2', 'Set variable %1 = %2'],
+    log_changevar: ['變數 %1 %2 %3', 'Variable %1 %2 %3'],
+    log_sound: ['音效：%1 × %2', 'Sound: %1 × %2'],
+    log_scene: ['情景燈：%1 × %2', 'Scene light: %1 × %2'],
+    log_led: ['設定 LED 燈光 %1 毫秒', 'Set LED lights for %1 ms'],
+    log_eye: ['眼睛燈光：%1 / %2', 'Eye light: %1 / %2'],
+    log_tts: ['語音：%1', 'Speech: %1'],
+    log_action: ['播放動作：%1', 'Play action: %1'],
+    log_walk: ['行走：%1 %2，%3 秒', 'Walk: %1 %2 for %3 s'],
+    log_turn: ['%1 %2°', '%1 %2°'],
+    log_servo: ['舵機 %1 → %2°（%3 毫秒）', 'Servo %1 → %2° (%3 ms)'],
+    log_servos: ['舵機組 %1（%2 毫秒）', 'Servo group %1 (%2 ms)'],
+    log_power: ['舵機電源：%1', 'Servo power: %1'],
+    log_rotate: ['舵機連續旋轉：%1', 'Servo continuous rotation: %1'],
+    log_posture: ['播放／回讀姿態：%1', 'Posture playback: %1'],
+    log_sensorzero: ['陀螺儀角度歸零', 'Gyroscope zeroed'],
+    log_tune: ['播放音調：%1', 'Play tune: %1'],
+    log_voice_stop: ['停止聲音播放', 'Stop voice / audio'],
+    err_no_start: ['找不到「點擊運行開始」積木，請從「開始」分類加入。', 'No "when Run clicked" block found. Add one from the Start category.'],
+    err_no_action: ['找不到動作檔案：%1', 'Action file not found: %1'],
+    err_invalid_xml: ['XML 格式不正確', 'Invalid XML'],
+    err_loop_limit: ['程式執行時間過長，已自動停止。', 'The program ran too long and was stopped.'],
+    help_title: ['如何使用 Alpha 1 Blockly', 'How to use Alpha 1 Blockly'],
+    help_load_demo: ['載入示範程式', 'Load demo program'],
+    demo_loaded: ['已載入示範程式，按「運行」試試！', 'Demo loaded — press Run to try it!'],
+    help_demos_title: ['更多示範：', 'More demos:'],
+    help_demo_remote: ['手機體感遙控', 'Phone tilt remote'],
+    help_demo_avoid: ['障礙物避讓', 'Obstacle avoidance'],
+    help_demo_show: ['音樂、LED 與舵機', 'Music, LED & servos'],
+    help_demo_hint: ['「手機體感遙控」及「障礙物避讓」會不斷循環，按「停止」即可結束。', '“Phone tilt remote” and “Obstacle avoidance” loop continuously — press Stop to end.'],
+    pick_bad: ['找不到 web/actions.json 或 urdf/alpha1s.urdf。', 'Could not find web/actions.json or urdf/alpha1s.urdf.'],
+    pick_hint: ['請重新選擇整個 alpha1s_description 資料夾（只讀本機檔案，不會上載）。', 'Please choose the whole alpha1s_description folder (read locally, nothing is uploaded).'],
+    help_body: ['<h3>積木編程</h3><p>左邊是 Blockly 工具箱，把積木拖到中間工作區組合。所有積木依照官方 Alpha 1 App 的「開始、運動、控制、事件、展示、感知、數學」分類。點擊積木上的下拉選單或數值即可修改設定；舵機、LED、情景燈等進階設定會開啟設定視窗。</p><h3>執行程式</h3><p>按右下角綠色「運行」按鈕。程式由「開始」分類的 <b>當點擊‘運行’開始</b> 積木開始順序執行；<b>重新開始</b> 會由開頭重跑；<b>停止運動</b> 會立即停止整個程式。執行中的積木會高亮，右邊「執行紀錄」會列出每一步。</p><h3>3D 機械人與感應器模擬</h3><p>右邊 3D 舞台會即時顯示舵機動作、官方 .hts 動作、轉向、眼睛燈光、LED、情景燈與表情／音效。切換到「感應器」分頁可手動調整紅外線距離、觸碰、手機傾斜、陀螺儀、加速度、電量、語音等，運行時可自動觸發事件分支（例如「當手機/平板向左傾斜」）。</p><h3>事件分支</h3><p>放在工作區最外層的條件積木（當手機/平板…、觸碰感測器…、當機器人…、機器人聽到…、當前方向…）是事件處理器。運行期間當模擬感應器符合條件，就會中斷主程式並執行該分支，跟官方 App 相同。</p><h3>動作與音效</h3><p>「播放動作」使用現有播放器的 253 個動作（.hts）＋音樂；「行走」動作會循環播放 forward_slow 等動作至指定秒數；LED 與情景燈顯示在 3D 舞台左上角；音效直接使用 App 的音效檔，TTS 使用瀏覽器語音合成。</p><h3>儲存、匯入與匯出</h3><p>「儲存」把專案存到瀏覽器 localStorage；「我的項目」可開啟或刪除已存專案。「匯出」下載 Blockly XML（可與官方 App 的 XML 互通）；「匯入」讀入 XML。工作區亦會自動暫存，重新整理不會丟失。</p><h3>離線使用</h3><p>直接用 <code>file://</code> 開啟時，先按指示揀選整個 <code>alpha1s_description</code> 資料夾，之後所有模型、動作、音效都只會在本機讀取，不會上載。</p>', '<h3>Block programming</h3><p>The toolbox on the left contains the official Alpha 1 App categories: Start, Actions, Control, Events, Show, Sensors and Math. Drag blocks into the workspace. Click dropdowns or values to edit them; servos, LED strips and scene lights open a settings dialog.</p><h3>Running a program</h3><p>Press the green <b>Run</b> button. Execution starts from the <b>when Run clicked</b> block in the Start category. <b>Go to start</b> restarts the program; <b>Stop movement</b> stops it immediately. The current block is highlighted and the Log tab lists every step.</p><h3>3D robot & sensor simulator</h3><p>The 3D stage shows servo poses, official .hts actions, turns, eye lights, LED strips, scene lights, sounds and emoji. Use the Sensors tab to change infrared distance, touch, phone tilt, gyroscope, acceleration, battery and voice input while a program is running; matching event branches are triggered automatically.</p><h3>Event branches</h3><p>Top-level condition blocks (when phone/tablet tilts, touch sensor, robot state, robot hears, obstacle ahead) are event handlers. While a program is running, a matching simulated sensor event interrupts the main program and runs that branch — matching the official app.</p><h3>Actions & sound</h3><p>Play-action blocks use the 253 actions (.hts) and music from the existing player. Walk blocks loop forward_slow & friends for the requested number of seconds. LED and scene light effects appear at the top-left of the stage. Sound effects use the app sound files and TTS uses the browser speech synthesizer.</p><h3>Save, import & export</h3><p><b>Save</b> stores the project in browser localStorage; <b>Projects</b> lets you open or delete saved projects. <b>Export</b> downloads Blockly XML (compatible with the official app XML); <b>Import</b> loads XML. The workspace is also auto-saved.</p><h3>Offline use</h3><p>When opened directly with <code>file://</code>, pick the whole <code>alpha1s_description</code> folder when asked. All models, actions and sounds are then read locally — nothing is uploaded.</p>']
   };
   // extra translations not in the compact table above
   var EXTRA = {
-    s0: ['右肩前後', '右肩前后', 'R shoulder pitch'],
-    help_title_done: ['知道了', '知道了', 'Got it'],
-    project_name: ['專案名稱', '项目名称', 'Project name'],
-    uname_default: ['未命名專案', '未命名项目', 'Untitled project'],
-    log_stop_block: ['■ 執行了「停止運動」，程式結束', '■ 执行了“停止运动”，程序结束', '■ "Stop movement" executed — program stopped'],
-    form_unit_deg: ['°', '°', '°'], form_unit_ms: ['毫秒', '毫秒', 'ms'],
-    tags: ['積木與 3D 模擬', '积木与 3D 模拟', 'Blocks & 3D simulation']
+    s0: ['右肩前後', 'R shoulder pitch'],
+    help_title_done: ['知道了', 'Got it'],
+    project_name: ['專案名稱', 'Project name'],
+    uname_default: ['未命名專案', 'Untitled project'],
+    log_stop_block: ['■ 執行了「停止運動」，程式結束', '■ "Stop movement" executed — program stopped'],
+    form_unit_deg: ['°', '°'],
+    form_unit_ms: ['毫秒', 'ms'],
+    tags: ['積木與 3D 模擬', 'Blocks & 3D simulation']
   };
   Object.keys(EXTRA).forEach(function (k) { if (!UI[k]) UI[k] = EXTRA[k]; });
-  UI.s0 = UI.s0 || ['右肩前後', '右肩前后', 'R shoulder pitch'];
   function T(key, fb) {
     var row = UI[key];
     if (row) return row[langIdx] !== undefined ? row[langIdx] : row[0];
@@ -124,18 +218,22 @@
   ['Default', 'Move forward', 'Move back', 'Move Leftward', 'Move Rightward', 'Turn Left', 'Turn Right', 'Left punch', 'Right punch', 'Push-up', 'get up', 'Presentation', 'Presentation extended edition', 'stand up from the back', 'stand up from the front'].forEach(function (n) {
     var k = 'act_' + n.replace(/\s+/g, '_').replace(/-/g, '_');
     ACTION_MSG_KEY[n] = k;
-    if (!UI[k]) UI[k] = [n, n, n];
+    if (!UI[k]) UI[k] = [n, n];
   });
   function TA(name) { var k = ACTION_MSG_KEY[name]; return (k && UI[k]) ? T(k) : name; }
 
   // ---------------------------------------------------------------------
   //  Core Blockly setup
   // ---------------------------------------------------------------------
+  function applyBlocklyLocale() {
+    if (!window.Blockly) return;
+    var core = Object.assign({}, L.core.en || {}, L.core[lang] || {});
+    if (Blockly.Msg) Object.keys(Blockly.Msg).forEach(function (k) { delete Blockly.Msg[k]; });
+    try { if (Blockly.setLocale) Blockly.setLocale(core); else Object.assign(Blockly.Msg, core); } catch (e) { console.warn('Blockly.setLocale failed', e); }
+  }
   if (window.Blockly) {
     window.MSG = MSG;
-    Object.assign(Blockly.Msg, L.core['en'] || {}, L.core[lang] || {});
-    // fall back to zh-hans for any missing English key
-    if (lang === 'en') Object.keys(L.core['zh-hans'] || {}).forEach(function (k) { if (Blockly.Msg[k] === undefined) Blockly.Msg[k] = L.core['zh-hans'][k]; });
+    applyBlocklyLocale();
     A1BL.register(Blockly, MSG, lang, function (k, fb) { return T(k, fb); });
   } else {
     console.error('Blockly core did not load');
@@ -159,6 +257,10 @@
   function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
   function pad2(n) { return n < 10 ? '0' + n : '' + n; }
   function nowStr() { var d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
+  function xmlTextToDom(text) {
+    if (window.Blockly && Blockly.utils && Blockly.utils.xml && Blockly.utils.xml.textToDom) return Blockly.utils.xml.textToDom(text);
+    return Blockly.Xml.textToDom(text);
+  }
   function loadJSON(key, fb) { try { var s = localStorage.getItem(key); return s ? JSON.parse(s) : fb; } catch (e) { return fb; } }
   function saveJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
   function loadStr(key, fb) { try { var s = localStorage.getItem(key); return s === null ? fb : s; } catch (e) { return fb; } }
@@ -168,9 +270,18 @@
   //  Theme & basic chrome
   // ---------------------------------------------------------------------
   var theme = loadStr('a1_blockly_theme', 'light') === 'dark' ? 'dark' : 'light';
+  function applyStageTheme() {
+    if (!robot.grid) return;
+    robot.grid.material.color.setHex(theme === 'dark' ? 0x7a8a90 : 0x8a979d);
+    robot.grid.material.opacity = theme === 'dark' ? 0.35 : 0.5;
+  }
   function applyTheme() {
     document.documentElement.dataset.theme = theme;
     var b = $('#themeBtn'); if (b) b.textContent = theme === 'dark' ? '☀️' : '🌙';
+    applyStageTheme();
+  }
+  function updateLangBtn() {
+    var b = $('#langBtn'); if (b) b.textContent = lang === 'en' ? '中' : 'EN';
   }
 
   // ---------------------------------------------------------------------
@@ -193,11 +304,19 @@
       inp.value = '';
       inp.onchange = function (e) {
         var list = e.target.files;
+        var picked = new Map();
         for (var i = 0; i < list.length; i++) {
           var f = list[i];
           var m = (f.webkitRelativePath || '').match(/(?:^|\/)((?:urdf|meshes|mujoco|web)\/.*)$/);
-          if (m) pickedFiles.set(m[1], f);
+          if (m) picked.set(m[1], f);
         }
+        if (!picked.has('web/actions.json') || !picked.has('urdf/alpha1s.urdf')) {
+          var pt = $('#pickText');
+          if (pt) pt.innerHTML = esc(T('pick_bad')) + '<br><br>' + esc(T('pick_hint'));
+          inp.value = '';
+          return;
+        }
+        picked.forEach(function (f, k) { pickedFiles.set(k, f); });
         ov.classList.add('hidden');
         resolve();
       };
@@ -255,9 +374,58 @@
     box.appendChild(head); box.appendChild(body); box.appendChild(foot);
     root.innerHTML = ''; root.appendChild(box); root.classList.remove('hidden');
     modalOnOk = opts.onOk || null;
-    setTimeout(function () { var f = box.querySelector('input,select,textarea,button.primary'); if (f) try { f.focus(); } catch (e) {} }, 30);
+    setTimeout(function () {
+      var f = box.querySelector('.modal-body input, .modal-body select, .modal-body textarea') || box._okBtn || box.querySelector('button');
+      if (!f) return;
+      try { f.focus({preventScroll: true}); } catch (e) { try { f.focus(); } catch (e2) {} }
+    }, 30);
   }
   function closeModal() { $('#modalRoot').classList.add('hidden'); $('#modalRoot').innerHTML = ''; modalOnOk = null; }
+
+  // ---------------------------------------------------------------------
+  //  Help tab (left toolbox category)
+  // ---------------------------------------------------------------------
+  function buildHelpContent() {
+    var wrap = document.createElement('div');
+    var top = document.createElement('div'); top.className = 'help-top';
+    var demoBtn = document.createElement('button'); demoBtn.type = 'button'; demoBtn.className = 'btn primary'; demoBtn.textContent = T('help_load_demo');
+    function loadDemo(xml) { hideHelpPanel(); resetWorkspace(xml); flushAutosave(); toast(T('demo_loaded')); openFirstToolboxCategorySoon(); }
+    demoBtn.onclick = function () { loadDemo(demoXml()); };
+    top.appendChild(demoBtn);
+    var moreTitle = document.createElement('span'); moreTitle.className = 'help-demos-title'; moreTitle.textContent = T('help_demos_title');
+    top.appendChild(moreTitle);
+    var more = document.createElement('div'); more.className = 'help-demos';
+    [[T('help_demo_remote'), remoteDemoXml], [T('help_demo_avoid'), avoidDemoXml], [T('help_demo_show'), showDemoXml]].forEach(function (d) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = d[0];
+      b.onclick = function () { loadDemo(d[1]()); };
+      more.appendChild(b);
+    });
+    top.appendChild(more);
+    var hint = document.createElement('p'); hint.className = 'help-demos-hint'; hint.textContent = T('help_demo_hint');
+    top.appendChild(hint);
+    wrap.appendChild(top);
+    var body = document.createElement('div'); body.className = 'help-body'; body.innerHTML = T('help_body');
+    wrap.appendChild(body);
+    return wrap;
+  }
+  function renderHelpPanel() {
+    var panel = $('#helpPanel'); if (!panel) return;
+    var ed = $('#editor'), tb = $('.blocklyToolbox');
+    if (ed && tb) ed.style.setProperty('--toolbox-w', tb.offsetWidth + 'px');
+    panel.innerHTML = '';
+    panel.setAttribute('aria-label', T('help_title'));
+    var inner = document.createElement('div'); inner.className = 'help-panel-inner';
+    inner.appendChild(buildHelpContent());
+    panel.appendChild(inner);
+  }
+  function showHelpPanel() {
+    var panel = $('#helpPanel'); if (!panel) return;
+    renderHelpPanel();
+    panel.classList.remove('hidden');
+  }
+  function hideHelpPanel() {
+    var panel = $('#helpPanel'); if (panel) panel.classList.add('hidden');
+  }
   window.A1UI = {
     openModal: openModal,
     closeModal: closeModal
@@ -318,7 +486,7 @@
   var INIT_POSE = [90, 90, 90, 90, 90, 90, 90, 60, 76, 110, 90, 90, 120, 104, 70, 90];
   var robot = {
     ready: false, error: false, joints: [], links: {}, q: INIT_POSE.slice(), yaw: 0,
-    renderer: null, scene: null, camera: null, controls: null, root: null, meshesLoaded: false
+    renderer: null, scene: null, camera: null, controls: null, root: null, meshesLoaded: false, grid: null
   };
   var stageUi = {bubbleTimer: 0};
 
@@ -339,7 +507,7 @@
     robot.scene.add(new THREE.HemisphereLight(0xffffff, 0x556066, 0.95));
     var sun = new THREE.DirectionalLight(0xffffff, 0.55); sun.position.set(2, 1, 3); robot.scene.add(sun);
     var grid = new THREE.GridHelper(2.2, 22, 0x7a8a90, 0x7a8a90);
-    grid.rotation.x = Math.PI / 2; grid.material.opacity = 0.35; grid.material.transparent = true; robot.scene.add(grid);
+    grid.rotation.x = Math.PI / 2; grid.material.opacity = 0.35; grid.material.transparent = true; robot.grid = grid; applyStageTheme(); robot.scene.add(grid);
     robot.root = new THREE.Group(); robot.scene.add(robot.root);
     var resize = function () {
       var w = host.clientWidth || 360, h = host.clientHeight || 260;
@@ -627,7 +795,7 @@
       }
       try {
         var u = new SpeechSynthesisUtterance(text);
-        u.lang = lang === 'en' ? 'en-US' : (lang === 'zh-hans' ? 'zh-CN' : 'zh-HK');
+        u.lang = lang === 'en' ? 'en-US' : 'zh-HK';
         u.rate = 1; u.pitch = 1;
         u.onend = finish; u.onerror = finish;
         window.speechSynthesis.cancel();
@@ -927,7 +1095,7 @@
     v = String(v || '').trim().toLowerCase();
     var alias = {left: 'left', right: 'right', up: 'up', down: 'down', swing: 'swing'};
     if (alias[v]) return alias[v];
-    var all = ['zh-hant', 'zh-hans', 'en'];
+    var all = ['zh-hant', 'en'];
     for (var i = 0; i < all.length; i++) {
       var m = L.msg[all[i]] || {};
       var keys = ['tilt_left', 'tilt_right', 'tilt_up', 'tilt_down', 'tilt_swing'];
@@ -939,7 +1107,7 @@
   function robotStateKeyFromField(v) {
     var s = String(v || '').trim();
     if (BL_ROBOT_STATES.indexOf(s) >= 0) return s;
-    var all = ['zh-hant', 'zh-hans', 'en'];
+    var all = ['zh-hant', 'en'];
     for (var i = 0; i < all.length; i++) {
       var m = L.msg[all[i]] || {};
       var keys = ['id_pick_up', 'id_gravity_forward', 'id_gravity_after', 'id_strike_front', 'id_strike_after'];
@@ -1041,7 +1209,7 @@
     v = String(v || '').trim().toLowerCase();
     var keys = ['front', 'back', 'left', 'right'];
     if (keys.indexOf(v) >= 0) return v;
-    var all = ['zh-hant', 'zh-hans', 'en'], mk = ['id_before_angle', 'id_after_angle', 'id_left_angle', 'id_right_angle'];
+    var all = ['zh-hant', 'en'], mk = ['id_before_angle', 'id_after_angle', 'id_left_angle', 'id_right_angle'];
     for (var i = 0; i < all.length; i++) {
       var m = L.msg[all[i]] || {};
       for (var j = 0; j < mk.length; j++) if (m[mk[j]] && String(m[mk[j]]).trim() === String(v)) return keys[j];
@@ -1056,7 +1224,7 @@
     v = String(v || '').trim().toLowerCase();
     var keys = ['forward', 'after', 'up', 'down', 'left', 'right'];
     if (keys.indexOf(v) >= 0) return v;
-    var all = ['zh-hant', 'zh-hans', 'en'], mk = ['id_forward', 'id_after', 'id_up', 'id_down', 'id_left', 'id_right'];
+    var all = ['zh-hant', 'en'], mk = ['id_forward', 'id_after', 'id_up', 'id_down', 'id_left', 'id_right'];
     for (var i = 0; i < all.length; i++) {
       var m = L.msg[all[i]] || {};
       for (var j = 0; j < mk.length; j++) if (m[mk[j]] && String(m[mk[j]]).trim() === String(v)) return keys[j];
@@ -1069,7 +1237,7 @@
     var keys = ['takeUp', 'putDown', 'hitFront', 'hitBack', 'hitLeft', 'hitRight', 'turnForward', 'turnBack', 'turnLeft', 'turnRight'];
     if (keys.indexOf(v) >= 0) return v;
     var mk = ['tilt_takeUp', 'tilt_putDown', 'tilt_hitFront', 'tilt_hitBack', 'tilt_hitLeft', 'tilt_hitRight', 'tilt_turnForward', 'tilt_turnBack', 'tilt_turnLeft', 'tilt_turnRight'];
-    var all = ['zh-hant', 'zh-hans', 'en'];
+    var all = ['zh-hant', 'en'];
     for (var i = 0; i < all.length; i++) {
       var m = L.msg[all[i]] || {};
       for (var j = 0; j < mk.length; j++) if (m[mk[j]] && String(m[mk[j]]).trim() === v) return keys[j];
@@ -1269,7 +1437,8 @@
         await playNamedAction(f('MODE'), token);
         return undefined;
       case 'built_action_status_read': {
-        var data = parseServoGroupJson(f('Effect'), null);
+        var data = null;
+        try { data = JSON.parse(f('Effect')); } catch (e) {}
         var key = (data && data.key) || 'forward_slow_speed';
         var pair = A1BL.WALK_NAMES[key] || ['forward', 'slow'];
         var sec = Math.max(0, toNum(f('TIME')));
@@ -1454,6 +1623,7 @@
     (async function () {
       try {
         var curEntry = entryBlock;
+        var lastRestartLog = 0;
         while (true) {
           if (!curEntry) break;
           var res = await execChain(curEntry, token, ctl);
@@ -1464,8 +1634,8 @@
             state.vars = {};
             ctl.rootBlock = main;
             curEntry = main.getNextBlock();
-            log(T('log_restart'), 'run');
-            await wait(20, token);
+            if (Date.now() - lastRestartLog > 800) { lastRestartLog = Date.now(); log(T('log_restart'), 'run'); }
+            await wait(60, token);
             continue;
           }
           break;
@@ -1587,7 +1757,13 @@
       move: {scrollbars: true, drag: true, wheel: false}
     });
     Blockly.svgResize(workspace);
-    workspace.traceOn(true);
+    workspace.registerToolboxCategoryCallback('A1_HELP', function () { return []; });
+    workspace.addChangeListener(function (ev) {
+      if (!ev || ev.type !== ((Blockly.Events && Blockly.Events.TOOLBOX_ITEM_SELECT) || 'toolbox_item_select')) return;
+      var id = ev.newItem || '';
+      if (!id) return;
+      if (id === 'a1_help' || id === T('help')) showHelpPanel(); else hideHelpPanel();
+    });
     workspace.addChangeListener(function (ev) {
       if (state.loadingXml || suppressAutosave) return;
       if (ev && (ev.type === 'ui' || ev.isUiEvent)) return;
@@ -1595,17 +1771,28 @@
     });
     window.addEventListener('resize', function () { if (workspace) Blockly.svgResize(workspace); });
     // open the first toolbox category so the flyout is immediately usable
+    openFirstToolboxCategorySoon();
+  }
+
+  function openFirstToolboxCategorySoon() {
     setTimeout(function () {
+      if (!workspace) return;
       try {
-        var tb = workspace.toolbox_ || workspace.getToolbox && workspace.getToolbox();
-        if (workspace.getFlyout) {
-          var flyout = workspace.getFlyout();
-          var first = workspace.getToolbox_ && workspace.getToolbox_.getToolboxItems ? workspace.getToolbox_.getToolboxItems()[0] : null;
-          if (first && flyout && flyout.show) {
-            if (workspace.getToolbox_) workspace.getToolbox_.setSelectedItem(first);
-            flyout.show(first.getFlyoutItems ? first.getFlyoutItems() : undefined);
-          }
-        }
+        var tb = workspace.getToolbox && workspace.getToolbox();
+        var items = tb && tb.getToolboxItems ? tb.getToolboxItems() : [];
+        var first = items.filter(function (it) { return it && (typeof it.isSelectable === 'function' ? it.isSelectable() : true); })[0] || items[0];
+        if (tb && first && tb.setSelectedItem) tb.setSelectedItem(first);
+      } catch (e) {}
+    }, 60);
+  }
+  function selectHelpCategorySoon() {
+    setTimeout(function () {
+      if (!workspace) return;
+      try {
+        var tb = workspace.getToolbox && workspace.getToolbox();
+        var items = tb && tb.getToolboxItems ? tb.getToolboxItems() : [];
+        var help = items.filter(function (it) { return it && typeof it.getName === 'function' && it.getName() === T('help'); })[0];
+        if (tb && help && tb.setSelectedItem) tb.setSelectedItem(help);
       } catch (e) {}
     }, 60);
   }
@@ -1632,13 +1819,18 @@
     }
     var normalized = A1BL.preprocessXml(String(xmlText || ''));
     var dom;
-    try { dom = Blockly.Xml.textToDom(normalized); } catch (e) { console.error('XML parse error', e); if (!opts.silent) toast(T('import_err'), true); return false; }
+    try { dom = xmlTextToDom(normalized); } catch (e) { console.error('XML parse error', e); if (!opts.silent) toast(T('import_err'), true); return false; }
     if (!dom || String(dom.tagName).toLowerCase() !== 'xml') { if (!opts.silent) toast(T('err_invalid_xml'), true); return false; }
     var backup = workspaceXml();
     state.loadingXml = true;
     try {
       workspace.clear();
       Blockly.Xml.domToWorkspace(dom, workspace);
+      if (!workspace.getTopBlocks(false).some(function (b) { return b.type === 'program_start'; })) {
+        var sb = workspace.newBlock('program_start');
+        sb.initSvg(); sb.render();
+        try { sb.moveBy(50, 40); } catch (e) {}
+      }
       workspace.clearUndo();
       setTimeout(function () { state.loadingXml = false; }, 20);
       return true;
@@ -1646,7 +1838,7 @@
       console.error('loadXml failed', e);
       // try to restore what was there before
       try {
-        var bdom = Blockly.Xml.textToDom(backup);
+        var bdom = xmlTextToDom(backup);
         workspace.clear();
         Blockly.Xml.domToWorkspace(bdom, workspace);
       } catch (e2) {}
@@ -1660,8 +1852,14 @@
     if (state.token || state.running) stopRun(false);
     state.vars = {}; stopAllSounds(); clearLedStrips(); setEyeVisual('normal', 'white'); resetPose(); clearLog();
     loadXml(xml || defaultXml(), {silent: true});
-    if (workspace.scrollCenter) workspace.scrollCenter();
-    if (workspace.getFlyout) { try { workspace.getFlyout().scrollToStart && workspace.getFlyout().scrollToStart(); } catch (e) {} }
+    centerWorkspaceSoon();
+  }
+  function centerWorkspaceSoon() {
+    setTimeout(function () {
+      if (!workspace) return;
+      try { Blockly.svgResize(workspace); } catch (e) {}
+      try { if (workspace.scrollCenter) workspace.scrollCenter(); } catch (e) {}
+    }, 120);
   }
 
   // projects ---------------------------------------------------------------
@@ -1698,6 +1896,7 @@
     saveStr('a1_blockly_current', name);
     clearLog();
     loadXml(p[name].xml, {silent: true});
+    centerWorkspaceSoon();
     toast(T('load_proj') + '：' + name);
     flushAutosave();
   }
@@ -1753,6 +1952,7 @@
         var nm = (file.name || '').replace(/\.xml$/i, '');
         $('#projName').value = nm || currentName() || T('uname_default');
         clearLog();
+        centerWorkspaceSoon();
         toast(T('imported'));
         flushAutosave();
       }
@@ -1779,6 +1979,81 @@
       + '<block type="movement_turn_right"><field name="Angle">90</field></block>'
       + '</next></block></next></block>'
       + '</xml>';
+  }
+
+  // --- generic XML builders for the extra built-in demos -----------------
+  function demoNode(type, opts) {
+    opts = opts || {};
+    var s = '<block type="' + type + '">';
+    Object.keys(opts.fields || {}).forEach(function (k) { s += '<field name="' + k + '">' + xmlEsc(opts.fields[k]) + '</field>'; });
+    Object.keys(opts.values || {}).forEach(function (k) { s += '<value name="' + k + '">' + opts.values[k] + '</value>'; });
+    Object.keys(opts.statements || {}).forEach(function (k) { s += '<statement name="' + k + '">' + demoChain(opts.statements[k]) + '</statement>'; });
+    if (opts.next) s += '<next>' + opts.next + '</next>';
+    return s + '</block>';
+  }
+  function demoChain(nodes) {
+    var next = '';
+    for (var i = nodes.length - 1; i >= 0; i--) {
+      var n = nodes[i];
+      next = demoNode(n.type, {fields: n.fields, values: n.values, statements: n.statements, next: next});
+    }
+    return next;
+  }
+  function xTilt(dir) { return '<block type="event_phone_pad_tilt"><field name="TILT_TYPE">' + dir + '</field></block>'; }
+  function xIrEvent(op, n) { return '<block type="event_infrared_sensor"><field name="SENSOR_ID">1</field><field name="OP">' + op + '</field><field name="DISTANCE">' + n + '</field></block>'; }
+  function eyeNode(state, color, time, along) { return {type: 'id_show_eyelight', fields: {settingEyeLight: state, settingColor: color, TIME: String(time), alongWith: along || 'on'}}; }
+  function demoWrap(mainNodes, extraTop) {
+    var xml = '<xml xmlns="http://www.w3.org/1999/xhtml"><block type="program_start" id="demoStart" deletable="false" x="40" y="40"><next>'
+      + demoChain(mainNodes) + '</next></block>';
+    (extraTop || []).forEach(function (t) { xml += demoNode(t.type, t); });
+    return xml + '</xml>';
+  }
+  function walkNode(walkKey, sec) {
+    return {type: 'built_action_status_read', fields: {Effect: JSON.stringify({key: walkKey}), TIME: String(sec)}};
+  }
+
+  // phone tilt remote — loops and reacts to the simulated phone tilt buttons
+  function remoteDemoXml() {
+    var main = [
+      {type: 'custom_control_if', values: {CUSTOM_CONTROL_IF: xTilt('left')}, statements: {CUSTOM_CONTROL_DO0: [
+        {type: 'movement_turn_left', fields: {Angle: '45'}}, eyeNode('normal', 'cyan', 0, 'on')]}},
+      {type: 'custom_control_if', values: {CUSTOM_CONTROL_IF: xTilt('right')}, statements: {CUSTOM_CONTROL_DO0: [
+        {type: 'movement_turn_right', fields: {Angle: '45'}}, eyeNode('normal', 'purple', 0, 'on')]}},
+      {type: 'custom_control_if', values: {CUSTOM_CONTROL_IF: xTilt('up')}, statements: {CUSTOM_CONTROL_DO0: [
+        walkNode('forward_slow_speed', 1), eyeNode('normal', 'green', 0, 'on')]}},
+      {type: 'custom_control_if', values: {CUSTOM_CONTROL_IF: xTilt('down')}, statements: {CUSTOM_CONTROL_DO0: [
+        walkNode('back_slow_speed', 1), eyeNode('normal', 'yellow', 0, 'on')]}},
+      {type: 'program_goto_start'}
+    ];
+    return demoWrap(main);
+  }
+
+  // obstacle avoidance — loops; lower the simulated infrared distance below 20 cm
+  function avoidDemoXml() {
+    var main = [
+      {type: 'custom_control_if_else', values: {CUSTOM_CONTROL_IF: xIrEvent('LT', 20)}, statements: {
+        CUSTOM_CONTROL_DO0: [eyeNode('fast', 'red', 0, 'on'), walkNode('back_slow_speed', 1)],
+        CUSTOM_CONTROL_DO1: [eyeNode('normal', 'cyan', 0, 'on'), walkNode('forward_slow_speed', 1)]
+      }},
+      {type: 'program_goto_start'}
+    ];
+    return demoWrap(main);
+  }
+
+  // music, LED & servo showcase — finite program
+  function showDemoXml() {
+    var rainbow = JSON.stringify({lightArray: [1, 2, 3, 4].map(function (id) { return {id: String(id), lights: A1_DATA.LED_PRESET.slice()}; })});
+    var scene = JSON.stringify([1, 2, 3, 4].map(function (id) { return {id: String(id), emotionIndex: 12}; }));
+    var main = [
+      {type: 'movement_servo_change_angle_multi', fields: {servoGroup: '1:130,2:50,3:60,4:130,5:50,6:60', TIME: '600'}},
+      {type: 'id_show_led', fields: {Light: rainbow}, values: {value_input: '<block type="custom_math_num"><field name="NUM">1200</field></block>'}},
+      {type: 'id_show_scenelight', fields: {Emotion: scene}, values: {value_input: '<block type="custom_math_num"><field name="NUM">2</field></block>'}},
+      eyeNode('slow', 'purple', 2, 'off'),
+      {type: 'id_show_play_tune', fields: {Tune: 'C5'}},
+      {type: 'id_show_TTS', fields: {settingTTSVoice: T('tts_default'), HiddenTTS: '', HiddenTTSVoice: ''}},
+      {type: 'movement_servo_change_angle_multi', fields: {servoGroup: '1:90,2:90,3:90,4:90,5:90,6:90', TIME: '600'}}
+    ];
+    return demoWrap(main);
   }
 
   // ---------------------------------------------------------------------
@@ -1827,9 +2102,9 @@
       + '<div class="sim-group"><div class="sim-title">' + esc(T('sim_accel')) + '</div><div class="sim-grid-3">' + accelRows + '</div>'
       + '<label class="sim-mini wide"><span>' + esc(T('sim_g')) + '</span><input type="number" id="simG" step="1" value="' + sim.gSensor + '"></label></div>'
       + '<div class="sim-group"><div class="sim-title">' + esc(T('sim_robot')) + '</div><div class="sim-inline"><select id="simRobotCond">' + robotOpts + '</select><button type="button" class="btn small primary" id="robotTrigger">' + esc(T('sim_trigger')) + '</button></div>'
-      + '<label class="sim-check"><input type="checkbox" id="simFall"> ' + esc(T('sim_fall')) + '</label></div>'
+      + '<label class="sim-check"><input type="checkbox" id="simFall"' + (sim.fallDown ? ' checked' : '') + '> ' + esc(T('sim_fall')) + '</label></div>'
       + '<div class="sim-group"><div class="sim-title">' + esc(T('sim_voice')) + '</div><div class="sim-inline"><input type="text" id="simVoice" value="' + esc(sim.voice) + '" placeholder="' + esc(T('voice_ph')) + '"><button type="button" class="btn small primary" id="voiceTrigger">' + esc(T('sim_trigger')) + '</button></div></div>'
-      + '<div class="sim-group"><label class="sim-check"><input type="checkbox" id="simAuto" checked> ' + esc(T('sim_auto')) + '</label>'
+      + '<div class="sim-group"><label class="sim-check"><input type="checkbox" id="simAuto"' + (state.autoTrigger ? ' checked' : '') + '> ' + esc(T('sim_auto')) + '</label>'
       + '<p class="sim-note">' + esc(T('sim_note')) + '</p></div>';
 
     $('#simIr').addEventListener('input', function (e) { sim.ir = toNum(e.target.value); $('#simIrOut').textContent = fmtNum(sim.ir) + ' cm'; });
@@ -1844,6 +2119,10 @@
       btn.onclick = function () {
         sim.tilt = btn.getAttribute('data-tilt');
         if (!fireEvent('phone', sim.tilt) && !state.running) toast(T('sim_phone') + '：' + M('tilt_' + sim.tilt));
+        // A click simulates one tilt movement; keep the value briefly so polling
+        // conditions (while / wait for / restart loops) can observe it.
+        clearTimeout(stageUi.tiltTimer);
+        stageUi.tiltTimer = setTimeout(function () { sim.tilt = ''; }, 180);
       };
     });
     ['front', 'back', 'left', 'right'].forEach(function (k) {
@@ -1882,9 +2161,10 @@
     var html = '<div class="servo-head"><span>' + esc(T('tab_servos')) + '</span><span class="sim-note">#1–#16</span></div>';
     for (var i = 0; i < 16; i++) {
       var min = 0, max = 180;
+      var poseVal = Math.round(toNum(robot.q && robot.q[i] !== undefined ? robot.q[i] : INIT_POSE[i]));
       html += '<div class="servo-row" id="svRow' + i + '"><span class="sv-name"><b>' + (i + 1) + '</b> ' + esc(T('s' + i)) + '</span>'
-        + '<input type="range" id="sv' + i + '" min="' + min + '" max="' + max + '" step="1" value="' + INIT_POSE[i] + '">'
-        + '<output id="svo' + i + '">' + INIT_POSE[i] + '°</output></div>';
+        + '<input type="range" id="sv' + i + '" min="' + min + '" max="' + max + '" step="1" value="' + poseVal + '">'
+        + '<output id="svo' + i + '">' + poseVal + '°</output></div>';
     }
     host.innerHTML = html;
     for (var j = 0; j < 16; j++) {
@@ -1915,31 +2195,96 @@
   }
 
   // ---------------------------------------------------------------------
+  //  Language switching (live, without reloading the page)
+  // ---------------------------------------------------------------------
+  function applyChromeLanguage() {
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant';
+    document.title = T('title');
+    var sub = $('#subtitle'); if (sub) sub.textContent = T('subtitle');
+    var spl = $('#speedLabel'); if (spl) spl.textContent = T('speed');
+    var pn = $('#projName'); if (pn) pn.placeholder = T('project_ph');
+    var labels = {saveBtn: 'save', projectsBtn: 'projects', newBtn: 'new', importBtn: 'import', exportBtn: 'export', resetPose: 'reset_pose', clearLog: 'clear_log'};
+    Object.keys(labels).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = T(labels[id]);
+    });
+    var ms = $('#modeSel');
+    if (ms && ms.options.length >= 2) {
+      ms.options[0].textContent = T('mode_full');
+      ms.options[1].textContent = T('mode_standard');
+      ms.value = toolboxMode;
+    }
+    updateLangBtn();
+    var rv = $('#resetView'); if (rv) rv.title = T('reset_view');
+    $$('#tabs button').forEach(function (b) { b.textContent = T('tab_' + b.getAttribute('data-tab')); });
+    var hp = $('#helpPanel');
+    if (hp && !hp.classList.contains('hidden')) renderHelpPanel();
+    setRunUI(state.running);
+  }
+
+  function switchLanguage(nextLang) {
+    if (nextLang !== 'zh-hant' && nextLang !== 'en') nextLang = 'zh-hant';
+    if (nextLang === lang) { updateLangBtn(); return; }
+    var wasDefaultName = !currentName() || currentName() === T('uname_default');
+    var helpWasOpen = !!(function () { var hp = $('#helpPanel'); return hp && !hp.classList.contains('hidden'); })();
+    var xmlBefore = workspace ? workspaceXml() : null;
+    var view = workspace ? {x: workspace.scrollX, y: workspace.scrollY, scale: workspace.scale} : null;
+    if (state.token || state.running) stopRun(false);
+    try { closeModal(); } catch (e) {}
+
+    lang = nextLang;
+    langIdx = lang === 'en' ? 1 : 0;
+    MSG = Object.assign({}, L.msg[lang] || {});
+    window.MSG = MSG;
+    saveStr('a1_blockly_lang', lang);
+    applyBlocklyLocale();
+    A1BL.register(Blockly, MSG, lang, function (k, fb) { return T(k, fb); });
+
+    if (wasDefaultName) { var pn = $('#projName'); if (pn) pn.value = T('uname_default'); }
+    applyChromeLanguage();
+
+    var activeTabBtn = $('#tabs button.on');
+    var activeTab = activeTabBtn ? activeTabBtn.getAttribute('data-tab') : 'sensors';
+    buildSensorsTab();
+    buildServoTab();
+    setTab(activeTab);
+
+    if (workspace) {
+      try { workspace.updateToolbox(A1BL.buildToolbox(toolboxMode, MSG, lang, function (k, fb) { return T(k, fb); })); } catch (e) { console.warn('updateToolbox failed', e); }
+      if (xmlBefore) {
+        var oldLoading = state.loadingXml;
+        state.loadingXml = true;
+        try {
+          workspace.clear();
+          var dom = xmlTextToDom(xmlBefore);
+          Blockly.Xml.domToWorkspace(dom, workspace);
+          workspace.clearUndo();
+        } catch (e) {
+          console.error('language workspace reload failed', e);
+        }
+        state.loadingXml = oldLoading;
+      }
+      try { Blockly.svgResize(workspace); } catch (e) {}
+      if (view) {
+        try { if (workspace.setScale) workspace.setScale(view.scale); } catch (e) {}
+        try { if (workspace.scroll) workspace.scroll(view.x, view.y); } catch (e) {}
+      }
+      if (helpWasOpen) { renderHelpPanel(); selectHelpCategorySoon(); }
+      else openFirstToolboxCategorySoon();
+    }
+    if (!document.querySelector('#logList .log-row')) clearLog();
+    setRunUI(false);
+    if (workspace) flushAutosave();
+  }
+
+  // ---------------------------------------------------------------------
   //  Boot
   // ---------------------------------------------------------------------
   async function boot() {
-    document.documentElement.lang = lang === 'en' ? 'en' : (lang === 'zh-hans' ? 'zh-CN' : 'zh-Hant');
     applyTheme();
     buildStageHardware();
     // header controls
-    $('#projName').placeholder = T('project_ph');
-    $('#saveBtn').textContent = T('save');
-    $('#projectsBtn').textContent = T('projects');
-    $('#newBtn').textContent = T('new');
-    $('#importBtn').textContent = T('import');
-    $('#exportBtn').textContent = T('export');
-    $('#helpBtn').textContent = T('help');
-    $('#playerLink').textContent = T('player');
-    $('#runBtn').textContent = '▶ ' + T('run');
-    $('#stopBtn').textContent = '■ ' + T('stop');
-    $('#resetPose').textContent = T('reset_pose');
-    $('#resetView').title = T('reset_view');
-    $('#stageBadge').textContent = '';
-    $('#langSel').value = lang;
-    $('#modeSel').value = toolboxMode;
-    // tabs labels
-    $$('#tabs button').forEach(function (b) { b.textContent = T('tab_' + b.getAttribute('data-tab')); });
-    $('#clearLog').textContent = T('clear_log');
+    applyChromeLanguage();
     $$('#tabBody .tab').forEach(function (p) { p.classList.remove('on'); });
     // header events
     $('#saveBtn').onclick = function () { saveProject(); };
@@ -1948,19 +2293,24 @@
     $('#importBtn').onclick = function () { $('#fileInput').value = ''; $('#fileInput').click(); };
     $('#exportBtn').onclick = exportXml;
     $('#fileInput').onchange = function (e) { var f = e.target.files && e.target.files[0]; if (f) importXmlFile(f); };
-    $('#helpBtn').onclick = function () {
-      var body = document.createElement('div'); body.className = 'help-body';
-      body.innerHTML = T('help_body');
-      var demoBtn = document.createElement('button'); demoBtn.type = 'button'; demoBtn.className = 'btn primary'; demoBtn.textContent = T('help_load_demo');
-      demoBtn.onclick = function () { closeModal(); resetWorkspace(demoXml()); flushAutosave(); toast(T('demo_loaded')); };
-      body.appendChild(demoBtn);
-      openModal({title: T('help_title'), body: body, okText: T('help_title_done'), cancelText: null});
-    };
     $('#themeBtn').onclick = function () { theme = theme === 'dark' ? 'light' : 'dark'; saveStr('a1_blockly_theme', theme); applyTheme(); };
-    $('#langSel').onchange = function (e) {
-      flushAutosave(); saveStr('a1_blockly_lang', e.target.value); location.reload();
+    $('#langBtn').onclick = function () {
+      switchLanguage(lang === 'en' ? 'zh-hant' : 'en');
     };
+    $('#fsBtn').onclick = function () {
+      var d = document, r = d.documentElement,
+        req = r.requestFullscreen || r.webkitRequestFullscreen,
+        fb = function () { d.body.classList.toggle('page-fs-fallback'); };
+      if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+      else if (req) Promise.resolve(req.call(r)).catch(fb);
+      else fb();
+    };
+    document.addEventListener('fullscreenchange', function () {
+      if (workspace) { try { Blockly.svgResize(workspace); } catch (e) {} }
+      if (robot.renderer) { try { robot.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); } catch (e) {} }
+    });
     $('#modeSel').onchange = function (e) {
+      hideHelpPanel();
       toolboxMode = e.target.value === 'standard' ? 'standard' : 'full';
       saveStr('a1_blockly_mode', toolboxMode);
       var tb = A1BL.buildToolbox(toolboxMode, MSG, lang, function (k, fb) { return T(k, fb); });
@@ -1978,7 +2328,7 @@
       var b = e.target.closest('button[data-tab]'); if (b) setTab(b.getAttribute('data-tab'));
     });
     $('#modalRoot').addEventListener('mousedown', function (e) { if (e.target === $('#modalRoot')) closeModal(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeModal(); hideHelpPanel(); } });
     window.addEventListener('error', function (ev) { console.error('window error', ev.error || ev.message); });
     window.addEventListener('beforeunload', function () { flushAutosave(); });
 
@@ -2021,7 +2371,11 @@
     }
     clearLog();
     // finalize i18n placeholders inside blocks; make sure work area fits
-    setTimeout(function () { if (workspace) Blockly.svgResize(workspace); }, 120);
+    setTimeout(function () {
+      if (!workspace) return;
+      try { Blockly.svgResize(workspace); } catch (e) {}
+      try { if (workspace.scrollCenter) workspace.scrollCenter(); } catch (e) {}
+    }, 150);
     setRunUI(false);
   }
 

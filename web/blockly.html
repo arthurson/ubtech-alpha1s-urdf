@@ -26,20 +26,16 @@
       <option value="full">完整積木</option>
       <option value="standard">1S 官方標準</option>
     </select>
-    <select id="langSel" title="language" aria-label="language">
-      <option value="zh-hant">繁體中文</option>
-      <option value="zh-hans">简体中文</option>
-      <option value="en">English</option>
-    </select>
+    <button id="langBtn" class="btn lang-btn" type="button" title="中文 / English">EN</button>
     <button id="themeBtn" class="icon-btn" type="button" title="light / dark">🌙</button>
-    <button id="helpBtn" class="icon-btn" type="button" title="help">?</button>
-    <a id="playerLink" class="btn link-btn" href="index.html">3D 播放器</a>
+    <button id="fsBtn" class="icon-btn" type="button" aria-label="full screen" title="full screen">⛶</button>
   </div>
 </header>
 
 <main id="main">
   <section id="editor" aria-label="Blockly workspace">
     <div id="blocklyDiv"></div>
+    <section id="helpPanel" class="help-panel hidden" role="region"></section>
     <button id="runFab" class="run-fab" type="button"><span>▶</span> 運行</button>
   </section>
 
@@ -58,7 +54,7 @@
     <div id="controls">
       <button id="runBtn" class="btn primary" type="button">▶ 運行</button>
       <button id="stopBtn" class="btn danger" type="button">■ 停止</button>
-      <label class="speed">速度
+      <label class="speed"><span id="speedLabel">速度</span>
         <select id="speedSel">
           <option value="0.5">0.5×</option>
           <option value="1" selected>1×</option>

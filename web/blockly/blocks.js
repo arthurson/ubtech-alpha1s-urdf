@@ -161,39 +161,36 @@
       return soundJson(e);
     }
 
-    // --- custom field with an HTML modal editor ----------------------------
-    function FieldModal(value, cfg) {
-      this.cfg_ = cfg;
-      this.value_ = null;
-      Blockly.Field.call(this, value);
-    }
-    FieldModal.prototype = Object.create(Blockly.Field.prototype);
-    FieldModal.prototype.constructor = FieldModal;
-    FieldModal.prototype.CURSOR = 'pointer';
-    FieldModal.prototype.getValue = function () { return this.value_; };
-    FieldModal.prototype.setValue = function (v) {
-      if (v === null || v === undefined) return;
-      v = String(v);
-      if (v === this.value_) return;
-      var old = this.value_;
-      this.value_ = v;
-      var label = '';
-      try { label = this.cfg_.toText(v); } catch (e) { label = v; }
-      this.setText(label);
-      if (this.sourceBlock_ && Blockly.Events && Blockly.Events.isEnabled() && old !== null) {
-        Blockly.Events.fire(new Blockly.Events.Change(this.sourceBlock_, 'field', this.name, old, v));
+    // --- custom field with an HTML modal editor (Blockly 13+ ES class field) -
+    class FieldModal extends Blockly.Field {
+      constructor(value, cfg) {
+        super(Blockly.Field.SKIP_SETUP);
+        this.cfg_ = cfg;
+        this.SERIALIZABLE = true;
+        this.EDITABLE = true;
+        if (value !== Blockly.Field.SKIP_SETUP) this.setValue(value === null || value === undefined ? '' : value);
       }
-    };
-    FieldModal.prototype.showEditor_ = function () {
-      var field = this;
-      if (this.sourceBlock_ && this.sourceBlock_.workspace && this.sourceBlock_.workspace.isReadOnly && this.sourceBlock_.workspace.isReadOnly()) return;
-      this.cfg_.open(this.value_, function (nv) {
-        var val = nv;
-        if (field.validator_) val = field.validator_(val);
-        field.setValue(val);
-        if (field.sourceBlock_) field.sourceBlock_.workspace.fireChangeListener && field.sourceBlock_.workspace.fireChangeListener(new Blockly.Events.Change(field.sourceBlock_, 'field', field.name, '', val));
-      });
-    };
+      doClassValidation_(newValue) {
+        if (newValue === null || newValue === undefined) return '';
+        return String(newValue);
+      }
+      getText_() {
+        var v = this.value_ === null || this.value_ === undefined ? '' : String(this.value_);
+        if (!this.cfg_ || !this.cfg_.toText) return v;
+        try { return String(this.cfg_.toText(v)); } catch (e) { return v; }
+      }
+      showEditor_() {
+        var field = this;
+        if (field.sourceBlock_ && field.sourceBlock_.workspace && field.sourceBlock_.workspace.isReadOnly && field.sourceBlock_.workspace.isReadOnly()) return;
+        field.cfg_.open(field.getValue(), function (nv) {
+          if (nv === null || nv === undefined) return;
+          field.setValue(nv);
+        });
+      }
+      static fromJson(options) {
+        return new FieldModal(options.value || '', options.cfg);
+      }
+    }
 
     function parseJson(v, fallback) { try { var o = JSON.parse(v); return o && typeof o === 'object' ? o : fallback; } catch (e) { return fallback; } }
     function el(tag, attrs, children) {
@@ -958,6 +955,8 @@
         b('sensor_touch_sensor_status'), b('sensor_gyroscope_angle'), b('sensor_addSpeed'), b('sensor_set_gyrocope_to_zero')]);
       add('id_math', C.math, [mathBlocks()]);
     }
+    var helpName = T ? T('help', 'Help') : 'Help';
+    cat.push('<category id="a1_help" name="' + esc(helpName) + '" colour="#64748b" custom="A1_HELP"></category>');
     return '<xml>' + cat.join('') + '</xml>';
 
     function mathBlocks() {
@@ -977,7 +976,7 @@
     var docs;
     try { docs = new DOMParser().parseFromString(xmlText, 'text/xml'); } catch (e) { return xmlText; }
     if (!docs || docs.getElementsByTagName('parsererror').length) return xmlText;
-    var langs = [L.msg['zh-hant'], L.msg['zh-hans'], L.msg['en']];
+    var langs = [L.msg['zh-hant'], L.msg['en']];
     function lookupLabel(table, value) {
       if (value === undefined || value === null) return value;
       var v = String(value).trim();
@@ -1031,6 +1030,29 @@
       var entries = (global.A1_DATA && global.A1_DATA.SOUND_ENTRIES) || [];
       var hit = entries.filter(function (e) { return e.key === key; })[0];
       return hit ? JSON.stringify({type: hit.type, key: hit.key, description: hit.msg}) : null;
+    }
+
+    var topOnlyTypes = {
+      program_start: 1, program_goto_phone_condition: 1, program_goto_robot_condition: 1,
+      program_goto_touch_condition: 1, Infrared_sensor_condition: 1, direction_phone_condition: 1,
+      direction_robot_condition: 1, robot_speed_add: 1, Offline_voice_commands: 1, program_goto_condition: 1
+    };
+    var holders = [];
+    ['next', 'statement'].forEach(function (tag) {
+      var list = docs.getElementsByTagName(tag);
+      for (var hi = 0; hi < list.length; hi++) holders.push(list[hi]);
+    });
+    for (var hi2 = holders.length - 1; hi2 >= 0; hi2--) {
+      var holder = holders[hi2];
+      var childBlock = null;
+      for (var cn = holder.firstChild; cn; cn = cn.nextSibling) {
+        if (cn.nodeType === 1 && String(cn.tagName).toLowerCase() === 'block') { childBlock = cn; break; }
+      }
+      if (!childBlock || !topOnlyTypes[childBlock.getAttribute('type')]) continue;
+      holder.removeChild(childBlock);
+      if (!childBlock.getAttribute('x')) childBlock.setAttribute('x', '40');
+      if (!childBlock.getAttribute('y')) childBlock.setAttribute('y', '120');
+      docs.documentElement.appendChild(childBlock);
     }
 
     var blocks = docs.getElementsByTagName('block');
